@@ -233,3 +233,22 @@ def test_validate_rejects_a_stale_version(tmp_path, monkeypatch, capsys):
     (halls / "a.json").write_text((halls / "a.json").read_text().replace("09:00", "09:30"))
     assert validate.main() == 1  # the file changed but index.json was not rebuilt
     assert "version" in capsys.readouterr().err
+
+
+def test_adjacent_sessions_with_the_same_settings_are_merged():
+    from pipeline.run import merge_adjacent
+    url = "https://example.com/"
+    def s(d, a, b, stick="shared", **kw):
+        return {"date": d, "start": a, "end": b, "stick": stick, "source_url": url, "note": None, **kw}
+    sessions = [
+        s("2026-11-03", "13:30", "14:45"), s("2026-11-03", "14:45", "16:00"), s("2026-11-03", "16:00", "17:00"),
+        # different stick rule, a gap, another day, a different note: kept apart
+        s("2026-11-04", "10:00", "11:00"), s("2026-11-04", "11:00", "12:00", stick="no_stick"),
+        s("2026-11-04", "12:15", "13:00", stick="no_stick"),
+        s("2026-11-05", "10:00", "11:00", note="Disco"), s("2026-11-05", "11:00", "12:00"),
+    ]
+    assert [(x["date"], x["start"], x["end"]) for x in merge_adjacent(sessions)] == [
+        ("2026-11-03", "13:30", "17:00"),
+        ("2026-11-04", "10:00", "11:00"), ("2026-11-04", "11:00", "12:00"), ("2026-11-04", "12:15", "13:00"),
+        ("2026-11-05", "10:00", "11:00"), ("2026-11-05", "11:00", "12:00"),
+    ]

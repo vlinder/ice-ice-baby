@@ -84,6 +84,27 @@ def merge_aliases(result: AdapterResult, aliases: dict[str, str]) -> AdapterResu
     return result
 
 
+def merge_adjacent(sessions: list[dict]) -> list[dict]:
+    """Join sessions that follow each other directly and are otherwise identical.
+
+    Booking systems often list one public-skating block as several bookings
+    (13:30–14:45 and 14:45–16:00). Shown as two times, it looks like a break, so a
+    session whose start is the previous one's end, on the same date and with the same
+    stick rule, note, tags, link and changed flag, is folded into it. Expects sessions
+    sorted by date and start.
+    """
+    out: list[dict] = []
+    for s in sessions:
+        prev = out[-1] if out else None
+        if (prev and prev["date"] == s["date"] and prev["end"] == s["start"]
+                and {k: v for k, v in prev.items() if k not in ("start", "end")}
+                == {k: v for k, v in s.items() if k not in ("start", "end")}):
+            out[-1] = {**prev, "end": s["end"]}
+        else:
+            out.append(s)
+    return out
+
+
 def run_adapter(adapter, today: date, stamp: str, corrections: list[dict] | None = None,
                 aliases: dict[str, str] | None = None) -> dict:
     aliases = aliases or {}
@@ -125,7 +146,8 @@ def run_adapter(adapter, today: date, stamp: str, corrections: list[dict] | None
     for hid in sorted(hall_ids):
         hall = result.halls.get(hid)
         prev = previous.get(hid, {})
-        sessions = sorted((s.to_json() for s in hall.sessions), key=lambda s: (s["date"], s["start"], s["end"])) if hall else []
+        sessions = merge_adjacent(sorted((s.to_json() for s in hall.sessions),
+                                         key=lambda s: (s["date"], s["start"], s["end"]))) if hall else []
         write_json(HALLS_DIR / f"{hid}.json", {
             "spec_version": SPEC_VERSION,
             "hall_id": hid,
