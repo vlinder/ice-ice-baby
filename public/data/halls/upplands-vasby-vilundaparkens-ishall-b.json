@@ -8,26 +8,10 @@
   "error": null,
   "source_updated": "2026-10-27T00:00",
   "covers": {
-    "from": "2026-11-28",
-    "to": "2026-12-25"
+    "from": "2026-11-29",
+    "to": "2026-12-26"
   },
   "sessions": [
-    {
-      "date": "2026-11-28",
-      "start": "11:00",
-      "end": "13:45",
-      "stick": "no_stick",
-      "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
-      "note": null
-    },
-    {
-      "date": "2026-11-28",
-      "start": "18:30",
-      "end": "20:45",
-      "stick": "with_stick",
-      "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
-      "note": null
-    },
     {
       "date": "2026-11-29",
       "start": "11:00",
@@ -233,6 +217,22 @@
       "start": "12:00",
       "end": "15:45",
       "stick": "no_stick",
+      "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
+      "start": "11:00",
+      "end": "13:45",
+      "stick": "no_stick",
+      "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
+      "start": "18:30",
+      "end": "20:45",
+      "stick": "with_stick",
       "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
       "note": null
     }
