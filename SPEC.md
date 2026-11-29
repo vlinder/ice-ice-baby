@@ -52,6 +52,11 @@ Formal JSON Schemas: [`schema/index.schema.json`](schema/index.schema.json) and
 }
 ```
 
+Two sessions on the same date where one ends exactly when the next starts, and that agree
+on every other field (`stick`, `note`, `tags`, `changed`, `source_url`), are published as
+one session (`pipeline.run` joins them). Booking systems often split one block into
+several bookings, and two times would look like a break.
+
 ### `covers` — what an empty day means
 
 `covers` is the date range the source actually describes. Inside it, a day with no

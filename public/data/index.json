@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-11-29T06:22:09+01:00",
+  "generated_at": "2026-11-29T11:47:34+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -501,8 +501,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/haninge-hanvedens-ip.json",
-      "version": "bbbab6c9dc25",
-      "changed_at": "2026-11-29T06:22:09+01:00"
+      "version": "65bbf119c45e",
+      "changed_at": "2026-11-29T11:47:34+01:00"
     },
     {
       "id": "haninge-torvalla-ip-ishall-1",
