@@ -6,7 +6,7 @@
   "source_rink": "Ishallen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-27T00:00",
+  "source_updated": "2026-11-30T00:00",
   "covers": {
     "from": "2026-11-30",
     "to": "2026-12-27"
@@ -109,5 +109,11 @@
       "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "danderyd-enebybergs-ip-ishallen",
+      "message": "danderyd-enebybergs-ip-ishallen: unreadable line 'Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch.'",
+      "source_text": "Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch."
+    }
+  ]
 }
