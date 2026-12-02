@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "versions": {
+    "2": {
+      "index": "index.json",
+      "status": "current",
+      "sunset": null
+    }
+  },
+  "min_app_version": {
+    "ios": null,
+    "android": null
+  },
+  "notice": null
+}
