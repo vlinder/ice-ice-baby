@@ -9,7 +9,7 @@ import sys
 from jsonschema import Draft202012Validator, FormatChecker
 
 from .build_index import file_version
-from .paths import DATA, HALLS_DIR, INDEX_FILE, SCHEMA_DIR, read_json
+from .paths import DATA, HALLS_DIR, INDEX_FILE, MANIFEST_FILE, SCHEMA_DIR, SPEC_VERSION, read_json
 
 EARLIEST, LATEST = "05:00", "24:00"
 
@@ -41,6 +41,39 @@ def semantic_errors(hall: dict) -> list[str]:
     return errs
 
 
+def manifest_errors() -> list[str]:
+    """The manifest is how every client finds the data: check it points at what is published."""
+    if not MANIFEST_FILE.exists():
+        return ["manifest.json missing"]
+    m = read_json(MANIFEST_FILE)
+    errs = [f"manifest.json: {e}" for e in schema_errors("manifest.schema.json", m)]
+    if errs:
+        return errs
+    versions = m["versions"]
+    if str(SPEC_VERSION) not in versions:
+        errs.append(f"manifest.json does not list version {SPEC_VERSION}, which this pipeline writes")
+    if [v for v, e in versions.items() if e["status"] == "current"] != [max(versions, key=int)]:
+        errs.append("manifest.json: exactly one version, the highest, must be 'current'")
+    for major, entry in versions.items():
+        path = MANIFEST_FILE.parent / entry["index"]
+        if not path.exists():
+            errs.append(f"manifest.json: version {major} points to missing {entry['index']}")
+        elif read_json(path).get("spec_version") != int(major):
+            errs.append(f"manifest.json: {entry['index']} is not spec_version {major}")
+    return errs
+
+
+def moved_errors(index: dict) -> list[str]:
+    current = {h["id"] for h in index.get("halls", [])}
+    errs = []
+    for old, new in index.get("moved", {}).items():
+        if old in current:
+            errs.append(f"index.json: moved id {old} is a current hall (ids are never reused)")
+        if new not in current:
+            errs.append(f"index.json: moved id {old} points to {new}, which is not a current hall")
+    return errs
+
+
 def main() -> int:
     problems: list[str] = []
     if not INDEX_FILE.exists():
@@ -48,6 +81,8 @@ def main() -> int:
         return 1
     index = read_json(INDEX_FILE)
     problems += [f"index.json: {e}" for e in schema_errors("index.schema.json", index)]
+    problems += moved_errors(index)
+    problems += manifest_errors()
     listed = set()
     for h in index.get("halls", []):
         path = DATA / h["schedule"]

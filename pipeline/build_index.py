@@ -3,6 +3,13 @@
 Each hall entry carries the hall file's `version` (a hash of its bytes) and `changed_at`
 (when those bytes last changed), so the site only fetches hall files that changed.
 `changed_at` is carried over from the previous index.json while the version is the same.
+
+`moved` maps hall ids that no longer exist to the hall that replaced them, so clients that
+store hall ids (favourites in the app) can follow a rename or a merge. It is built from the
+config: "aliases", the ids under "parts", and "previous_ids".
+
+Also writes manifest.json, the entry point that tells clients which data versions exist
+(from config/manifest.json).
 """
 from __future__ import annotations
 
@@ -11,7 +18,10 @@ import sys
 
 from adapters.common import now_local
 
-from .paths import CONFIG_FILE, HALLS_DIR, INDEX_FILE, SOURCES_FILE, SPEC_VERSION, read_json, write_json
+from .paths import (
+    CONFIG_FILE, HALLS_DIR, INDEX_FILE, MANIFEST_CONFIG, MANIFEST_FILE, MANIFEST_VERSION, SOURCES_FILE,
+    SPEC_VERSION, read_json, write_json,
+)
 
 
 def file_version(path) -> str:
@@ -28,6 +38,45 @@ def _previous_versions() -> dict[str, tuple[str, str]]:
         return {}
     return {h["id"]: (h["version"], h["changed_at"]) for h in old.get("halls", [])
             if h.get("version") and h.get("changed_at")}
+
+
+def old_ids(meta: dict) -> list[str]:
+    """Hall ids a configured hall has replaced: its aliases, its parts' ids, previous_ids."""
+    ids = list(meta.get("aliases", [])) + list(meta.get("previous_ids", []))
+    for part in meta.get("parts", []):
+        ids += part.get("ids", [])
+    return ids
+
+
+def moved_ids(config: dict, current: set[str]) -> dict[str, str]:
+    """old hall id -> the current hall that replaced it, following renames to the end.
+
+    Ids that are halls themselves are left out (an id is never reused), and so are entries
+    whose final hall is not published, so a client never gets a pointer to nothing."""
+    direct = {}
+    for hid, meta in config.items():
+        for old in old_ids(meta):
+            if old != hid:
+                direct[old] = hid
+    out = {}
+    for old, new in direct.items():
+        seen = {old}
+        while new in direct and new not in current and new not in seen:
+            seen.add(new)
+            new = direct[new]
+        if old not in current and new in current:
+            out[old] = new
+    return dict(sorted(out.items()))
+
+
+def write_manifest() -> None:
+    m = read_json(MANIFEST_CONFIG)
+    write_json(MANIFEST_FILE, {
+        "manifest_version": MANIFEST_VERSION,
+        "versions": m["versions"],
+        "min_app_version": m.get("min_app_version", {}),
+        "notice": m.get("notice"),
+    })
 
 
 def main() -> int:
@@ -68,7 +117,9 @@ def main() -> int:
         "generated_at": now,
         "sources": sources,
         "halls": halls,
+        "moved": moved_ids(config, {h["id"] for h in halls}),
     })
+    write_manifest()
     print(f"index: {len(halls)} halls")
     return 0
 

@@ -4,10 +4,14 @@ All generated data lives in `public/data/` and is served as static JSON next to 
 
 ```
 public/data/
+  manifest.json       entry point: which data versions exist and where (see below)
   index.json          one entry per hall, points to its schedule file
   sources.json        last run status and timestamps per adapter
   halls/<hall_id>.json
 ```
+
+Clients start at `manifest.json`, not `index.json`; see
+[Versions and compatibility](#versions-and-compatibility).
 
 A hall file holds only what the source says, with no run timestamps, so it changes only
 when the schedule changes. `fetched_at` and `last_attempt_at` live on the hall's source in
@@ -15,7 +19,8 @@ when the schedule changes. `fetched_at` and `last_attempt_at` live on the hall's
 touches just those two files, and `git log` on a hall file lists real schedule changes.
 Version 1 also had `fetched_at` and `last_attempt_at` in every hall file.
 
-Formal JSON Schemas: [`schema/index.schema.json`](schema/index.schema.json) and
+Formal JSON Schemas: [`schema/manifest.schema.json`](schema/manifest.schema.json),
+[`schema/index.schema.json`](schema/index.schema.json) and
 [`schema/hall.schema.json`](schema/hall.schema.json). CI rejects any file that does not validate.
 
 ## Conventions
@@ -124,12 +129,90 @@ One facility can have several rinks (A-hallen/B-hallen, or parts of the same out
 are used for different things). Each rink is its own hall; they share `name` and coordinates
 and differ in `rink` and `short_name`. The site shows one map marker per facility.
 
+**Moved ids.** `index.json` has `moved`: hall ids that no longer exist mapped to the hall
+that replaced them, e.g. a rink the source renamed or parts merged into one ice. Clients
+that store hall ids (favourites in the app) look up an id they cannot find and switch to its
+new one; an id that is neither a hall nor in `moved` belongs to a rink that is gone.
+`build_index` builds it from the config: a hall's `aliases`, the ids under its `parts`, and
+`previous_ids` (for a deliberate rename, list the old id there). Chains are followed to the
+end, so every value is a current hall, and no key is ever a current hall: **a hall id is
+never reused for another rink.** Entries stay as long as the config lists them.
+
 **Aliases.** A source sometimes names the same rink differently from week to week, which
 gives a different hall id for each wording. List the other ids under `"aliases"` on the
 hall in the config: `pipeline.run` files their sessions, covered ranges and problems under
 that hall, and deletes hall files left under an alias id. An alias may not be a hall of its
 own or belong to two halls. A wording that is not listed still shows up as a new hall and is
 flagged for review.
+
+## Versions and compatibility
+
+The website is deployed together with its data, but other clients are not: an installed app
+can be months old, and a page can stay open across a deploy. The published data is therefore
+a contract with every client version still in use.
+
+### `manifest.json`
+
+```json
+{
+  "manifest_version": 1,
+  "versions": {
+    "2": {"index": "index.json", "status": "current", "sunset": null}
+  },
+  "min_app_version": {"ios": null, "android": null},
+  "notice": null
+}
+```
+
+- `versions`: each published **major** version of the data, with its index (relative to
+  `manifest.json`; the index's `schedule` paths are relative to the index), `status`
+  (`current` for exactly one, the highest; `deprecated` for older ones still published) and
+  `sunset` (the last day a deprecated version is published, or `null`).
+- `min_app_version`: per platform, the lowest app version still supported; an older app asks
+  the user to update. `null` = no minimum.
+- `notice`: `{"text", "url"}` that every client shows (an outage, a planned change), or `null`.
+
+Edit [`config/manifest.json`](config/manifest.json); `build_index` publishes it, and
+`pipeline.validate` checks that every listed index exists with the right `spec_version`.
+`manifest.json` is the one file whose format never breaks: it only ever gains optional
+fields. Its own URL never changes.
+
+A client reads the manifest, then the highest version it understands. If none is listed,
+its data is no longer published: it shows a message (the website asks for a reload, the app
+asks for an update) and keeps any data it already has. If its version is `deprecated`, it can
+say that a newer version exists. If the manifest cannot be read, version 2 is at
+`index.json`.
+
+### What is a breaking change
+
+Within a major version, the data only changes in ways old clients can live with:
+
+| Not breaking (same major) | Breaking (new major) |
+|---|---|
+| a new optional field, in any file | removing or renaming a field |
+| a new value in a list of values (`stick`, `status`, `tags`, …) | changing a field's type, unit or meaning |
+| a new file | making an optional field required for clients |
+| a hall appearing, disappearing or moving (see `moved`) | moving or restructuring files (e.g. facilities as their own list) |
+
+So **clients must** ignore fields and files they do not know, show an unknown value in a
+list neutrally (an unknown `stick` like `unknown`, an unknown tag not at all), and not
+validate strictly against these schemas (`additionalProperties: false` is for checking what
+the pipeline writes, not for reading it). The schemas mark as required what the pipeline
+always writes; a client should still cope with a field added after its release being absent.
+
+### Introducing a new major version
+
+1. Write the new version next to the old one, e.g. `data/v3/index.json` and `data/v3/halls/`,
+   from the same run; the old version keeps its paths.
+2. Add it to `config/manifest.json` as `current`, and set the old one to `deprecated` with a
+   `sunset` date.
+3. Keep publishing the old version at least until its sunset: three to six months after the
+   app release that reads the new one, or until app store statistics show almost no installs
+   of older versions. Raise `min_app_version` before removing it.
+4. Remove the old version from the manifest, then stop writing it.
+
+Additions to version 2 so far, for clients that started earlier: `outdoor` in the index
+(2026-11), `version` and `changed_at` per hall (2026-11), `moved` and `manifest.json` (2026-12).
 
 ## Adapter contract
 

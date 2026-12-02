@@ -6,6 +6,9 @@ HALLS_DIR = DATA / "halls"
 SOURCES_FILE = DATA / "sources.json"
 INDEX_FILE = DATA / "index.json"
 CONFIG_FILE = ROOT / "config" / "halls.json"
+MANIFEST_CONFIG = ROOT / "config" / "manifest.json"
+MANIFEST_FILE = DATA / "manifest.json"
+MANIFEST_VERSION = 1
 SCHEMA_DIR = ROOT / "schema"
 SPEC_VERSION = 2
 
