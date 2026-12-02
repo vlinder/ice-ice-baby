@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "Data manifest",
+  "description": "The entry point for every client. Its own format only ever gains optional fields; a breaking change would be a new manifest_version in a new file.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "versions",
+    "min_app_version",
+    "notice"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "versions": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "data major version -> where its index is, relative to this file",
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "index",
+          "status",
+          "sunset"
+        ],
+        "properties": {
+          "index": {
+            "type": "string",
+            "pattern": "^([a-z0-9-]+/)*index\\.json$"
+          },
+          "status": {
+            "enum": [
+              "current",
+              "deprecated"
+            ]
+          },
+          "sunset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "last day this version is published"
+          }
+        }
+      }
+    },
+    "min_app_version": {
+      "type": "object",
+      "description": "lowest app version still supported, per platform; older apps ask the user to update",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9]+(\\.[0-9]+)*$"
+      }
+    },
+    "notice": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "a message every client shows, e.g. about an outage",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        }
+      }
+    }
+  }
+}

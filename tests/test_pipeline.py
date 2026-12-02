@@ -188,6 +188,8 @@ def test_index_changed_at_follows_the_hall_file_contents(tmp_path, monkeypatch):
     monkeypatch.setattr(build_index, "SOURCES_FILE", tmp_path / "sources.json")
     monkeypatch.setattr(build_index, "CONFIG_FILE", tmp_path / "config.json")
     monkeypatch.setattr(validate, "DATA", tmp_path)
+    for mod in (build_index, validate):
+        monkeypatch.setattr(mod, "MANIFEST_FILE", tmp_path / "manifest.json")
     (tmp_path / "config.json").write_text(json.dumps({"halls": {}}))
     (tmp_path / "sources.json").write_text("[]")
     for hid in ("a", "b"):
@@ -223,6 +225,8 @@ def test_validate_rejects_a_stale_version(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(build_index, "SOURCES_FILE", tmp_path / "sources.json")
     monkeypatch.setattr(build_index, "CONFIG_FILE", tmp_path / "config.json")
     monkeypatch.setattr(validate, "DATA", tmp_path)
+    for mod in (build_index, validate):
+        monkeypatch.setattr(mod, "MANIFEST_FILE", tmp_path / "manifest.json")
     (tmp_path / "config.json").write_text(json.dumps({"halls": {}}))
     (tmp_path / "sources.json").write_text("[]")
     (halls / "a.json").write_text(json.dumps({**hall([("2026-11-03", "08:00", "09:00")]), "spec_version": 2,
@@ -252,3 +256,72 @@ def test_adjacent_sessions_with_the_same_settings_are_merged():
         ("2026-11-04", "10:00", "11:00"), ("2026-11-04", "11:00", "12:00"), ("2026-11-04", "12:15", "13:00"),
         ("2026-11-05", "10:00", "11:00"), ("2026-11-05", "11:00", "12:00"),
     ]
+
+
+def test_moved_follows_aliases_parts_and_previous_ids_to_the_end():
+    from pipeline.build_index import moved_ids
+    config = {
+        "ice": {"parts": [{"name": "oval", "ids": ["oval", "oval-old-wording"]}, {"name": "ends", "ids": ["ends"]}]},
+        "oval": {},  # a configured hall that is no longer published, now a part of "ice"
+        "hall-b": {"aliases": ["hall-b-typo"], "previous_ids": ["hall-a"]},
+        "hall-a": {"previous_ids": ["hall-0"]},  # hall-0 -> hall-a -> hall-b
+        "gone": {"previous_ids": ["older-gone"]},  # not published: no pointer to nothing
+    }
+    moved = moved_ids(config, current={"ice", "hall-b"})
+    assert moved == {"ends": "ice", "hall-0": "hall-b", "hall-a": "hall-b", "hall-b-typo": "hall-b",
+                     "oval": "ice", "oval-old-wording": "ice"}
+
+
+def test_moved_never_points_from_a_current_hall():
+    from pipeline.build_index import moved_ids
+    assert moved_ids({"b": {"previous_ids": ["a"]}}, current={"a", "b"}) == {}
+
+
+def _manifest_env(tmp_path, monkeypatch, versions):
+    import json
+
+    from pipeline import validate
+    monkeypatch.setattr(validate, "MANIFEST_FILE", tmp_path / "manifest.json")
+    (tmp_path / "manifest.json").write_text(json.dumps({
+        "manifest_version": 1, "versions": versions, "min_app_version": {}, "notice": None}))
+    (tmp_path / "index.json").write_text(json.dumps({"spec_version": 2}))
+    (tmp_path / "v3").mkdir(exist_ok=True)
+    (tmp_path / "v3" / "index.json").write_text(json.dumps({"spec_version": 3}))
+    return validate
+
+
+def test_manifest_must_point_at_published_indexes(tmp_path, monkeypatch):
+    v2 = {"index": "index.json", "status": "current", "sunset": None}
+    validate = _manifest_env(tmp_path, monkeypatch, {"2": v2})
+    assert validate.manifest_errors() == []
+    validate = _manifest_env(tmp_path, monkeypatch, {
+        "2": {**v2, "status": "deprecated", "sunset": "2027-06-01"},
+        "3": {"index": "v3/index.json", "status": "current", "sunset": None}})
+    assert validate.manifest_errors() == []
+    # missing file, wrong major, two current versions, our own version not listed
+    validate = _manifest_env(tmp_path, monkeypatch, {"2": {**v2, "index": "v2/index.json"}})
+    assert any("missing" in e for e in validate.manifest_errors())
+    validate = _manifest_env(tmp_path, monkeypatch, {"2": {**v2, "index": "v3/index.json"}})
+    assert any("not spec_version 2" in e for e in validate.manifest_errors())
+    validate = _manifest_env(tmp_path, monkeypatch, {
+        "2": v2, "3": {"index": "v3/index.json", "status": "current", "sunset": None}})
+    assert any("exactly one" in e for e in validate.manifest_errors())
+    validate = _manifest_env(tmp_path, monkeypatch, {"3": {"index": "v3/index.json", "status": "current", "sunset": None}})
+    assert any("does not list version 2" in e for e in validate.manifest_errors())
+
+
+def test_moved_errors():
+    from pipeline.validate import moved_errors
+    index = {"halls": [{"id": "a"}, {"id": "b"}]}
+    assert moved_errors({**index, "moved": {"old": "a"}}) == []
+    assert moved_errors({**index, "moved": {"b": "a"}})       # a current hall is never "moved"
+    assert moved_errors({**index, "moved": {"old": "nope"}})  # points to nothing
+
+
+def test_published_manifest_matches_its_config():
+    import json
+
+    from pipeline.paths import MANIFEST_CONFIG, MANIFEST_FILE
+    cfg, pub = json.loads(MANIFEST_CONFIG.read_text()), json.loads(MANIFEST_FILE.read_text())
+    assert {k: pub[k] for k in ("versions", "min_app_version", "notice")} == \
+        {k: cfg.get(k) for k in ("versions", "min_app_version", "notice")}

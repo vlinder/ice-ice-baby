@@ -1,0 +1,8 @@
+{
+  "_comment": "Published as public/data/manifest.json by pipeline.build_index (without this comment). Clients read it first to find the data version they understand; see SPEC.md, 'Versions and compatibility'. Edit by hand: a version's status ('current', 'deprecated'), its sunset date, the lowest app versions still supported, and a notice shown by every client (null for none).",
+  "versions": {
+    "2": {"index": "index.json", "status": "current", "sunset": null}
+  },
+  "min_app_version": {"ios": null, "android": null},
+  "notice": null
+}

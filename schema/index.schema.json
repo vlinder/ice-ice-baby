@@ -4,7 +4,7 @@
   "title": "Hall index",
   "type": "object",
   "additionalProperties": false,
-  "required": ["spec_version", "generated_at", "sources", "halls"],
+  "required": ["spec_version", "generated_at", "sources", "halls", "moved"],
   "properties": {
     "spec_version": { "const": 2 },
     "generated_at": { "type": "string", "format": "date-time" },
@@ -53,6 +53,12 @@
           "changed_at": { "type": "string", "format": "date-time", "description": "when the hall file's contents last changed" }
         }
       }
+    },
+    "moved": {
+      "type": "object",
+      "description": "hall ids that no longer exist -> the hall that replaced them (renames, merged parts). Clients that store hall ids follow it; an id is never reused, so no key is a current hall.",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
     }
   }
 }

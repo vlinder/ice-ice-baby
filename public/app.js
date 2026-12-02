@@ -1,5 +1,6 @@
 "use strict";
-// Static frontend: reads data/index.json and each hall's schedule file.
+// Static frontend: reads data/manifest.json, then the index of the data version it was built
+// for, then each hall's schedule file.
 const STALE_HOURS = 36;
 const DAYS_AHEAD = 7;
 const STICK = { shared: "Delad is", with_stick: "Med klubba", no_stick: "Utan klubba", unknown: "Okänt" };
@@ -97,8 +98,38 @@ window.addEventListener("scroll", hideTip, { passive: true });
 // A hall file is only fetched when its version (a hash of its contents, in index.json) is
 // new: unchanged halls reuse the data already loaded. The version is also put in the URL, so
 // that URL always means the same contents and the browser may reuse its cached copy.
+// The data version this page understands. data/manifest.json says where each version's
+// index is; a page left open across a deploy that adds a new version keeps reading its own
+// (it is still published), and is asked to reload once its version is deprecated or gone.
+const DATA_MAJOR = "2";
+const reloadLink = (text) => `<a href="">${text}</a>`;
+async function locateIndex() {
+  let m;
+  try {
+    const r = await fetch("data/manifest.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    m = await r.json();
+  } catch {
+    // No manifest (older deploy, network hiccup): the version-2 index is at data/index.json.
+    return { url: "data/index.json", base: "data/", notices: [] };
+  }
+  const notices = [];
+  if (m.notice && m.notice.text) {
+    const url = /^https:\/\//.test(m.notice.url || "") ? m.notice.url : null;
+    notices.push(esc(m.notice.text) + (url ? ` <a href="${esc(url)}">Läs mer</a>` : ""));
+  }
+  const mine = m.versions && m.versions[DATA_MAJOR];
+  if (!mine) {
+    notices.push(`Sidan har uppdaterats och visar inte längre de senaste tiderna. Var snäll och ${reloadLink("ladda om sidan")}.`);
+    return { url: null, base: null, notices };
+  }
+  if (mine.status !== "current") notices.push(`Det finns en nyare version av sidan. ${reloadLink("Ladda om sidan")}.`);
+  const dir = mine.index.includes("/") ? mine.index.slice(0, mine.index.lastIndexOf("/") + 1) : "";
+  return { url: "data/" + mine.index, base: "data/" + dir, notices };
+}
 function hallUrl(h) {
-  return h.version ? `data/${h.schedule}?v=${h.version}` : `data/${h.schedule}`;
+  const base = state.base || "data/";
+  return h.version ? `${base}${h.schedule}?v=${h.version}` : `${base}${h.schedule}`;
 }
 async function sha12(buf) {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
@@ -126,7 +157,6 @@ async function fetchHall(h) {
   return { data: JSON.parse(new TextDecoder().decode(buf)), verified: ok };
 }
 async function fetchData(index, previous = []) {
-  index ??= await fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json());
   const known = new Map(previous.filter((h) => h.verified && h.data).map((h) => [h.id, h]));
   const results = await Promise.allSettled(index.halls.map((h) => {
     const old = known.get(h.id);
@@ -143,7 +173,12 @@ async function fetchData(index, previous = []) {
 }
 
 async function load() {
-  Object.assign(state, await fetchData());
+  const loc = await locateIndex();
+  state.notices = loc.notices;
+  if (!loc.url) { $("alerts").innerHTML = loc.notices.map((a) => `<div class="alert" role="status">${a}</div>`).join(""); return; }
+  state.base = loc.base;
+  const index = await fetch(loc.url, { cache: "no-cache" }).then((r) => r.json());
+  Object.assign(state, await fetchData(index));
   const now = stockholmNow();
   state.today = now;
   state.days = Array.from({ length: DAYS_AHEAD }, (_, i) => addDays(now.date, i));
@@ -191,8 +226,14 @@ function planFollowup() {
 async function refresh() {
   refreshAt = Infinity; // no second refresh while this one is in flight
   try {
-    const index = await fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json());
+    const loc = await locateIndex();
+    const noticesChanged = loc.notices.join() !== (state.notices || []).join();
+    state.notices = loc.notices;
+    if (!loc.url) { renderStatic(); return; } // our version is gone: keep what we have, ask for a reload
+    state.base = loc.base;
+    const index = await fetch(loc.url, { cache: "no-cache" }).then((r) => r.json());
     if (hasRunData(index) || hasRunData(state.index)) planRefresh();
+    if (noticesChanged) renderStatic();
     else planFollowup(); // the run is late (or failed): look again a bit later
     if (index.generated_at === state.index.generated_at) return; // nothing new: skip the hall files
     const next = await fetchData(index, state.halls);
@@ -230,6 +271,7 @@ function renderStatic() {
   }
   const ageH = (Date.now() - new Date(state.index.generated_at).getTime()) / 36e5;
   if (ageH > STALE_HOURS) alerts.push(`Datan har inte uppdaterats på ${Math.round(ageH)} timmar. Kontrollera tiderna hos källan.`);
+  alerts.unshift(...(state.notices || []));
   $("alerts").innerHTML = alerts.map((a) => `<div class="alert" role="status">${a}</div>`).join("");
   const anyDisco = state.halls.some(hasDisco);
   $("legend").innerHTML = ["shared", "with_stick", "no_stick"].map((k) => `<span><i class="c-${k}"></i>${STICK[k]}${STICK_HELP[k] ? `: ${STICK_HELP[k]}` : ""}</span>`).join("") +
