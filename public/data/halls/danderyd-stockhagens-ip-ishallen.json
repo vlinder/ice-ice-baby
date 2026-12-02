@@ -6,17 +6,17 @@
   "source_rink": "Ishallen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-30T00:00",
+  "source_updated": "2026-12-01T00:00",
   "covers": {
-    "from": "2026-12-01",
-    "to": "2026-12-28"
+    "from": "2026-12-02",
+    "to": "2026-12-29"
   },
   "sessions": [
     {
       "date": "2026-12-05",
       "start": "12:00",
       "end": "13:50",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
       "note": null
     },
@@ -32,7 +32,7 @@
       "date": "2026-12-12",
       "start": "12:00",
       "end": "13:50",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
       "note": null
     },
@@ -48,7 +48,7 @@
       "date": "2026-12-19",
       "start": "12:00",
       "end": "13:50",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
       "note": null
     },
@@ -64,7 +64,7 @@
       "date": "2026-12-26",
       "start": "12:00",
       "end": "13:50",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
       "note": null
     },

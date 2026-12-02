@@ -6,28 +6,12 @@
   "source_rink": "A-hallen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-27T00:00",
+  "source_updated": "2026-12-01T00:00",
   "covers": {
-    "from": "2026-12-01",
-    "to": "2026-12-28"
+    "from": "2026-12-02",
+    "to": "2026-12-29"
   },
   "sessions": [
-    {
-      "date": "2026-12-01",
-      "start": "11:00",
-      "end": "12:45",
-      "stick": "with_stick",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-01",
-      "start": "14:00",
-      "end": "14:45",
-      "stick": "no_stick",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
-    },
     {
       "date": "2026-12-02",
       "start": "10:00",
@@ -70,9 +54,9 @@
     },
     {
       "date": "2026-12-05",
-      "start": "13:00",
-      "end": "14:45",
-      "stick": "with_stick",
+      "start": "12:00",
+      "end": "13:45",
+      "stick": "no_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -80,7 +64,7 @@
       "date": "2026-12-06",
       "start": "13:00",
       "end": "14:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -158,9 +142,9 @@
     },
     {
       "date": "2026-12-12",
-      "start": "13:00",
-      "end": "14:45",
-      "stick": "with_stick",
+      "start": "12:00",
+      "end": "13:45",
+      "stick": "no_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -168,7 +152,7 @@
       "date": "2026-12-13",
       "start": "13:00",
       "end": "14:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -246,9 +230,9 @@
     },
     {
       "date": "2026-12-19",
-      "start": "13:00",
-      "end": "14:45",
-      "stick": "with_stick",
+      "start": "12:00",
+      "end": "13:45",
+      "stick": "no_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -256,7 +240,7 @@
       "date": "2026-12-20",
       "start": "13:00",
       "end": "14:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -334,9 +318,9 @@
     },
     {
       "date": "2026-12-26",
-      "start": "13:00",
-      "end": "14:45",
-      "stick": "with_stick",
+      "start": "12:00",
+      "end": "13:45",
+      "stick": "no_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -344,7 +328,7 @@
       "date": "2026-12-27",
       "start": "13:00",
       "end": "14:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
     },
@@ -358,6 +342,22 @@
     },
     {
       "date": "2026-12-28",
+      "start": "14:00",
+      "end": "14:45",
+      "stick": "no_stick",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-29",
+      "start": "11:00",
+      "end": "12:45",
+      "stick": "with_stick",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-29",
       "start": "14:00",
       "end": "14:45",
       "stick": "no_stick",

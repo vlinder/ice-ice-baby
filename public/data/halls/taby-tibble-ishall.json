@@ -6,20 +6,12 @@
   "source_rink": null,
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-26T00:00",
+  "source_updated": "2026-12-02T00:00",
   "covers": {
-    "from": "2026-12-01",
-    "to": "2026-12-28"
+    "from": "2026-12-02",
+    "to": "2026-12-29"
   },
   "sessions": [
-    {
-      "date": "2026-12-01",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
     {
       "date": "2026-12-02",
       "start": "15:00",
@@ -235,7 +227,36 @@
       "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
+    },
+    {
+      "date": "2026-12-29",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "with_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: 2026-12-06 00:00–11:00 outside 05–24, skipped",
+      "source_text": null
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: 2026-12-13 00:00–11:00 outside 05–24, skipped",
+      "source_text": null
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: 2026-12-20 00:00–11:00 outside 05–24, skipped",
+      "source_text": null
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: 2026-12-27 00:00–11:00 outside 05–24, skipped",
+      "source_text": null
+    }
+  ]
 }

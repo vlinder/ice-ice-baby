@@ -6,20 +6,12 @@
   "source_rink": "Bandyplanen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-27T00:00",
+  "source_updated": "2026-12-01T00:00",
   "covers": {
-    "from": "2026-12-01",
-    "to": "2026-12-28"
+    "from": "2026-12-02",
+    "to": "2026-12-29"
   },
   "sessions": [
-    {
-      "date": "2026-12-01",
-      "start": "09:00",
-      "end": "14:50",
-      "stick": "unknown",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
-    },
     {
       "date": "2026-12-02",
       "start": "09:00",
@@ -230,6 +222,14 @@
     },
     {
       "date": "2026-12-28",
+      "start": "09:00",
+      "end": "14:50",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-29",
       "start": "09:00",
       "end": "14:50",
       "stick": "unknown",
