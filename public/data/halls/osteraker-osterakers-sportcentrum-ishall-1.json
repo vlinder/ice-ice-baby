@@ -6,20 +6,12 @@
   "source_rink": "Ishall 1",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-25T00:00",
+  "source_updated": "2026-12-01T00:00",
   "covers": {
-    "from": "2026-12-01",
+    "from": "2026-12-02",
     "to": "2027-01-10"
   },
   "sessions": [
-    {
-      "date": "2026-12-01",
-      "start": "14:00",
-      "end": "15:20",
-      "stick": "no_stick",
-      "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
-      "note": null
-    },
     {
       "date": "2026-12-02",
       "start": "14:00",

@@ -6,20 +6,12 @@
   "source_rink": null,
   "status": "ok",
   "error": null,
-  "source_updated": "2026-11-26T00:00",
+  "source_updated": "2026-12-02T00:00",
   "covers": {
-    "from": "2026-12-01",
+    "from": "2026-12-02",
     "to": "2026-12-20"
   },
   "sessions": [
-    {
-      "date": "2026-12-01",
-      "start": "12:30",
-      "end": "14:15",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
     {
       "date": "2026-12-02",
       "start": "12:30",
