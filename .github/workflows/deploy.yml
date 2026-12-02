@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,7 +38,8 @@ jobs:
           name: github-pages-${{ github.run_attempt }}
       # deploy-pages looks the artifact up once, straight away, and has failed with "No artifacts
       # named ... were found" when GitHub had not listed the new upload yet (a second after the
-      # upload, on 2026-11-15 and 2026-11-27). Wait until it is listed.
+      # upload, on 2026-11-15 and 2026-11-27). Wait until it is listed; this narrows the gap but
+      # does not close it (see the retry below).
       - name: Wait until the artifact is listed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,7 +53,21 @@ jobs:
           done
           echo "::error::Artifact $NAME was still not listed after 60 s"
           exit 1
+      # Even after the artifact is listed, deploy-pages' own lookup a moment later has found
+      # nothing ("Found 0 artifact(s)", 2026-11-28: listed at 16:22:01.34, not found at .78).
+      # So a failed deploy is tried once more after a pause, in the same run.
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait before trying the deploy again
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::Pages deploy failed on the first try; trying once more in 30 s"
+          sleep 30
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
