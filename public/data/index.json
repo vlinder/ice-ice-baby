@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-03T06:30:24+01:00",
+  "generated_at": "2026-12-03T11:44:10+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -192,10 +192,10 @@
       "adapter": "lidingo-web",
       "municipality": "Lidingö",
       "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "last_attempt_at": "2026-12-03T06:29:45+01:00",
+      "last_attempt_at": "2026-12-03T11:44:08+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-03T06:29:45+01:00",
+      "fetched_at": "2026-12-03T11:44:08+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -678,8 +678,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/lidingo-exakt-annex.json",
-      "version": "39b20aa432f1",
-      "changed_at": "2026-12-03T06:30:24+01:00"
+      "version": "78911fcf54a9",
+      "changed_at": "2026-12-03T11:44:10+01:00"
     },
     {
       "id": "lidingo-exakt-arena",
@@ -712,8 +712,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/lidingo-lidingovallens-rink.json",
-      "version": "945df8ee8ac5",
-      "changed_at": "2026-12-03T06:30:24+01:00"
+      "version": "59b23175eedc",
+      "changed_at": "2026-12-03T11:44:10+01:00"
     },
     {
       "id": "nacka-bjorknas-ip-ishall",

@@ -49,7 +49,7 @@ def test_cancelled_date_skipped(result):
 def test_continuation_rows_and_mixed_wording(result):
     s = [x for x in result.halls[VALLEN].sessions if x.date == "2026-11-03"]
     assert [(x.start, x.end, x.stick, x.note) for x in s] == [
-        ("09:00", "15:00", "with_stick", "Med/utan klubba och puck"),
+        ("09:00", "15:00", "shared", None),
         ("19:00", "20:45", "no_stick", None),
     ]
     assert _day(result, ANNEX, "2026-11-07") == []  # weekdays only
