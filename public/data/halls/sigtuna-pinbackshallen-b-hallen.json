@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-02",
-    "to": "2026-12-29"
+    "from": "2026-12-03",
+    "to": "2026-12-30"
   },
   "sessions": [
-    {
-      "date": "2026-12-02",
-      "start": "08:00",
-      "end": "12:00",
-      "stick": "with_stick",
-      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
-      "note": null
-    },
     {
       "date": "2026-12-03",
       "start": "13:15",
@@ -264,6 +256,14 @@
       "date": "2026-12-29",
       "start": "13:15",
       "end": "15:15",
+      "stick": "with_stick",
+      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
+      "note": null
+    },
+    {
+      "date": "2026-12-30",
+      "start": "08:00",
+      "end": "12:00",
       "stick": "with_stick",
       "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
       "note": null
