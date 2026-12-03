@@ -89,7 +89,7 @@ How adapters set it:
 | `error` | the last attempt failed and no good data has ever been fetched |
 
 The frontend also treats data as possibly outdated when the source's `fetched_at` is older than 36 hours,
-which covers the case where data is held back in a review PR.
+or when the hall's `held_since` (see [Index file](#index-file)) is.
 
 ### Optional session fields
 
@@ -116,6 +116,11 @@ Each hall entry also carries:
 - `changed_at`: when the hall file's contents last changed. `build_index` carries it over
   from the previous `index.json` while `version` is the same, and sets it to the build time
   when the version is new (or the hall, or the field, is new).
+
+- `held_since` (optional): the hall's new data has been held back for review since then, and
+  the published file is the one from before. Set by `pipeline.hold`, carried over while the hold
+  lasts, and gone once the hall is published again. The site shows the hall as possibly outdated
+  once it has been held for 36 hours.
 
 `pipeline.validate` checks that every `version` matches its file. The site fetches a hall
 file only when its `version` is new, as `halls/<id>.json?v=<version>`: that URL always
@@ -268,6 +273,14 @@ Every adapter needs a saved HTML fixture in `tests/fixtures/` and tests for its 
 
    Week rollovers are not flagged, because only the date range both versions cover is compared.
 
+   Each finding names the halls it concerns (all of an adapter's halls for the zero-sessions rule),
+   listed as `held` in `anomalies.json`.
+5. `python -m pipeline.hold --stash DIR` holds those halls back: their new files move to `DIR`,
+   the published files are put back (a new hall is left out), and `index.json` is rebuilt so held
+   halls keep their `version` and `changed_at` and get `held_since`. Everything else is published.
+6. `python -m pipeline.hold --restore DIR` (on the `data-review` branch) puts the held halls' new
+   files back and rebuilds the index, so the review PR changes only those halls.
+
 ## Problems and corrections
 
 When a parser skips something it could not read, the rest of the source is still published.
@@ -298,5 +311,7 @@ applies while the source still shows that exact text, so it stops by itself when
 fixed. Corrections that matched nothing are listed in the source's issue so they can be removed.
 `sources.json` records `corrections_used` and `corrections_unused` for each source.
 
-Clean → committed to `main` and deployed. Review → pushed to the `data-review` branch as a PR.
+Every run commits to `main` and deploys, apart from the held halls. Held halls → their new data
+is pushed to the `data-review` branch as a PR, rebuilt from `main` each run. Merging it publishes
+them; a run that holds nothing closes it.
 Source failure → stale markers are published and a single `source-failure` issue is opened.

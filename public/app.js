@@ -29,11 +29,15 @@ function fmtStamp(iso) {
 const state = { index: null, halls: [], days: [], day: null, munis: new Set(), today: null, disco: false };
 
 // Run timestamps live on the source (index.sources), not in the hall files.
+// A hall whose new data is held back for review keeps older data while its source's
+// fetched_at moves on, so the hold counts from held_since instead.
 function isStale(h) {
   if (!h.data || h.data.status !== "ok") return true;
   const src = state.index.sources.find((s) => s.adapter === h.adapter);
   if (!src || !src.fetched_at) return true;
-  return (Date.now() - new Date(src.fetched_at).getTime()) / 36e5 > STALE_HOURS;
+  let since = new Date(src.fetched_at).getTime();
+  if (h.held_since) since = Math.min(since, new Date(h.held_since).getTime());
+  return (Date.now() - since) / 36e5 > STALE_HOURS;
 }
 const isDisco = (s) => (s.tags || []).includes("disco");
 const hasDisco = (h) => !!h.data && h.data.sessions.some(isDisco);

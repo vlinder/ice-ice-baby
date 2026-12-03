@@ -68,14 +68,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # Normal case: data looks sane, publish straight to main.
+      # Suspicious halls keep their published data (or stay unpublished if new); their new
+      # files are set aside for the review PR. Every other hall is published below.
+      - name: Hold back flagged halls
+        if: steps.check.outputs.review == 'true'
+        run: |
+          python -m pipeline.hold --stash "$RUNNER_TEMP/held"
+          python -m pipeline.validate
+
       - name: Publish to main
         id: publish
-        if: steps.check.outputs.review == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add public/data
+          git add -A public/data
           if git diff --cached --quiet; then
             echo "published=false" >> "$GITHUB_OUTPUT"
           else
@@ -83,20 +89,25 @@ jobs:
             git push
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
-          # A review PR from an earlier run is obsolete once clean data is published.
-          pr=$(gh pr list --head data-review --state open --json number -q '.[0].number')
-          if [ -n "$pr" ]; then
-            gh pr close "$pr" --delete-branch --comment "Superseded: a later run produced data that passed all checks and was published."
+          # Nothing held any more: a review PR from an earlier run is obsolete.
+          if [ "${{ steps.check.outputs.review }}" = "false" ]; then
+            pr=$(gh pr list --head data-review --state open --json number -q '.[0].number')
+            if [ -n "$pr" ]; then
+              gh pr close "$pr" --delete-branch --comment "Superseded: a later run found nothing to hold back, and all halls were published."
+            fi
           fi
 
-      # Suspicious data: hold it back in a PR for a human to look at.
+      # The review PR is main plus the held halls' new data, rebuilt from scratch each run,
+      # so its diff shows only those halls and merging it publishes exactly them.
       - name: Open or update review PR
         if: steps.check.outputs.review == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git checkout -B data-review
-          git add public/data
+          python -m pipeline.hold --restore "$RUNNER_TEMP/held"
+          python -m pipeline.validate
+          git add -A public/data
           git commit -m "data: schedules need review $(date -u +%Y-%m-%dT%H:%MZ)" || true
           git push --force origin data-review
           pr=$(gh pr list --head data-review --state open --json number -q '.[0].number')

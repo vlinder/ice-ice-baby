@@ -50,7 +50,8 @@
           "curated": { "type": "boolean", "description": "false = hall seen in a source but missing from config/halls.json" },
           "schedule": { "type": "string", "pattern": "^halls/[a-z0-9-]+\\.json$" },
           "version": { "type": "string", "pattern": "^[0-9a-f]{12}$", "description": "hash of the hall file's bytes; changes exactly when the file does" },
-          "changed_at": { "type": "string", "format": "date-time", "description": "when the hall file's contents last changed" }
+          "changed_at": { "type": "string", "format": "date-time", "description": "when the hall file's contents last changed" },
+          "held_since": { "type": "string", "format": "date-time", "description": "new data for this hall is held back for review since then; the published file is older" }
         }
       }
     },
