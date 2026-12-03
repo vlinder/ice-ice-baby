@@ -41,24 +41,28 @@ flowchart TD
     index --> validate{pipeline.validate}
     validate -- invalid --> red([Red build, nothing published])
     validate -- ok --> anomalies{"pipeline.anomalies<br/>compare with main"}
-    anomalies -- looks normal --> publish[Commit to main]
+    anomalies -- all halls look normal --> publish[Commit to main]
+    anomalies -- some halls look suspicious --> hold["pipeline.hold<br/>keep those halls' published data"]
+    hold --> publish
+    hold --> pr["PR from data-review with only the held halls:<br/>“Schemadata behöver granskas”"]
     publish --> deploy[Deploy site to Pages]
-    publish --> close[Close obsolete review PR]
-    anomalies -- looks suspicious --> pr["PR from data-review:<br/>“Schemadata behöver granskas”"]
+    publish -- nothing held --> close[Close obsolete review PR]
     anomalies -. a source failed .-> issue["Issue labelled source-failure:<br/>“En källa kunde inte läsas”"]
     anomalies -. parts of a source skipped .-> pissue["Issue labelled parser-problem<br/>with a prompt for a coding agent"]
 ```
 
 A failing source only marks its own halls as stale ("kan vara inaktuell") and never blocks
 the other sources. A line a parser cannot read is skipped, the rest is published, and the
-hall is marked "tider kan saknas". Source failures are reported on top of the normal or suspicious path.
+hall is marked "tider kan saknas". A suspicious hall only holds back itself: it keeps its
+published times while everything else is updated, and is marked "kan vara inaktuell" if the
+hold lasts 36 hours. Source failures are reported on top of the normal or suspicious path.
 
 The workflows and what triggers them:
 
 ```mermaid
 flowchart LR
     schedule([cron / manual]) --> update[update.yml]
-    update -- clean data published --> deploy[deploy.yml]
+    update -- data published --> deploy[deploy.yml]
     pushpublic(["push to main<br/>touching public/**"]) --> deploy
     push([push / PR]) --> test["test.yml<br/>pytest + validate"]
 ```
@@ -66,8 +70,10 @@ flowchart LR
 ## Day-to-day
 
 - **Nothing to do** while builds are green.
-- **A PR titled "Schemadata behöver granskas"**: the new data looks odd. Read the report
-  in the PR, compare with the source, and merge if correct (or fix the adapter).
+- **A PR titled "Schemadata behöver granskas"**: the new data for some halls looks odd. Only
+  those halls are held back (the PR lists them and changes nothing else); all other halls keep
+  updating. Read the report, compare with the source, and merge if correct (or fix the
+  adapter). The PR is rebuilt every run, and closes itself if a run finds nothing to hold.
 - **An issue "Källan kunde inte läsas helt: …"** (label `parser-problem`): part of a source
   could not be read and was skipped; everything else was published, and the hall shows
   "tider kan saknas" on the site. Glance at the source, then paste the prompt from the issue

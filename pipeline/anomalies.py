@@ -2,12 +2,14 @@
 
 Findings:
   review   – the new data looks suspicious; a human should look before it's published
+  held     – the hall ids those findings concern. Only these halls are held back
+             (pipeline.hold); every other hall is published as usual
   failures – a source could not be fetched/parsed; its halls are already marked stale
   skipped  – parts of a source the parser could not read (informational: the rest is
              published, the halls carry "problems", and pipeline.problem_report opens issues)
 
 Writes anomalies.json and anomalies.md, and prints a summary.
-Exit code: 0 = nothing to review, 3 = review needed. Failures alone exit 0
+Exit code: 0 = nothing to review, 3 = review needed (some halls are held). Failures alone exit 0
 (stale markers are safe to publish) but are reported for the issue tracker.
 
 Usage:  python -m pipeline.anomalies [--baseline-ref HEAD] [--today YYYY-MM-DD]
@@ -76,6 +78,7 @@ def main(argv=None) -> int:
 
     config = read_json(CONFIG_FILE)["halls"]
     review: list[str] = []
+    held: set[str] = set()
     failures: list[str] = []
     notes: list[str] = []
 
@@ -87,18 +90,24 @@ def main(argv=None) -> int:
         notes += [f"`{src['adapter']}`: skipped {w}" for w in src.get("warnings") or []]
 
     produced = {}
+    halls_of: dict[str, list[str]] = {}
     for p in sorted(HALLS_DIR.glob("*.json")):
         new = read_json(p)
         produced.setdefault(new["adapter"], 0)
         produced[new["adapter"]] += len(new["sessions"])
         hid = new["hall_id"]
+        halls_of.setdefault(new["adapter"], []).append(hid)
         rel = p.relative_to(ROOT).as_posix()
         old = baseline(args.baseline_ref, rel)
+        found = []
         if old is None:
-            review.append(f"`{hid}`: new hall (first time seen)")
+            found.append(f"`{hid}`: new hall (first time seen)")
         if hid not in config:
-            review.append(f"`{hid}`: missing from config/halls.json (no curated name/coordinates)")
-        review += compare_hall(old, new, today)
+            found.append(f"`{hid}`: missing from config/halls.json (no curated name/coordinates)")
+        found += compare_hall(old, new, today)
+        if found:
+            held.add(hid)
+            review += found
 
     sources = {s["adapter"]: s for s in (read_json(SOURCES_FILE) if SOURCES_FILE.exists() else [])}
     for adapter, n in produced.items():
@@ -106,11 +115,19 @@ def main(argv=None) -> int:
         # An adapter that recognised an explicit "no times" message is not suspicious.
         if src.get("status") == "ok" and n == 0 and not src.get("empty_reason"):
             review.append(f"`{adapter}`: produced zero sessions across all halls (off-season, or a broken parser?)")
+            held.update(halls_of[adapter])
 
-    report = {"today": today, "review": review, "failures": failures, "skipped": notes}
+    report = {"today": today, "review": review, "held": sorted(held), "failures": failures, "skipped": notes}
     write_json(ROOT / "anomalies.json", report)
     md = ["## Data check", ""]
-    md += ["### Needs review", *[f"- {r}" for r in review], ""] if review else ["Nothing suspicious in the new data.", ""]
+    if review:
+        md += ["### Needs review", *[f"- {r}" for r in review], "",
+               f"Held back: {len(held)} hall(s), listed below. Every other hall was published. "
+               "Merging this PR publishes the held halls' new data; a later run that finds them "
+               "normal publishes them and closes the PR.", "",
+               *[f"- `{h}`" for h in sorted(held)], ""]
+    else:
+        md += ["Nothing suspicious in the new data.", ""]
     if failures:
         md += ["### Source failures (halls marked stale)", *[f"- {f}" for f in failures], ""]
     if notes:

@@ -325,3 +325,87 @@ def test_published_manifest_matches_its_config():
     cfg, pub = json.loads(MANIFEST_CONFIG.read_text()), json.loads(MANIFEST_FILE.read_text())
     assert {k: pub[k] for k in ("versions", "min_app_version", "notice")} == \
         {k: cfg.get(k) for k in ("versions", "min_app_version", "notice")}
+
+
+def test_only_flagged_halls_are_held_back(tmp_path, monkeypatch):
+    """A suspicious hall keeps its published file; the others publish; the review data has it all."""
+    import json
+    import subprocess
+
+    from pipeline import anomalies, build_index, hold, validate
+    halls = tmp_path / "public" / "data" / "halls"
+    halls.mkdir(parents=True)
+    index = tmp_path / "public" / "data" / "index.json"
+    config = tmp_path / "config.json"
+    sources = tmp_path / "public" / "data" / "sources.json"
+    for mod, attrs in ((build_index, ("HALLS_DIR", "INDEX_FILE", "SOURCES_FILE", "CONFIG_FILE", "MANIFEST_FILE")),
+                       (validate, ("HALLS_DIR", "INDEX_FILE", "DATA", "MANIFEST_FILE")),
+                       (anomalies, ("HALLS_DIR", "SOURCES_FILE", "CONFIG_FILE", "ROOT")),
+                       (hold, ("HALLS_DIR", "INDEX_FILE", "ROOT"))):
+        for a in attrs:
+            monkeypatch.setattr(mod, a, {"HALLS_DIR": halls, "INDEX_FILE": index, "SOURCES_FILE": sources,
+                                         "CONFIG_FILE": config, "MANIFEST_FILE": index.parent / "manifest.json",
+                                         "DATA": index.parent, "ROOT": tmp_path}[a])
+    clock = iter(f"2026-11-02T{h:02}:00:00+01:00" for h in range(6, 24))
+    monkeypatch.setattr(build_index, "now_local", lambda: type("T", (), {"isoformat": lambda self, t=None: next(clock)})())
+    config.write_text(json.dumps({"halls": {"a": {}, "b": {}}}))
+    sources.write_text(json.dumps([{"adapter": "x", "municipality": "X", "source_url": "https://example.com/",
+                                    "status": "ok", "last_attempt_at": "2026-11-02T06:00:00+01:00",
+                                    "fetched_at": "2026-11-02T06:00:00+01:00"}]))
+    week = [(f"2026-11-0{d}", "08:00", "09:00") for d in range(3, 9)]
+
+    def write(hid, sessions):
+        data = {**hall(sessions), "spec_version": 2, "hall_id": hid, "adapter": "x", "error": None}
+        for s in data["sessions"]:
+            s["source_url"] = "https://example.com/"
+        (halls / f"{hid}.json").write_text(json.dumps(data, indent=2))
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    def entries():
+        return {h["id"]: h for h in json.loads(index.read_text())["halls"]}
+
+    write("a", week)
+    write("b", week)
+    build_index.main()
+    git("init", "-q")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "published")
+    published = entries()
+    published_b = (halls / "b.json").read_bytes()
+
+    write("a", week[:-1])  # one session gone: normal
+    write("b", [])         # every session gone: suspicious
+    write("c", week)       # a new hall: suspicious
+    build_index.main()
+    assert anomalies.main(["--today", "2026-11-02"]) == 3
+    assert json.loads((tmp_path / "anomalies.json").read_text())["held"] == ["b", "c"]
+
+    stash = tmp_path / "stash"
+    hold.main(["--stash", str(stash)])
+    assert validate.main() == 0
+    assert (halls / "b.json").read_bytes() == published_b
+    assert not (halls / "c.json").exists()
+    now = entries()
+    assert set(now) == {"a", "b"}
+    assert now["a"]["version"] != published["a"]["version"] and "held_since" not in now["a"]
+    assert (now["b"]["version"], now["b"]["changed_at"]) == (published["b"]["version"], published["b"]["changed_at"])
+    held_since = now["b"]["held_since"]
+    git("-c", "user.name=t", "-c", "user.email=t@t", "add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "published, b held")
+
+    hold.main(["--restore", str(stash)])  # the review branch
+    assert validate.main() == 0
+    review = entries()
+    assert set(review) == {"a", "b", "c"} and not any("held_since" in h for h in review.values())
+    assert json.loads((halls / "b.json").read_text())["sessions"] == []
+
+    # The next run still finds b suspicious: the hold keeps its start time.
+    git("checkout", "-q", "--", ".")
+    git("clean", "-qfd", "public")
+    write("b", [])
+    build_index.main()
+    anomalies.main(["--today", "2026-11-02"])
+    hold.main(["--stash", str(tmp_path / "stash2")])
+    assert entries()["b"]["held_since"] == held_since
