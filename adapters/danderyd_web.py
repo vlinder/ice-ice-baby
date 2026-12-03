@@ -18,7 +18,10 @@ a flat run of ``<h2>``, ``<h3>`` and ``<p>``:
   lines "Onsdagar 10-12.50, med klubba <strong>(OBS! Inställt onsd 28/10)</strong>".
   Every indoor line states its own stick rule ("med/utan/ingen klubba"); there is no
   default. A remark like "Obs! Ingen åkning i ishallen … helgen 14-15/11 på grund
-  av …" cancels the weekly times on those dates.
+  av …" cancels the weekly times on those dates. A remark with a date and a time,
+  "Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch.",
+  replaces the weekly times on that date with that time (stick "unknown" unless it
+  says, note "öppen för alla" when it says so, marked changed).
 * ``<h3>Danderydsvallen - uterinken och "Frimärket"</h3>`` (outdoor rinks): in
   season it lists "Öppettider uterinken fr.om. 14/11 - med reservation för ändring
   på grund av vädret!" and weekly lines such as "Måndagar, tisdagar, torsdagar,
@@ -93,6 +96,9 @@ NO_SKATING_RE = re.compile(r"\bingen\s+åkning\b|\binställ\w*|\bstängt\b|\bst�
 DAY_SPAN_RE = re.compile(r"(?<![\d/])(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?/(\d{1,2})\b")
 NOT_CLOCK_RE = re.compile(r"\bvecka\s+\d{1,2}(?:\s*[-–]\s*\d{1,2})?|(?<![\d/])\d{1,2}(?:\s*[-–]\s*\d{1,2})?/\d{1,2}\b"
                           r"|\b\d{4}\b", re.I)
+# "Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch."
+OBS_DATED_RE = re.compile(r"^obs!?\s*(?:([a-zåäö]+)\s+)?(?:den\s+)?(\d{1,2})/(\d{1,2})\b(.*)$", re.I)
+OPEN_FOR_ALL_RE = re.compile(r"öppen\s+för\s+alla", re.I)
 CANCEL_RE = re.compile(r"\(\s*OBS!?\s*Inställ\w*\s+(?:[a-zåäö]+\.?\s+)?(\d{1,2})/(\d{1,2})\s*\)", re.I)
 UPDATED_RE = re.compile(r"Uppdaterad:?\s*(\d{4})-(\d{2})-(\d{2})")
 CLOSED_RE = re.compile(r"stängt|stängd|inställ", re.I)
@@ -262,6 +268,28 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                 warnings.append(f"{hid}: unreadable line {text!r}")
             else:
                 cancelled[hall].update(days)
+            continue
+        om = OBS_DATED_RE.match(text)
+        if om and _has_clock_time(om.group(4)):
+            # A one-off time for one date: it replaces the weekly times on that date.
+            day = dm_date(om.group(2), om.group(3), today)
+            if day < today:
+                continue
+            wd = weekday_number(om.group(1)) if om.group(1) else None
+            if om.group(1) and wd is not None and wd != day.weekday():
+                warnings.append(f"{hid}: weekday does not match date in {text!r}")
+                continue
+            try:
+                ranges = time_ranges(om.group(4))
+            except BadTimeRange:
+                ranges = []
+            if len(ranges) != 1:
+                warnings.append(f"{hid}: unreadable line {text!r}")
+                continue
+            stick = stick_from_text(om.group(4))
+            note = None if stick else ("öppen för alla" if OPEN_FOR_ALL_RE.search(om.group(4)) else None)
+            dated[hall][day] = [Session(day.isoformat(), s, e, stick or STICK_UNKNOWN, SOURCE_URL, note, changed=True)
+                                for s, e in ranges]
             continue
         first = re.match(r"[a-zåäö]+", low)
         if not _has_clock_time(text) and not (first and weekday_number(first.group(0)) is not None):
