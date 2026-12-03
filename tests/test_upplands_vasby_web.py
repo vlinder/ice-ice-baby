@@ -88,3 +88,45 @@ def test_layout_change_fails_loudly():
         a.parse({"page": """<main><table><caption>Allmänhetens åkning (Ishall B)</caption>
             <thead><tr><th>Dag</th><th>Tid</th></tr></thead><tbody><tr><td>Måndag</td><td>14-15</td></tr></tbody>
             </table></main>"""}, TODAY)
+
+
+def test_holiday_week_tables():
+    """The page from 3 Dec 2026: the weekly table plus one table per Christmas week
+    ("under jullovet vecka 52", "… vecka 53", "… vecka 1 2027")."""
+    raw = {"page": (FIXTURES / "upplands_vasby_web_jullov.html").read_text(encoding="utf-8")}
+    r = a.parse(raw, date(2026, 12, 4))
+    assert r.warnings == []
+    assert (r.covers_from, r.covers_to) == ("2026-12-04", "2027-01-10")  # the three weeks follow on
+    assert _day(r, "2026-12-14") == [("14:00", "15:45", "with_stick")]   # weekly template
+    assert _day(r, "2026-12-21") == [("12:00", "15:45", "with_stick")]   # week 52 table
+    assert _day(r, "2026-12-24") == _day(r, "2026-12-25") == []           # Stängt (Julafton, …)
+    assert _day(r, "2026-12-26") == [("12:00", "15:45", "with_stick"), ("18:30", "20:45", "with_stick")]
+    assert _day(r, "2026-12-31") == _day(r, "2027-01-01") == []           # week 53: Nyårsafton/-dagen
+    assert _day(r, "2027-01-07") == [("12:00", "15:45", "no_stick")]      # week 1 2027
+    assert _day(r, "2027-01-08") == []                                     # "Stängt för allmänheten"
+    later = a.parse(raw, date(2026, 12, 20))
+    assert _day(later, "2027-01-11") == [("14:00", "15:45", "with_stick")]  # back to the template
+
+
+WEEKLY = "<tr><td>Måndag</td><td>14.00-15.45</td><td>Klubba tillåten</td></tr>"
+
+
+def _two_tables(week_caption: str, week_rows: str) -> dict:
+    page = _page("Allmänhetens åkning (Ishall B), från vecka 44", WEEKLY)["page"]
+    return {"page": page.replace("</main>", f"""<table><caption>{week_caption}</caption>
+    <thead><tr><th>Dag</th><th>Tid</th><th>Klubba</th></tr></thead>
+    <tbody>{week_rows}</tbody></table></main>""")}
+
+
+def test_one_week_table_after_a_gap_waits_and_past_week_is_ignored():
+    rows = "<tr><td>Måndag</td><td>10.00-11.00</td><td>Klubba ej tillåten</td></tr>"
+    r = a.parse(_two_tables("Allmänhetens åkning (Ishall B), under sportlovet vecka 9", rows), TODAY)
+    assert r.warnings == [] and r.covers_to == "2026-11-29"    # week 9 is not next to what is covered
+    assert not [x for x in r.halls[HID].sessions if x.date >= "2027-03-01"]
+    r = a.parse(_two_tables("Allmänhetens åkning (Ishall B), under höstlovet vecka 44", rows), date(2026, 11, 9))
+    assert _day(r, "2026-11-09") == [("14:00", "15:45", "with_stick")]  # week 44 is over: template
+
+
+def test_one_week_caption_with_stray_numbers_fails():
+    with pytest.raises(ParseError):
+        a.parse(_two_tables("Allmänhetens åkning (Ishall B), vecka 52 och 53", WEEKLY), TODAY)
