@@ -30,8 +30,7 @@ so `covers` is the full `recurring_window(today)` even when a season ends inside
 public holidays (computed here; ordinary Sundays are not treated as red days).
 
 Stick: "Med klubba och puck" -> with_stick, "Utan klubba och puck" -> no_stick.
-"Med/utan klubba och puck" (you may skate with or without stick at the same time)
-is mapped to with_stick, keeping the wording in `note`.
+"Med/utan klubba och puck" (part of the ice with stick, part without) -> shared.
 
 The page only shows "Publiceringsdatum" (first publication), not an update stamp,
 so source_updated is None.
@@ -44,7 +43,7 @@ from datetime import date, timedelta
 from bs4 import BeautifulSoup, Tag
 
 from .common import (
-    STICK_UNKNOWN, STICK_WITH,
+    STICK_SHARED, STICK_UNKNOWN, STICK_WITH,
     AdapterResult, BadTimeRange, HallResult, ParseError, Session, Slot,
     expand_weekly, http_get, infer_year, iso_week_monday, iso_week_sunday, month_number,
     norm_space, recurring_window, slugify, stick_from_text, time_ranges,
@@ -145,7 +144,7 @@ def _season(text: str, today: date) -> tuple[date, date] | None:
 
 def _stick(comment: str) -> tuple[str, str | None]:
     if MIXED_RE.search(comment):
-        return STICK_WITH, comment.rstrip(".")
+        return STICK_SHARED, None
     s = stick_from_text(comment)
     if s is None:
         return STICK_UNKNOWN, comment or None
