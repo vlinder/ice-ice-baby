@@ -4,8 +4,8 @@
   "adapter": "stockholm-motionera",
   "source_name": "Gubbängens idrottsplats",
   "source_rink": "Bandyplanen",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ParseError: No week sections found – has the page layout changed?",
   "source_updated": "2026-12-03T12:04",
   "covers": {
     "from": "2026-11-30",
