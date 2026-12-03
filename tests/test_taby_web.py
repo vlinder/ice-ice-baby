@@ -119,3 +119,34 @@ def test_overlapping_week_ranges_fail_loudly():
     with pytest.raises(ParseError):
         a.parse(_page("<p>Vecka 45 - Vecka 47</p><p>Måndag 12.30–14.15 med klubba</p>"
                       "<p>Vecka 47 - Vecka 48</p><p>Måndag 10.00–11.00 utan klubba</p>"), TODAY)
+
+
+def test_moved_session_on_one_date():
+    """The page from 3 Dec 2026: "Söndagen den 10:de Januari är Allmis flyttad till
+    10,00-11,45 på grund av U16 DM" under Tibble's ordinary Sunday 12.00–13.45 utan klubba."""
+    raw = {"page": (FIXTURES / "taby_web_one_date.html").read_text(encoding="utf-8")}
+    r = a.parse(raw, date(2026, 12, 3))
+    assert r.warnings == []  # 10 Jan is beyond what is covered today: no bogus Sunday times
+    assert all(s.start >= "05:00" for s in r.halls[TIB].sessions)
+    r = a.parse(raw, date(2026, 12, 20))  # 10 Jan within range
+    assert r.warnings == []
+    s = [x for x in r.halls[TIB].sessions if x.date == "2027-01-10"]
+    assert [(x.start, x.end, x.stick, x.changed) for x in s] == [("10:00", "11:45", "no_stick", True)]
+    assert _s(r, TIB, "2027-01-03") == [("12:00", "13:45", "no_stick")]  # other Sundays as usual
+
+
+TIB_WEEKLY = ("<p>Ordinarie tider, vecka 45–vecka 10</p><p>Lördagar 12.00–13.45 med klubba</p>"
+              "<p>Söndagar 12.00–13.45 utan klubba</p>")
+
+
+def test_one_date_lines_cancel_carry_own_stick_and_check_the_weekday():
+    hag = "<p>Vecka 45 - Vecka 51</p><p>Måndag 12.30–14.15 med klubba</p>"
+    r = a.parse(_page(hag, TIB_WEEKLY + "<p>Lördag 7 november stängt</p>"
+                      "<p>Söndagen den 8:e november flyttad till 9,00-10,30 med klubba</p>"), TODAY)
+    assert r.warnings == []
+    assert _s(r, TIB, "2026-11-07") == []
+    assert _s(r, TIB, "2026-11-08") == [("09:00", "10:30", "with_stick")]
+    assert _s(r, TIB, "2026-11-14") == [("12:00", "13:45", "with_stick")]
+    r = a.parse(_page(hag, TIB_WEEKLY + "<p>Söndagen den 7 november flyttad till 9,00-10,30</p>"), TODAY)
+    assert any("weekday does not match" in w for w in r.warnings)  # 7 Nov is a Saturday
+    assert _s(r, TIB, "2026-11-07") == [("12:00", "13:45", "with_stick")]
