@@ -216,3 +216,29 @@ def test_missing_season_is_layout_change():
 def test_garbage_page():
     with pytest.raises(ParseError):
         a.parse({"page": "<html><body><p>Ny design!</p></body></html>"}, TODAY)
+
+
+def test_obs_line_with_date_and_time_replaces_that_day():
+    """The page from 3 Dec 2026: "Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på
+    grund av ishockeymatch." under Enebybergs IP replaces that Sunday's 13-14.50."""
+    raw = {"page": (FIXTURES / "danderyd_web_obs_date.html").read_text(encoding="utf-8")}
+    r = a.parse(raw, date(2026, 12, 3))
+    assert r.warnings == []
+    s = [x for x in r.halls[EN].sessions if x.date == "2026-12-06"]
+    assert [(x.start, x.end, x.stick, x.note, x.changed) for x in s] == [
+        ("10:00", "12:00", "unknown", "öppen för alla", True)]
+    assert _day(r, EN, "2026-12-13") == [("13:00", "14:50", "no_stick")]  # other Sundays as usual
+    assert _day(r, EN, "2026-12-05") == [("13:00", "14:50", "with_stick")]
+
+
+def test_obs_line_with_its_own_stick_wording_wrong_weekday_and_past_date():
+    st = "<p>Lördag 12-13.50, utan klubba</p><p>Söndag 9-10.50, med klubba</p>"
+    r = a.parse(_page(st=st + "<p>Obs! Lördag 21/11 kl 15-16.50, med klubba.</p>"), TODAY)
+    assert r.warnings == []
+    assert _day(r, ST, "2026-11-21") == [("15:00", "16:50", "with_stick")]
+    assert _day(r, ST, "2026-11-14") == [("12:00", "13:50", "no_stick")]
+    r = a.parse(_page(st=st + "<p>Obs! Söndag 21/11 kl 15-16.50.</p>"), TODAY)  # 21/11 is a Saturday
+    assert any("weekday does not match" in w for w in r.warnings)
+    assert _day(r, ST, "2026-11-21") == [("12:00", "13:50", "no_stick")]
+    r = a.parse(_page(st=st + "<p>Obs! Lördag 7/11 kl 15-16.50.</p>"), TODAY)  # already past
+    assert r.warnings == []
