@@ -174,12 +174,20 @@ def test_listed_dates():
     assert a.listed_dates("lördag 28 november och söndag 29 november", t) is None  # two month words: not guessed
 
 
-def test_jullov_page_with_the_shipped_corrections():
-    """The live page from 27 Nov 2026: "24 och 25 december" closed, plus two typos fixed
-    by config/corrections.json ("12.150" -> 12.15, "januar" -> januari)."""
-    from pipeline.problems import apply_corrections, load_corrections
+# The corrections shipped for the page of 27 Nov 2026. The municipality fixed both typos
+# by 1 Dec, so they were removed from config/corrections.json; the saved page still has them.
+JULLOV_CORRECTIONS = [
+    {"adapter": "osteraker-web", "text": "8.30 –12.150", "read_as": "8.30 –12.15"},
+    {"adapter": "osteraker-web", "text": "2–3 januar", "read_as": "2–3 januari"},
+]
+
+
+def test_jullov_page_with_corrections():
+    """The page from 27 Nov 2026: "24 och 25 december" closed, plus two typos fixed by
+    corrections ("12.150" -> 12.15, "januar" -> januari)."""
+    from pipeline.problems import apply_corrections
     raw = {"page": (FIXTURES / "osteraker_web_jullov.html").read_text(encoding="utf-8")}
-    fixed, used, unused = apply_corrections(a.NAME, raw, load_corrections())
+    fixed, used, unused = apply_corrections(a.NAME, raw, JULLOV_CORRECTIONS)
     assert len(used) == 2 and unused == []
     assert "januarii" not in fixed["page"]
     r = a.parse(fixed, date(2026, 11, 27))
