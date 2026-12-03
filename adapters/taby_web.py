@@ -30,6 +30,11 @@ Rules:
   no default. "Stängd" means no public skating that day.
 - A day line whose time does not parse (e.g. the typo "13.300–15.15") is
   skipped with a warning.
+- A line for one date, "Söndagen den 10:de Januari är Allmis flyttad till 10,00-11,45
+  på grund av U16 DM", replaces that date's times (decimal commas read as dots; a
+  cancellation empties the day). It has no stick wording, so the moved session keeps the
+  weekly schedule's rule for that weekday when there is exactly one; it is marked changed.
+  A date beyond what the page covers is read when it comes within range.
 """
 from __future__ import annotations
 
@@ -60,6 +65,11 @@ HEADING_LIKE_RE = re.compile(r"^(vecka|ordinarie)\b|lov(et)?\b", re.I)
 CLOSED_RE = re.compile(r"^(stängd|stängt|inställd|ingen\b.*)", re.I)
 # Swedish phone numbers ("08-555 592 64") would otherwise read as a time range.
 PHONE_RE = re.compile(r"\b0\d{1,3}\s*-\s*\d{2,3}(?:\s?\d{2,3}){1,3}\b")
+# "Söndagen den 10:de Januari är Allmis flyttad till 10,00-11,45 på grund av U16 DM":
+# a change for one date (weekday, day with an optional ":de"/"e"/"a", month, then the rest).
+ONE_DATE_RE = re.compile(r"^([a-zåäö]+)\s+(?:den\s+)?(\d{1,2})(?::?(?:de|e|a))?\s+([a-zåäö]+)\b\s*(.*)$", re.I)
+# Decimal commas inside such a line ("10,00-11,45"); a comma followed by a space separates times.
+DECIMAL_COMMA_RE = re.compile(r"\b(\d{1,2}),(\d{2})\b")
 UPDATED_RE = re.compile(r"senast uppdaterad:?\s*(\d{1,2})\s+([a-zåäö]+)\s+(\d{4})", re.I)
 
 
@@ -120,6 +130,17 @@ def _day_line(line: str, where: str, warnings: list[str]) -> tuple[int, list[tup
     return wd, [(s, e, stick, note) for s, e in ranges]
 
 
+def _one_date(line: str, today: date) -> tuple[date, str] | None:
+    """'Söndagen den 10:de Januari är Allmis flyttad till …' -> (date, rest), else None."""
+    m = ONE_DATE_RE.match(line)
+    if not m or weekday_number(m.group(1)) is None:
+        return None
+    try:
+        return sv_date(m.group(2), m.group(3), today), m.group(4)
+    except (ParseError, KeyError, ValueError):
+        return None  # "Måndagar 15.00 …": not a date
+
+
 def _parse_hall(name: str, lines: list[str], today: date, warnings: list[str]) -> tuple[HallResult, date, date]:
     hid = hall_id(name)
     hall = HallResult(hall_id=hid, name=name, rink=None)
@@ -142,7 +163,26 @@ def _parse_hall(name: str, lines: list[str], today: date, warnings: list[str]) -
             span = (monday, monday + timedelta(days=max(listed)))
             (week_spans if kind == "week" else past_spans).append(span)
 
+    one_offs: list[tuple[date, list[tuple[str, str]], str | None, str]] = []  # (day, times, stick, line)
     for line in lines:
+        od = _one_date(line, today)
+        if od is not None:
+            day, rest = od
+            if day.weekday() != weekday_number(line.split()[0]):
+                warnings.append(f"{hid}: weekday does not match date in {line!r}")
+                continue
+            if day < today:
+                continue
+            rest = DECIMAL_COMMA_RE.sub(r"\1.\2", rest)
+            try:
+                ranges = time_ranges(rest)
+            except BadTimeRange:
+                ranges = []
+            if not ranges and not CLOSED_RE.search(rest) and not re.search(r"inställ|stängt|stängd", rest, re.I):
+                warnings.append(f"{hid}: could not read {line!r}")
+                continue
+            one_offs.append((day, ranges, stick_from_text(rest), line))
+            continue
         wm, rm = WEEK_RE.match(line), WEEKLY_RE.match(line) or WEEK_RANGE_RE.match(line)
         if wm or rm:
             close()
@@ -200,7 +240,7 @@ def _parse_hall(name: str, lines: list[str], today: date, warnings: list[str]) -
             warnings.append(f"{hid}: unexpected line with a time: {line!r}")
     close()
 
-    def add(d: date, s: str, e: str, stick: str, note: str | None) -> None:
+    def add(d: date, s: str, e: str, stick: str, note: str | None, changed: bool = False) -> None:
         if s < "05:00" or e > "24:00":
             warnings.append(f"{hid}: {d} {s}–{e} outside 05–24, skipped")
             return
@@ -208,15 +248,29 @@ def _parse_hall(name: str, lines: list[str], today: date, warnings: list[str]) -
         if any((x.date, x.start, x.end, x.stick) == key for x in hall.sessions):
             return
         hall.sessions.append(Session(date=d.isoformat(), start=s, end=e, stick=stick,
-                                     source_url=SOURCE_URL, note=note))
+                                     source_url=SOURCE_URL, note=note, changed=changed))
 
     overridden: set[date] = set()
+    # A one-date change replaces that day's times. Without stick wording of its own, a moved
+    # session keeps the stick rule the weekly schedule has for that weekday, if it has one.
+    for day, ranges, stick, line in one_offs:
+        window = next(((w, ts) for w, ts in templates if w[0] <= day <= w[1]), None)
+        in_week = any(a <= day <= b for a, b in week_spans)
+        if window is None and not in_week:
+            continue  # beyond what the page covers today; read again when it is
+        overridden.add(day)
+        if stick is None and window is not None:
+            usual = {sl.stick for sl in window[1] if sl.weekday == day.weekday()}
+            stick = usual.pop() if len(usual) == 1 else None
+        for s, e in ranges:
+            add(day, s, e, stick or STICK_UNKNOWN, None, changed=True)
     for a, b in week_spans:
         d = a
         while d <= b:
-            overridden.add(d)
-            for s, e, stick, note in dated.get(d, []):
-                add(d, s, e, stick, note)
+            if d not in overridden:
+                overridden.add(d)
+                for s, e, stick, note in dated.get(d, []):
+                    add(d, s, e, stick, note)
             d += timedelta(days=1)
     for window, tslots in templates:
         for sess in expand_weekly(tslots, window[0], window[1], SOURCE_URL, skip=overridden):
