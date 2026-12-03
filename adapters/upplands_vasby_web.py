@@ -19,7 +19,13 @@ with `expand_weekly` over `recurring_window(today, season start, season end)`.
 The day cell may carry a suffix ("förmiddag", "kväll"); only the weekday is used.
 Stick comes from the Klubba column per row; there is no page-wide default.
 
-The page has no section for holiday/deviating times. Any other table, or a line
+A table whose caption names one week instead ("Allmänhetens åkning (Ishall B), under
+jullovet vecka 52", "… vecka 1 2027") holds that week's times (Dec 2026, Christmas): it
+replaces the weekly template from that Monday to Sunday ("Stängt"/"Stängt för
+allmänheten" = no skating that day), and such weeks that follow on from the covered range
+extend it.
+
+Any other table, or a line
 outside the table that looks like a time or mentions closures/holidays, becomes a
 warning so a human can check it. "Senast uppdaterad: 27 oktober 2026" at the
 bottom is `source_updated`.
@@ -28,7 +34,7 @@ from __future__ import annotations
 
 import copy
 import re
-from datetime import date
+from datetime import date, timedelta
 
 from bs4 import BeautifulSoup, Tag
 
@@ -49,7 +55,9 @@ CAPTION_RE = re.compile(r"allmänhetens\s+åkning", re.I)
 RINK_RE = re.compile(r"\(\s*Ishall\s+([A-Z])\s*\)", re.I)
 FROM_WEEK_RE = re.compile(r"från\s+(?:och\s+med\s+)?(?:v\.?|vecka)\s*(\d{1,2})", re.I)
 TO_WEEK_RE = re.compile(r"(?:till|t\.\s*o\.\s*m\.?|tom)\s+(?:och\s+med\s+)?(?:v\.?|vecka)\s*(\d{1,2})", re.I)
-CLOSED_RE = re.compile(r"^(stängt|stängd|inställt|inställd|ingen\s+åkning|-|–)$", re.I)
+CLOSED_RE = re.compile(r"^(stängt|stängd|inställt|inställd|ingen\s+åkning|-|–)(\s+för\s+allmänheten)?$", re.I)
+# "under jullovet vecka 52", "vecka 1 2027": a table for that one week only.
+ONE_WEEK_RE = re.compile(r"(?:\bunder\s+[a-zåäö]+\s+)?\b(?:v\.?|vecka)\s*(\d{1,2})(?:\s+(\d{4}))?\b", re.I)
 UPDATED_RE = re.compile(r"Senast\s+uppdaterad:?\s*(\d{1,2})\s+([a-zåäö]+)\s+(\d{4})", re.I)
 # Lines outside the template that may describe times we would otherwise miss.
 SUSPICIOUS_RE = re.compile(
@@ -89,6 +97,35 @@ def _season(caption: str, today: date) -> tuple[date | None, date | None]:
         rest = rest.replace(m.group(0), "")
     if re.search(r"\d", rest):
         raise ParseError(f"Unrecognised period in caption {caption!r}")
+    return lo, hi
+
+
+def _one_week(caption: str, today: date) -> tuple[date, date] | None:
+    """(Monday, Sunday) when the caption names a single week and no från/till period."""
+    rest = RINK_RE.sub("", caption)
+    if FROM_WEEK_RE.search(rest) or TO_WEEK_RE.search(rest):
+        return None
+    m = ONE_WEEK_RE.search(rest)
+    if not m:
+        return None
+    if re.search(r"\d", rest.replace(m.group(0), "")):
+        raise ParseError(f"Unrecognised period in caption {caption!r}")
+    w = int(m.group(1))
+    y = int(m.group(2)) if m.group(2) else week_year(w, today)
+    try:
+        return iso_week_monday(y, w), iso_week_sunday(y, w)
+    except ValueError:
+        raise ParseError(f"Invalid week in caption {caption!r}") from None
+
+
+def _merge_from_start(spans: list[tuple[date, date]]) -> tuple[date, date]:
+    """The run of back-to-back spans that starts with the earliest one."""
+    spans = sorted(spans)
+    lo, hi = spans[0]
+    for a, b in spans[1:]:
+        if a > hi + timedelta(days=1):
+            break
+        hi = max(hi, b)
     return lo, hi
 
 
@@ -148,6 +185,7 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
     warnings: list[str] = []
     halls: dict[str, HallResult] = {}
     windows: list[tuple[date, date]] = []
+    weeks: list[tuple[str, date, date, list[Slot]]] = []  # one-week tables: hall, Monday, Sunday, slots
     found = False
     for table in main.find_all("table"):
         cap_el = table.find("caption")
@@ -156,9 +194,14 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
             warnings.append(f"unrecognised table on page: {norm_space(table.get_text(' '))[:120]!r}")
             continue
         found = True
-        season_from, season_to = _season(caption, today)
+        week = _one_week(caption, today)
         hid, rink, slots = _parse_table(table, caption, warnings)
         hall = halls.setdefault(hid, HallResult(hall_id=hid, name=FACILITY, rink=rink))
+        if week is not None:
+            if week[1] >= today:
+                weeks.append((hid, week[0], week[1], slots))
+            continue
+        season_from, season_to = _season(caption, today)
         window = recurring_window(today, season_from, season_to)
         if window is None:
             warnings.append(f"{hid}: template {caption!r} is not valid within the next weeks")
@@ -168,6 +211,22 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
 
     if not found:
         raise ParseError("No 'Allmänhetens åkning' table found – has the page layout changed?")
+
+    # A one-week table (holidays) replaces the weekly times for those seven days. Weeks that
+    # follow on from what is covered extend it; a week after a gap waits until it joins up.
+    if weeks:
+        spans = windows + [(max(mon, today), sun) for _, mon, sun, _ in weeks]
+        if not windows:
+            spans = sorted(spans)
+        lo, hi = _merge_from_start(spans)
+        for hid, mon, sun, slots in weeks:
+            a, b = max(mon, today, lo), min(sun, hi)
+            if a > b:
+                continue
+            hall = halls[hid]
+            hall.sessions = [x for x in hall.sessions if not mon.isoformat() <= x.date <= sun.isoformat()]
+            hall.sessions += expand_weekly(slots, a, b, SOURCE_URL)
+        windows = [(lo, hi)]
 
     for hall in halls.values():
         uniq = {(x.date, x.start, x.end, x.stick): x for x in hall.sessions}
