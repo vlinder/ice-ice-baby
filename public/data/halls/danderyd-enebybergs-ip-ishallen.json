@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": "2026-12-03T00:00",
   "covers": {
-    "from": "2026-12-03",
-    "to": "2026-12-30"
+    "from": "2026-12-04",
+    "to": "2026-12-31"
   },
   "sessions": [
     {
@@ -22,11 +22,12 @@
     },
     {
       "date": "2026-12-06",
-      "start": "13:00",
-      "end": "14:50",
-      "stick": "no_stick",
+      "start": "10:00",
+      "end": "12:00",
+      "stick": "unknown",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
-      "note": null
+      "note": "öppen för alla",
+      "changed": true
     },
     {
       "date": "2026-12-09",
@@ -109,11 +110,5 @@
       "note": null
     }
   ],
-  "problems": [
-    {
-      "hall_id": "danderyd-enebybergs-ip-ishallen",
-      "message": "danderyd-enebybergs-ip-ishallen: unreadable line 'Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch.'",
-      "source_text": "Obs! Söndag den 6/12 är isen öppen för alla kl 10-12 på grund av ishockeymatch."
-    }
-  ]
+  "problems": []
 }

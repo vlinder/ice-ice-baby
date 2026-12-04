@@ -4,8 +4,8 @@
   "adapter": "huddinge-actor",
   "source_name": "Stortorpshallen",
   "source_rink": null,
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='huddinge.actorsmartbook.se', port=443): Max retries exceeded with url: /ResourceBookingRequest.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='huddinge.actorsmartbook.se', port=443) at 0x79d2736bd100>, 'Connection to huddinge.actorsmartbook.se timed out. (connect timeout=60)'))",
   "source_updated": "2026-12-03T00:00",
   "covers": {
     "from": "2026-12-03",

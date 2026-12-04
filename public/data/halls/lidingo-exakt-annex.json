@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-03",
-    "to": "2026-12-30"
+    "from": "2026-12-04",
+    "to": "2026-12-31"
   },
   "sessions": [
-    {
-      "date": "2026-12-03",
-      "start": "10:00",
-      "end": "15:00",
-      "stick": "shared",
-      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "note": null
-    },
     {
       "date": "2026-12-04",
       "start": "10:00",
@@ -158,6 +150,14 @@
     },
     {
       "date": "2026-12-30",
+      "start": "10:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
+    },
+    {
+      "date": "2026-12-31",
       "start": "10:00",
       "end": "15:00",
       "stick": "shared",
