@@ -48,7 +48,7 @@ from bs4 import BeautifulSoup, Tag
 
 from .common import (
     STICK_UNKNOWN, AdapterResult, BadTimeRange, HallResult, ParseError, Session,
-    TIME_RANGE_RE, http_get, iso_week_monday, norm_space, recurring_window, slugify,
+    TIME_RANGE_RE, hhmm, http_get, iso_week_monday, norm_space, recurring_window, slugify,
     stick_from_text, sv_date, time_ranges, week_year, weekday_number,
 )
 
@@ -111,28 +111,64 @@ class _Halls:
                                      source_url=SOURCE_URL, note=note))
 
 
-def _parse_line(li: Tag, day: date, out: _Halls) -> None:
+CLOCK_RE = re.compile(r"\b(\d{1,2})[.:](\d{2})\b")
+# Words that join times, not wording about the session: "klockan 10.00-12.00 och klockan 16.00-19.00".
+JOIN_WORDS_RE = re.compile(r"\b(klockan|kl|och|samt)\b\.?", re.I)
+
+
+def _parse_day(lis: list[Tag], day: date, out: _Halls) -> None:
+    """One day's list. A line naming no rink and no time range ("Grillen tänds klockan 11.00")
+    is information for visitors: it becomes a note on the session open at the time it names,
+    or else on the sessions of the rink in the line above it."""
+    last_rink: str | None = None
+    notes: list[tuple[str, str | None]] = []
+    for li in lis:
+        line = norm_space(li.get_text(" "))
+        if not line:
+            continue
+        rink = _parse_line(li, day, out)
+        if rink:
+            last_rink = rink
+        elif rink is None and not TIME_RANGE_RE.search(line) and not NONE_RE.search(line):
+            notes.append((line, last_rink))
+        elif rink is None and not (NONE_RE.search(line) and not TIME_RANGE_RE.search(line)):
+            out.warnings.append(f"{day}: unexpected line {line!r}")
+    for text, after in notes:
+        sessions = [s for h in out.halls.values() for s in h.sessions if s.date == day.isoformat()]
+        m = CLOCK_RE.search(text)
+        at = hhmm(m.group(1), m.group(2)) if m else None
+        target = [s for s in sessions if at and s.start <= at < s.end]
+        if not target and after:
+            target = [s for s in out.hall(after).sessions if s.date == day.isoformat()]
+        if not target:
+            out.warnings.append(f"{day}: no session to attach {text!r} to")
+            continue
+        for s in target:
+            if text not in (s.note or ""):
+                s.note = f"{s.note}; {text}" if s.note else text
+
+
+def _parse_line(li: Tag, day: date, out: _Halls) -> str | None | bool:
+    """A rink's line -> its sessions are added and the rink is returned (False if the line
+    named a rink but could not be read). None for a line that names no rink."""
     line = norm_space(li.get_text(" "))
     m = LINE_RE.match(line)
     if not m:
-        if NONE_RE.search(line) and not TIME_RANGE_RE.search(line):
-            return  # "Ingen allmänhetens åkning!"
-        out.warnings.append(f"{day}: unexpected line {line!r}")
-        return
+        return None
     rink = m.group(1).upper() + "-hallen" if m.group(1) else "Bandyplanen"
     rest = m.group(3)
     try:
         ranges = time_ranges(rest)
     except BadTimeRange as exc:
         out.warnings.append(f"{hall_id(rink)} {day}: could not read {line!r} ({exc})")
-        return
+        return False
     if not ranges:
         if NONE_RE.search(rest) and not re.search(r"\d", rest):
             out.hall(rink)
-            return
+            return rink
         out.warnings.append(f"{hall_id(rink)} {day}: could not read {line!r}")
-        return
-    trailing = norm_space(TIME_RANGE_RE.sub(" ", re.sub(r"^\s*klockan\s+", "", rest, flags=re.I)))
+        return False
+    trailing = norm_space(JOIN_WORDS_RE.sub(" ", TIME_RANGE_RE.sub(" ", rest)))
     trailing = trailing.strip(" -–.,:!")
     stick = stick_from_text(trailing)
     note = None
@@ -141,10 +177,11 @@ def _parse_line(li: Tag, day: date, out: _Halls) -> None:
             out.warnings.append(
                 f"{hall_id(rink)} {day}: {'/'.join(s + '–' + e for s, e in ranges)} is marked {trailing!r} "
                 "(separate activity, not public skating) – skipped")
-            return
+            return rink
         stick, note = STICK_UNKNOWN, (trailing or None)
     for s, e in ranges:
         out.add(rink, day, s, e, stick, note)
+    return rink
 
 
 def parse(raw: dict[str, str], today: date) -> AdapterResult:
@@ -223,8 +260,7 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                 out.warnings.append(f"week of {monday}: time outside a day heading: {text!r}")
             continue
         if el.name in ("ul", "ol"):
-            for li in el.find_all("li"):
-                _parse_line(li, day, out)
+            _parse_day(el.find_all("li", recursive=False) or el.find_all("li"), day, out)
         elif TIME_RANGE_RE.search(text) or LINE_RE.match(text):
             out.warnings.append(f"{day}: unexpected line {text!r}")
     close_week()
@@ -237,8 +273,7 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
         d = lo
         while d <= hi:
             if not in_weeks(d):
-                for li in template.get(d.weekday(), []):
-                    _parse_line(li, d, out)
+                _parse_day(template.get(d.weekday(), []), d, out)
             d += timedelta(days=1)
         out.warnings = list(dict.fromkeys(out.warnings))  # the same line warns once, not per date
         covers_from = min([lo] + [w[0] for w in weeks])
