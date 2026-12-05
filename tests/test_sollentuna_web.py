@@ -167,3 +167,40 @@ def test_bandyplanen_wording_in_a_dated_week():
                       "<li>Bandyplanen: klockan 09.00-14.50.</li></ul>"), TODAY)
     assert r.warnings == []
     assert [(s.date, s.start, s.end) for s in r.halls[BANDY].sessions] == [("2026-11-02", "09:00", "14:50")]
+
+
+def test_info_line_becomes_a_note_and_joining_words_are_not_a_note():
+    """The page from 5 Dec 2026: Saturday and Sunday list "Grillen tänds klockan 11.00" after
+    the bandy field, and Saturday's bandy line is "klockan 10.00-12.00 och klockan 16.00-19.00"."""
+    raw = {"page": (FIXTURES / "sollentuna_web_grill.html").read_text(encoding="utf-8")}
+    r = a.parse(raw, date(2026, 12, 5))
+    assert r.warnings == []
+
+    def day(hid, d):
+        return [(s.start, s.end, s.note) for s in r.halls[hid].sessions if s.date == d]
+    grill = "Grillen tänds klockan 11.00"
+    assert day(BANDY, "2026-12-05") == [("10:00", "12:00", grill), ("16:00", "19:00", None)]
+    assert day(BANDY, "2026-12-06") == [("09:00", "17:00", grill)]
+    assert day(A, "2026-12-05") == [("12:00", "13:45", None)]   # not open at 11.00
+    assert day(BANDY, "2026-12-07") == [("09:00", "14:50", None)]
+
+
+def _week(lines: str) -> dict:
+    return _page(f"<h2>Vecka 45</h2><h3>Lördag</h3><ul>{lines}</ul>")
+
+
+def test_info_line_without_an_open_session_goes_to_the_rink_above_it():
+    r = a.parse(_week("<li>A-hallen: klockan 13.00-14.00 - Med klubba.</li>"
+                      "<li>Bandyplan: klockan 15.00-16.00</li><li>Fika i kiosken klockan 09.00</li>"), TODAY)
+    assert r.warnings == []
+    assert [s.note for s in r.halls[BANDY].sessions] == ["Fika i kiosken klockan 09.00"]
+    assert [s.note for s in r.halls[A].sessions] == [None]
+    r = a.parse(_week("<li>A-hallen: klockan 13.00-14.00 - Med klubba.</li><li>Ta med hjälm</li>"), TODAY)
+    assert [s.note for s in r.halls[A].sessions] == ["Ta med hjälm"]
+
+
+def test_unlabelled_line_with_a_time_range_still_warns():
+    r = a.parse(_week("<li>A-hallen: klockan 13.00-14.00 - Med klubba.</li><li>Extra tid 15.00-16.00</li>"), TODAY)
+    assert len(r.warnings) == 1 and "unexpected line" in r.warnings[0]
+    r = a.parse(_week("<li>Grillen tänds klockan 11.00</li>"), TODAY)  # nothing to attach it to
+    assert len(r.warnings) == 1 and "no session" in r.warnings[0]
