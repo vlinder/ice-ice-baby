@@ -34,6 +34,50 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # Actor Smartbook (Huddinge, Vaxholm) refuses connections from data-centre addresses,
+      # so those two hosts are reached through a WireGuard tunnel to a home router, which only
+      # lets this peer through to them on port 443. Only their addresses are routed through the
+      # tunnel; everything else uses the runner's own network. Skipped without the secrets
+      # (forks, or before the router is set up): the Actor sources then fail as before.
+      - name: Tunnel to Actor Smartbook
+        env:
+          WG_PRIVATE_KEY: ${{ secrets.WG_PRIVATE_KEY }}
+          WG_PRESHARED_KEY: ${{ secrets.WG_PRESHARED_KEY }}
+          WG_ROUTER_PUBLIC_KEY: ${{ secrets.WG_ROUTER_PUBLIC_KEY }}
+          WG_ENDPOINT: ${{ secrets.WG_ENDPOINT }}
+        run: |
+          if [ -z "$WG_PRIVATE_KEY" ] || [ -z "$WG_ENDPOINT" ]; then
+            echo "No tunnel secrets set; the Actor sources are read directly."
+            exit 0
+          fi
+          sudo apt-get install -y -qq wireguard-tools >/dev/null
+          ips=$(for h in huddinge.actorsmartbook.se exportservice.actorsmartbook.se; do
+                  getent ahostsv4 "$h" | awk '{print $1}'
+                done | sort -u | sed 's|$|/32|' | paste -sd, -)
+          if [ -z "$ips" ]; then
+            echo "::warning::Could not resolve the Actor hosts; not starting the tunnel."
+            exit 0
+          fi
+          sudo install -m 600 /dev/null /etc/wireguard/actor.conf
+          sudo tee /etc/wireguard/actor.conf >/dev/null <<EOF
+          [Interface]
+          Address = 10.77.0.2/32
+          PrivateKey = $WG_PRIVATE_KEY
+
+          [Peer]
+          PublicKey = $WG_ROUTER_PUBLIC_KEY
+          PresharedKey = $WG_PRESHARED_KEY
+          Endpoint = $WG_ENDPOINT
+          AllowedIPs = $ips
+          PersistentKeepalive = 25
+          EOF
+          sudo wg-quick up actor
+          if curl -sS -o /dev/null --max-time 20 https://huddinge.actorsmartbook.se/ResourceBookingRequest.aspx; then
+            echo "Actor Smartbook reachable through the tunnel ($ips)."
+          else
+            echo "::warning::Actor Smartbook not reachable through the tunnel; its sources will probably fail."
+          fi
+
       - name: Run adapters
         run: python -m pipeline.run
 
