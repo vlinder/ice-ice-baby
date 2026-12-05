@@ -6,32 +6,32 @@
   "source_rink": "Bandyplanen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-01T00:00",
+  "source_updated": "2026-12-04T00:00",
   "covers": {
-    "from": "2026-12-04",
-    "to": "2026-12-31"
+    "from": "2026-12-05",
+    "to": "2027-01-01"
   },
   "sessions": [
-    {
-      "date": "2026-12-04",
-      "start": "11:00",
-      "end": "14:50",
-      "stick": "unknown",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
-    },
     {
       "date": "2026-12-05",
       "start": "10:00",
       "end": "12:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
+      "note": "och klockan"
+    },
+    {
+      "date": "2026-12-05",
+      "start": "16:00",
+      "end": "19:00",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": "och klockan"
     },
     {
       "date": "2026-12-06",
       "start": "09:00",
-      "end": "12:00",
+      "end": "17:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
@@ -82,12 +82,20 @@
       "end": "12:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
+      "note": "och klockan"
+    },
+    {
+      "date": "2026-12-12",
+      "start": "16:00",
+      "end": "19:00",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": "och klockan"
     },
     {
       "date": "2026-12-13",
       "start": "09:00",
-      "end": "12:00",
+      "end": "17:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
@@ -138,12 +146,20 @@
       "end": "12:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
+      "note": "och klockan"
+    },
+    {
+      "date": "2026-12-19",
+      "start": "16:00",
+      "end": "19:00",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": "och klockan"
     },
     {
       "date": "2026-12-20",
       "start": "09:00",
-      "end": "12:00",
+      "end": "17:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
@@ -194,12 +210,20 @@
       "end": "12:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
+      "note": "och klockan"
+    },
+    {
+      "date": "2026-12-26",
+      "start": "16:00",
+      "end": "19:00",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": "och klockan"
     },
     {
       "date": "2026-12-27",
       "start": "09:00",
-      "end": "12:00",
+      "end": "17:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
@@ -235,7 +259,56 @@
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "note": null
+    },
+    {
+      "date": "2027-01-01",
+      "start": "11:00",
+      "end": "14:50",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": null,
+      "message": "2026-12-05: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-06: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-12: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-13: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-19: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-20: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-26: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    },
+    {
+      "hall_id": null,
+      "message": "2026-12-27: unexpected line 'Grillen tänds klockan 11.00'",
+      "source_text": "Grillen tänds klockan 11.00"
+    }
+  ]
 }
