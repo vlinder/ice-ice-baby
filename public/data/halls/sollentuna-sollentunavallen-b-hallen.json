@@ -8,50 +8,9 @@
   "error": null,
   "source_updated": "2026-12-04T00:00",
   "covers": {
-    "from": "2026-12-05",
-    "to": "2027-01-01"
+    "from": "2026-12-06",
+    "to": "2027-01-02"
   },
   "sessions": [],
-  "problems": [
-    {
-      "hall_id": null,
-      "message": "2026-12-05: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-06: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-12: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-13: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-19: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-20: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-26: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    },
-    {
-      "hall_id": null,
-      "message": "2026-12-27: unexpected line 'Grillen tänds klockan 11.00'",
-      "source_text": "Grillen tänds klockan 11.00"
-    }
-  ]
+  "problems": []
 }

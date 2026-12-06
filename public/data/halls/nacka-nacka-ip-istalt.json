@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-05",
-    "to": "2026-12-23"
+    "from": "2026-12-06",
+    "to": "2026-12-26"
   },
   "sessions": [
     {
@@ -22,6 +22,14 @@
     },
     {
       "date": "2026-12-19",
+      "start": "11:45",
+      "end": "13:45",
+      "stick": "with_stick",
+      "source_url": "https://nacka.rbok.se/informationstavla?id=a4d7b5df-2c80-409f-ac9d-da8d6366284b",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
       "start": "11:45",
       "end": "13:45",
       "stick": "with_stick",

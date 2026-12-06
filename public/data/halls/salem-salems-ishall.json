@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-05",
+    "from": "2026-12-06",
     "to": "2026-12-18"
   },
   "sessions": [
-    {
-      "date": "2026-12-05",
-      "start": "12:30",
-      "end": "15:20",
-      "stick": "shared",
-      "source_url": "https://ifksalem.web.sportadmin.se/sida/?ID=623188",
-      "note": null
-    },
     {
       "date": "2026-12-08",
       "start": "14:30",
