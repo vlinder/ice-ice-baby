@@ -8,26 +8,10 @@
   "error": null,
   "source_updated": "2026-12-04T00:00",
   "covers": {
-    "from": "2026-12-06",
-    "to": "2027-01-10"
+    "from": "2026-12-07",
+    "to": "2027-01-17"
   },
   "sessions": [
-    {
-      "date": "2026-12-06",
-      "start": "08:00",
-      "end": "09:15",
-      "stick": "shared",
-      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
-      "note": null
-    },
-    {
-      "date": "2026-12-06",
-      "start": "12:00",
-      "end": "14:00",
-      "stick": "shared",
-      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
-      "note": null
-    },
     {
       "date": "2026-12-07",
       "start": "08:00",
@@ -320,6 +304,70 @@
       "date": "2027-01-10",
       "start": "12:00",
       "end": "14:00",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-11",
+      "start": "08:00",
+      "end": "15:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-12",
+      "start": "08:00",
+      "end": "15:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-13",
+      "start": "08:00",
+      "end": "15:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-14",
+      "start": "08:00",
+      "end": "15:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-15",
+      "start": "08:00",
+      "end": "15:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-16",
+      "start": "12:00",
+      "end": "14:00",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-17",
+      "start": "08:00",
+      "end": "09:15",
+      "stick": "shared",
+      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
+      "note": null
+    },
+    {
+      "date": "2027-01-17",
+      "start": "12:00",
+      "end": "13:00",
       "stick": "shared",
       "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
       "note": null

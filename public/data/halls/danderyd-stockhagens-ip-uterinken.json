@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": "2026-12-03T00:00",
   "covers": {
-    "from": "2026-12-06",
-    "to": "2027-01-02"
+    "from": "2026-12-07",
+    "to": "2027-01-03"
   },
   "sessions": [
-    {
-      "date": "2026-12-06",
-      "start": "12:00",
-      "end": "14:30",
-      "stick": "no_stick",
-      "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
-      "note": null
-    },
     {
       "date": "2026-12-12",
       "start": "12:00",
@@ -70,6 +62,14 @@
     },
     {
       "date": "2027-01-02",
+      "start": "12:00",
+      "end": "14:30",
+      "stick": "no_stick",
+      "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
+      "note": null
+    },
+    {
+      "date": "2027-01-03",
       "start": "12:00",
       "end": "14:30",
       "stick": "no_stick",
