@@ -4,8 +4,8 @@
   "adapter": "upplands-vasby-web",
   "source_name": "Vilundaparkens ishall",
   "source_rink": "Ishall B",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ParseError: Unrecognised period in caption 'Allmänhetens åkning (Ishall B), vecka 44–51'",
   "source_updated": "2026-12-03T00:00",
   "covers": {
     "from": "2026-12-07",

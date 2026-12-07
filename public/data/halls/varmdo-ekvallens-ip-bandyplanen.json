@@ -6,7 +6,7 @@
   "source_rink": "Bandyplanen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-01T00:00",
+  "source_updated": "2026-12-07T00:00",
   "covers": {
     "from": "2026-12-07",
     "to": "2027-01-03"
@@ -102,7 +102,15 @@
     },
     {
       "date": "2026-12-12",
-      "start": "17:00",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": null
+    },
+    {
+      "date": "2026-12-12",
+      "start": "18:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -118,7 +126,7 @@
     },
     {
       "date": "2026-12-13",
-      "start": "17:00",
+      "start": "19:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -214,7 +222,15 @@
     },
     {
       "date": "2026-12-19",
-      "start": "17:00",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": null
+    },
+    {
+      "date": "2026-12-19",
+      "start": "18:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -230,7 +246,7 @@
     },
     {
       "date": "2026-12-20",
-      "start": "17:00",
+      "start": "19:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -326,7 +342,15 @@
     },
     {
       "date": "2026-12-26",
-      "start": "17:00",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
+      "start": "18:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -342,7 +366,7 @@
     },
     {
       "date": "2026-12-27",
-      "start": "17:00",
+      "start": "19:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -438,7 +462,15 @@
     },
     {
       "date": "2027-01-02",
-      "start": "17:00",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-02",
+      "start": "18:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
@@ -454,7 +486,7 @@
     },
     {
       "date": "2027-01-03",
-      "start": "17:00",
+      "start": "19:00",
       "end": "22:00",
       "stick": "shared",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
