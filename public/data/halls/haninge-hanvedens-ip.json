@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-07",
-    "to": "2027-01-25"
+    "from": "2026-12-08",
+    "to": "2027-01-26"
   },
   "sessions": [
     {
@@ -464,6 +464,14 @@
       "date": "2027-01-25",
       "start": "14:00",
       "end": "15:45",
+      "stick": "shared",
+      "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
+      "note": null
+    },
+    {
+      "date": "2027-01-26",
+      "start": "14:00",
+      "end": "16:00",
       "stick": "shared",
       "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
       "note": null
