@@ -6,7 +6,7 @@
   "source_rink": "Uterink",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-03T12:04",
+  "source_updated": "2026-12-08T09:04",
   "covers": {
     "from": "2026-12-07",
     "to": "2026-12-13"
@@ -23,30 +23,6 @@
     {
       "date": "2026-12-07",
       "start": "18:30",
-      "end": "23:00",
-      "stick": "shared",
-      "source_url": "https://motionera.stockholm/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-08",
-      "start": "08:00",
-      "end": "16:30",
-      "stick": "shared",
-      "source_url": "https://motionera.stockholm/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-08",
-      "start": "18:30",
-      "end": "23:00",
-      "stick": "shared",
-      "source_url": "https://motionera.stockholm/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-09",
-      "start": "08:00",
       "end": "23:00",
       "stick": "shared",
       "source_url": "https://motionera.stockholm/skridskoakning/",

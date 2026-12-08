@@ -1,15 +1,15 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-08T06:24:15+01:00",
+  "generated_at": "2026-12-08T12:23:42+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
       "municipality": "Stockholm",
       "source_url": "https://motionera.stockholm/skridskoakning/",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -19,10 +19,10 @@
       "adapter": "tyreso-rbok",
       "municipality": "Tyresö",
       "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -32,10 +32,10 @@
       "adapter": "botkyrka-rbok",
       "municipality": "Botkyrka",
       "source_url": "https://botkyrka.rbok.se/informationstavla?id=9cba6a4b-91b5-4dc1-9668-0fbdf7e09b28",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -45,10 +45,10 @@
       "adapter": "haninge-rbok",
       "municipality": "Haninge",
       "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -58,10 +58,10 @@
       "adapter": "nacka-rbok",
       "municipality": "Nacka",
       "source_url": "https://nacka.rbok.se/informationstavla?id=a4d7b5df-2c80-409f-ac9d-da8d6366284b",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -71,10 +71,10 @@
       "adapter": "norrtalje-rbok",
       "municipality": "Norrtälje",
       "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -84,10 +84,10 @@
       "adapter": "vallentuna-rbok",
       "municipality": "Vallentuna",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -97,10 +97,10 @@
       "adapter": "sodertalje-frigo",
       "municipality": "Södertälje",
       "source_url": "https://sodertalje.fri-go.se/bokning/lista.aspx?dagar=7&typer=9&falt=tid,boktyp,verk,eget&obj=35&c=7508",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": "Every booking list says 'Inga aktuella bokningar att visa'",
       "corrections_used": [],
@@ -110,10 +110,10 @@
       "adapter": "jarfalla-frigo",
       "municipality": "Järfälla",
       "source_url": "https://jarfalla.fri-go.se/bokning/default.aspx",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -123,10 +123,10 @@
       "adapter": "ekero-interbook",
       "municipality": "Ekerö",
       "source_url": "https://ekero.interbook.se/DisplayBookingList?c=eyJ2IjoxLCJ0IjoiQWxsbcOkbmhldGVucyDDpWtuaW5nIiwic3QiOnRydWUsImQiOjYwLCJtIjo1MCwicCI6ZmFsc2UsInMiOjAsImZtdCI6MCwicmYiOjIsImYiOlsxLDIsNCw1LDYsMTBdLCJvIjpbMjAzLDI0MV0sImJ0IjpbXSwiZXUiOltdLCJhdCI6WzIyMiwyMjMsMzZdfQ2",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -136,10 +136,10 @@
       "adapter": "salem-sportadmin",
       "municipality": "Salem",
       "source_url": "https://ifksalem.web.sportadmin.se/sida/?ID=623188",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -149,7 +149,7 @@
       "adapter": "vaxholm-actor",
       "municipality": "Vaxholm",
       "source_url": "https://exportservice.actorsmartbook.se/ExportGridStyle.aspx?com=6bb4f0a4-3cd1-49c9-84e9-4e72a5e3aa16&con=1d8d1d00-2c01-4187-b4b9-ab53de6d1981",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "error",
       "error": "ReadTimeout: HTTPSConnectionPool(host='exportservice.actorsmartbook.se', port=443): Read timed out. (read timeout=30)",
       "fetched_at": "2026-12-03T17:30:52+01:00",
@@ -159,7 +159,7 @@
       "adapter": "huddinge-actor",
       "municipality": "Huddinge",
       "source_url": "https://huddinge.actorsmartbook.se/ResourceBookingRequest.aspx",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "error",
       "error": "ReadTimeout: HTTPSConnectionPool(host='huddinge.actorsmartbook.se', port=443): Read timed out. (read timeout=60)",
       "fetched_at": "2026-12-03T17:30:52+01:00",
@@ -169,10 +169,10 @@
       "adapter": "danderyd-web",
       "municipality": "Danderyd",
       "source_url": "https://www.danderyd.se/uppleva-och-gora/idrott-motion-och-friluftsliv/idrott/ishallar-och-uterinkar/",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -182,11 +182,18 @@
       "adapter": "lidingo-web",
       "municipality": "Lidingö",
       "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
-      "warnings": [],
+      "fetched_at": "2026-12-08T12:21:38+01:00",
+      "warnings": [
+        "lidingo-lidingovallens-rink: unknown weekday in row ['Onsdag 9/12', 'Ej mellan 09.00-10.00', 'Skolbokning']",
+        "lidingo-lidingovallens-rink: unknown weekday in row ['Fredag 11/12', 'Ej mellan 12.30-13.30', 'Skolbokning']",
+        "lidingo-exakt-annex: unknown weekday in row ['Måndag 7/12', 'Ej mellan 10.00-13.00', 'Skolbokning']",
+        "lidingo-exakt-annex: unknown weekday in row ['Tisdag 8/12', 'Ej mellan 10.00-13.30', 'Skolbokning']",
+        "lidingo-exakt-annex: unknown weekday in row ['Torsdag 10/12', 'Ej mellan 10.00-15.00', 'Skolbokning']",
+        "lidingo-exakt-annex: unknown weekday in row ['Fredag 11/12', 'Ej mellan 9.45-15.00', 'Skolbokning']"
+      ],
       "empty_reason": null,
       "corrections_used": [],
       "corrections_unused": []
@@ -195,10 +202,10 @@
       "adapter": "nynashamn-web",
       "municipality": "Nynäshamn",
       "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -208,10 +215,10 @@
       "adapter": "osteraker-web",
       "municipality": "Österåker",
       "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -221,10 +228,10 @@
       "adapter": "sigtuna-web",
       "municipality": "Sigtuna",
       "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -234,10 +241,10 @@
       "adapter": "sollentuna-web",
       "municipality": "Sollentuna",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -247,10 +254,10 @@
       "adapter": "solna-web",
       "municipality": "Solna",
       "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -260,10 +267,10 @@
       "adapter": "sundbyberg-web",
       "municipality": "Sundbyberg",
       "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -273,10 +280,10 @@
       "adapter": "taby-web",
       "municipality": "Täby",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -286,10 +293,10 @@
       "adapter": "upplands-bro-web",
       "municipality": "Upplands-Bro",
       "source_url": "https://www.upplands-bro.se/is",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": "Season not started: the page says the ice is being prepared and lists no times",
       "corrections_used": [],
@@ -299,7 +306,7 @@
       "adapter": "upplands-vasby-web",
       "municipality": "Upplands Väsby",
       "source_url": "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/ishallar",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "error",
       "error": "ParseError: Unrecognised period in caption 'Allmänhetens åkning (Ishall B), vecka 44–51'",
       "fetched_at": "2026-12-07T06:24:53+01:00",
@@ -309,10 +316,10 @@
       "adapter": "varmdo-web",
       "municipality": "Värmdö",
       "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
-      "last_attempt_at": "2026-12-08T06:22:18+01:00",
+      "last_attempt_at": "2026-12-08T12:21:38+01:00",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-08T06:22:18+01:00",
+      "fetched_at": "2026-12-08T12:21:38+01:00",
       "warnings": [],
       "empty_reason": null,
       "corrections_used": [],
@@ -453,8 +460,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/ekero-svanangen-ip.json",
-      "version": "b7963882dfd6",
-      "changed_at": "2026-12-08T06:24:15+01:00"
+      "version": "d55ecf43e359",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "ekero-trakvistavallen",
@@ -657,8 +664,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/lidingo-exakt-annex.json",
-      "version": "dd5ebef6deff",
-      "changed_at": "2026-12-08T06:24:15+01:00"
+      "version": "de310ec75632",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "lidingo-exakt-arena",
@@ -691,8 +698,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/lidingo-lidingovallens-rink.json",
-      "version": "05dbcb4b0d30",
-      "changed_at": "2026-12-08T06:24:15+01:00"
+      "version": "18fad0dd710b",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "nacka-bjorknas-ip-ishall",
@@ -1014,8 +1021,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-farsta-idrottsplats-ishallen.json",
-      "version": "f040b7be04b3",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "b3b2d947f56b",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-grimsta-idrottsplats-ishallen",
@@ -1031,8 +1038,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-grimsta-idrottsplats-ishallen.json",
-      "version": "720b27c258d0",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "c57dc593a39e",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-gubbangens-idrottsplats-bandyhallen",
@@ -1048,8 +1055,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-gubbangens-idrottsplats-bandyhallen.json",
-      "version": "6deb2e7d6374",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "c1b5238a15ea",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-gubbangens-idrottsplats-bandyplanen",
@@ -1065,8 +1072,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-gubbangens-idrottsplats-bandyplanen.json",
-      "version": "3ba680d2e196",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "3202cbdbc616",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-husby-ishallen",
@@ -1082,8 +1089,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-husby-ishallen.json",
-      "version": "25e899c1613f",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "ae8d1a2b3cfc",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-karrtorps-idrottsplats-ishallen",
@@ -1099,8 +1106,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-karrtorps-idrottsplats-ishallen.json",
-      "version": "311829dd65e9",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "250d746bfd8e",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-malarhojdens-idrottsplats-ishall-a",
@@ -1116,8 +1123,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-malarhojdens-idrottsplats-ishall-a.json",
-      "version": "79618a44c27d",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "05e3ad02d0d3",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-spanga-idrottsplats-bandyplanen",
@@ -1133,8 +1140,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-spanga-idrottsplats-bandyplanen.json",
-      "version": "bf7e9939ae5d",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "9ec75ae38901",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-spanga-idrottsplats-ishallen",
@@ -1150,8 +1157,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-spanga-idrottsplats-ishallen.json",
-      "version": "9f45d66eb20c",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "a7003832e738",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-spanga-idrottsplats-uterink",
@@ -1167,8 +1174,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-spanga-idrottsplats-uterink.json",
-      "version": "53f4c4de5125",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "9310dab748ba",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-stora-mossens-idrottsplats-a-hallen",
@@ -1184,8 +1191,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-stora-mossens-idrottsplats-a-hallen.json",
-      "version": "b7c93bc63f83",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "43bba24e621a",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-stora-mossens-idrottsplats-b-hallen",
@@ -1201,8 +1208,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-stora-mossens-idrottsplats-b-hallen.json",
-      "version": "7a241fdb195b",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "044a570f1b4d",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-zinkensdamms-idrottsplats-bandyplanen",
@@ -1218,8 +1225,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-zinkensdamms-idrottsplats-bandyplanen.json",
-      "version": "6681e1f50e3b",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "817eff87b8a5",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-zinkensdamms-idrottsplats-ishallen",
@@ -1235,8 +1242,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-zinkensdamms-idrottsplats-ishallen.json",
-      "version": "5f375665f099",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "26d26d923801",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-ostermalms-idrottsplats-ishallen",
@@ -1252,8 +1259,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-ostermalms-idrottsplats-ishallen.json",
-      "version": "8af8bc092e4a",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "2372646fe1ee",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-ostermalms-idrottsplats-uteisen-halvmanar",
@@ -1269,8 +1276,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-ostermalms-idrottsplats-uteisen-halvmanar.json",
-      "version": "71dd82575615",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "e9b557212169",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "stockholm-ostermalms-idrottsplats-uteisen-rundbana",
@@ -1286,8 +1293,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/stockholm-ostermalms-idrottsplats-uteisen-rundbana.json",
-      "version": "a1e60032938b",
-      "changed_at": "2026-12-07T06:27:20+01:00"
+      "version": "3b10e50c6f61",
+      "changed_at": "2026-12-08T12:23:42+01:00"
     },
     {
       "id": "sundbyberg-tulehallen",

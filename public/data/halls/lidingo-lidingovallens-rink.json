@@ -293,5 +293,16 @@
       "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "lidingo-lidingovallens-rink",
+      "message": "lidingo-lidingovallens-rink: unknown weekday in row ['Onsdag 9/12', 'Ej mellan 09.00-10.00', 'Skolbokning']",
+      "source_text": "Onsdag 9/12"
+    },
+    {
+      "hall_id": "lidingo-lidingovallens-rink",
+      "message": "lidingo-lidingovallens-rink: unknown weekday in row ['Fredag 11/12', 'Ej mellan 12.30-13.30', 'Skolbokning']",
+      "source_text": "Fredag 11/12"
+    }
+  ]
 }

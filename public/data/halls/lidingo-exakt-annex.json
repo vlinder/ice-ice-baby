@@ -157,5 +157,26 @@
       "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "lidingo-exakt-annex",
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Måndag 7/12', 'Ej mellan 10.00-13.00', 'Skolbokning']",
+      "source_text": "Måndag 7/12"
+    },
+    {
+      "hall_id": "lidingo-exakt-annex",
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Tisdag 8/12', 'Ej mellan 10.00-13.30', 'Skolbokning']",
+      "source_text": "Tisdag 8/12"
+    },
+    {
+      "hall_id": "lidingo-exakt-annex",
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Torsdag 10/12', 'Ej mellan 10.00-15.00', 'Skolbokning']",
+      "source_text": "Torsdag 10/12"
+    },
+    {
+      "hall_id": "lidingo-exakt-annex",
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Fredag 11/12', 'Ej mellan 9.45-15.00', 'Skolbokning']",
+      "source_text": "Fredag 11/12"
+    }
+  ]
 }
