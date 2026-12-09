@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-08",
+    "from": "2026-12-09",
     "to": "2027-01-28"
   },
   "sessions": [
-    {
-      "date": "2026-12-08",
-      "start": "15:00",
-      "end": "16:30",
-      "stick": "unknown",
-      "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
-      "note": "Allmänhetens åkning endast boll tillåtet"
-    },
     {
       "date": "2026-12-09",
       "start": "15:00",
@@ -390,6 +382,14 @@
     },
     {
       "date": "2027-01-27",
+      "start": "15:00",
+      "end": "16:30",
+      "stick": "unknown",
+      "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
+      "note": "Allmänhetens åkning endast boll tillåtet"
+    },
+    {
+      "date": "2027-01-28",
       "start": "15:00",
       "end": "16:30",
       "stick": "unknown",
