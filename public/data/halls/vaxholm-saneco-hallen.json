@@ -5,7 +5,7 @@
   "source_name": "Saneco Hallen",
   "source_rink": null,
   "status": "stale",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='exportservice.actorsmartbook.se', port=443): Max retries exceeded with url: /ExportGridStyle.aspx?com=6bb4f0a4-3cd1-49c9-84e9-4e72a5e3aa16&con=1d8d1d00-2c01-4187-b4b9-ab53de6d1981 (Caused by ConnectTimeoutError(<HTTPSConnection(host='exportservice.actorsmartbook.se', port=443) at 0x7af3b9d536b0>, 'Connection to exportservice.actorsmartbook.se timed out. (connect timeout=30)'))",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='exportservice.actorsmartbook.se', port=443): Max retries exceeded with url: /ExportGridStyle.aspx?com=6bb4f0a4-3cd1-49c9-84e9-4e72a5e3aa16&con=1d8d1d00-2c01-4187-b4b9-ab53de6d1981 (Caused by ConnectTimeoutError(<HTTPSConnection(host='exportservice.actorsmartbook.se', port=443) at 0x7f4e501b7470>, 'Connection to exportservice.actorsmartbook.se timed out. (connect timeout=30)'))",
   "source_updated": null,
   "covers": {
     "from": "2026-12-03",
