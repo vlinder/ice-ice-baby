@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-09",
-    "to": "2027-01-29"
+    "from": "2026-12-10",
+    "to": "2027-01-30"
   },
   "sessions": [
     {
@@ -368,6 +368,22 @@
       "date": "2027-01-28",
       "start": "14:15",
       "end": "16:00",
+      "stick": "with_stick",
+      "source_url": "https://botkyrka.rbok.se/informationstavla?id=9cba6a4b-91b5-4dc1-9668-0fbdf7e09b28",
+      "note": null
+    },
+    {
+      "date": "2027-01-29",
+      "start": "14:15",
+      "end": "16:00",
+      "stick": "with_stick",
+      "source_url": "https://botkyrka.rbok.se/informationstavla?id=9cba6a4b-91b5-4dc1-9668-0fbdf7e09b28",
+      "note": null
+    },
+    {
+      "date": "2027-01-30",
+      "start": "12:15",
+      "end": "15:00",
       "stick": "with_stick",
       "source_url": "https://botkyrka.rbok.se/informationstavla?id=9cba6a4b-91b5-4dc1-9668-0fbdf7e09b28",
       "note": null
