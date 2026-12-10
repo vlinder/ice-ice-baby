@@ -101,6 +101,14 @@
       "note": null
     },
     {
+      "date": "2026-12-26",
+      "start": "10:00",
+      "end": "11:15",
+      "stick": "no_stick",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
+    },
+    {
       "date": "2026-12-27",
       "start": "10:00",
       "end": "11:15",
@@ -121,14 +129,6 @@
       "start": "08:00",
       "end": "14:45",
       "stick": "no_stick",
-      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "note": null
-    },
-    {
-      "date": "2026-12-31",
-      "start": "11:00",
-      "end": "14:45",
-      "stick": "with_stick",
       "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
       "note": null
     },
@@ -155,7 +155,91 @@
       "stick": "with_stick",
       "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
       "note": null
+    },
+    {
+      "date": "2027-01-06",
+      "start": "08:00",
+      "end": "14:45",
+      "stick": "no_stick",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '24' in '24, 29, 30 och 31 december'",
+      "source_text": "24"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '29' in '24, 29, 30 och 31 december'",
+      "source_text": "29"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '30' in '24, 29, 30 och 31 december'",
+      "source_text": "30"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '13-14 februari' in '13-14 februari'",
+      "source_text": "13-14 februari"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '2' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "2"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '3' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "3"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '4' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "4"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '27' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "27"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '28' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "28"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '30' in '2, 3, 4, 27, 28, 30 och 31 mars'",
+      "source_text": "30"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '1' in '1 och 4 april'",
+      "source_text": "1"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '1' in '1, 15, 16, 22 och 23 maj'",
+      "source_text": "1"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '15' in '1, 15, 16, 22 och 23 maj'",
+      "source_text": "15"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '16' in '1, 15, 16, 22 och 23 maj'",
+      "source_text": "16"
+    },
+    {
+      "hall_id": "lidingo-exakt-arena",
+      "message": "lidingo-exakt-arena: could not read deviation '22' in '1, 15, 16, 22 och 23 maj'",
+      "source_text": "22"
+    }
+  ]
 }

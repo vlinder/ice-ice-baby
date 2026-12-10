@@ -6,7 +6,7 @@
   "source_rink": null,
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-03T00:00",
+  "source_updated": "2026-12-10T00:00",
   "covers": {
     "from": "2026-12-10",
     "to": "2027-01-06"
@@ -237,5 +237,91 @@
       "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 21/12 15,00-15,45 utan klubba'",
+      "source_text": "Måndag 21/12 15,00-15,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 22/12 15,00-15,45 med klubba'",
+      "source_text": "Tisdag 22/12 15,00-15,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Onsdag 23/12 12,00-13,45 utan klubba'",
+      "source_text": "Onsdag 23/12 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: unexpected line with a time: 'Juldagen 12,00-15,45 med klubba'",
+      "source_text": "Juldagen 12,00-15,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: unexpected line with a time: 'Annandagen 13,00-15,45 utan klubba'",
+      "source_text": "Annandagen 13,00-15,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 27/12 12,00-13,45 med klubba'",
+      "source_text": "Söndag 27/12 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 28/12 12,00-13,45 utan klubba'",
+      "source_text": "Måndag 28/12 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 29/12 12,00-13,45 med klubba'",
+      "source_text": "Tisdag 29/12 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Onsdag 30/12 12,00-13,45 utan klubba'",
+      "source_text": "Onsdag 30/12 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Lördag 2/1 12,00-13,45 med klubba'",
+      "source_text": "Lördag 2/1 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 3/1 12,00-13,45 utan klubba'",
+      "source_text": "Söndag 3/1 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 4/1 12,00-13,45 med klubba'",
+      "source_text": "Måndag 4/1 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 5/1 12,00-13,45 utan klubba'",
+      "source_text": "Tisdag 5/1 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Torsdag 7/1 12,00-13,45 med klubba'",
+      "source_text": "Torsdag 7/1 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Fredag 8/1 12,00-13,45 utan klubba'",
+      "source_text": "Fredag 8/1 12,00-13,45 utan klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Lördag 9/1 12,00-13,45 med klubba'",
+      "source_text": "Lördag 9/1 12,00-13,45 med klubba"
+    },
+    {
+      "hall_id": "taby-tibble-ishall",
+      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 10/1 10,00-11,45 utan klubba'",
+      "source_text": "Söndag 10/1 10,00-11,45 utan klubba"
+    }
+  ]
 }

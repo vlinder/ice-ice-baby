@@ -6,10 +6,10 @@
   "source_rink": "B-hallen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-08T09:04",
+  "source_updated": "2026-12-10T14:18",
   "covers": {
     "from": "2026-12-07",
-    "to": "2026-12-13"
+    "to": "2026-12-20"
   },
   "sessions": [
     {
@@ -46,6 +46,54 @@
     },
     {
       "date": "2026-12-13",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-14",
+      "start": "09:30",
+      "end": "14:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "14:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "14:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "14:30",
+      "stick": "with_stick",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-19",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-20",
       "start": "12:00",
       "end": "13:30",
       "stick": "shared",

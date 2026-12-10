@@ -13,14 +13,6 @@
   },
   "sessions": [
     {
-      "date": "2026-12-10",
-      "start": "14:00",
-      "end": "16:00",
-      "stick": "shared",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
-      "note": null
-    },
-    {
       "date": "2026-12-11",
       "start": "14:00",
       "end": "20:00",
@@ -33,14 +25,6 @@
       "start": "13:30",
       "end": "16:00",
       "stick": "no_stick",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
-      "note": null
-    },
-    {
-      "date": "2026-12-13",
-      "start": "13:30",
-      "end": "16:00",
-      "stick": "with_stick",
       "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
       "note": null
     },
@@ -160,7 +144,7 @@
       "date": "2026-12-26",
       "start": "15:00",
       "end": "19:00",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://haninge.rbok.se/informationstavla?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559",
       "note": null
     },

@@ -101,6 +101,14 @@
       "note": null
     },
     {
+      "date": "2026-12-25",
+      "start": "10:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
+    },
+    {
       "date": "2026-12-28",
       "start": "10:00",
       "end": "15:00",
@@ -133,6 +141,14 @@
       "note": null
     },
     {
+      "date": "2027-01-01",
+      "start": "10:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
+    },
+    {
       "date": "2027-01-04",
       "start": "10:00",
       "end": "15:00",
@@ -142,6 +158,14 @@
     },
     {
       "date": "2027-01-05",
+      "start": "10:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
+      "note": null
+    },
+    {
+      "date": "2027-01-06",
       "start": "10:00",
       "end": "15:00",
       "stick": "shared",
@@ -169,6 +193,11 @@
       "hall_id": "lidingo-exakt-annex",
       "message": "lidingo-exakt-annex: unknown weekday in row ['Fredag 11/12', 'Ej mellan 9.45-15.00', 'Skolbokning']",
       "source_text": "Fredag 11/12"
+    },
+    {
+      "hall_id": "lidingo-exakt-annex",
+      "message": "lidingo-exakt-annex: could not read deviation '24-25 december' in '24-25 december'",
+      "source_text": "24-25 december"
     }
   ]
 }
