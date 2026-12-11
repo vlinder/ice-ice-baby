@@ -6,7 +6,7 @@
   "source_rink": "Ishallen",
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-10T14:18",
+  "source_updated": "2026-12-11T12:10",
   "covers": {
     "from": "2026-12-07",
     "to": "2026-12-20"
@@ -39,14 +39,6 @@
     {
       "date": "2026-12-10",
       "start": "10:30",
-      "end": "15:00",
-      "stick": "shared",
-      "source_url": "https://motionera.stockholm/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-11",
-      "start": "08:00",
       "end": "15:00",
       "stick": "shared",
       "source_url": "https://motionera.stockholm/skridskoakning/",
