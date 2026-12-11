@@ -13,14 +13,6 @@
   },
   "sessions": [
     {
-      "date": "2026-12-11",
-      "start": "12:00",
-      "end": "14:45",
-      "stick": "with_stick",
-      "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
-      "note": null
-    },
-    {
       "date": "2026-12-12",
       "start": "18:00",
       "end": "19:45",
