@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-10",
+    "from": "2026-12-11",
     "to": "2027-01-30"
   },
   "sessions": [
-    {
-      "date": "2026-12-10",
-      "start": "15:00",
-      "end": "16:30",
-      "stick": "unknown",
-      "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
-      "note": "INSTÄLLT PGA VÄDER OCH VIND -Allmänhetens åkning endast boll tillåtet"
-    },
     {
       "date": "2026-12-11",
       "start": "15:00",
@@ -392,6 +384,14 @@
       "date": "2027-01-29",
       "start": "15:00",
       "end": "16:30",
+      "stick": "unknown",
+      "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
+      "note": "Allmänhetens åkning endast boll tillåtet"
+    },
+    {
+      "date": "2027-01-30",
+      "start": "11:00",
+      "end": "17:00",
       "stick": "unknown",
       "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
       "note": "Allmänhetens åkning endast boll tillåtet"
