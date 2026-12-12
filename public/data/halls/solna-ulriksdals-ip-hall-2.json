@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": "2026-11-26T00:00",
   "covers": {
-    "from": "2026-12-11",
-    "to": "2027-01-07"
+    "from": "2026-12-12",
+    "to": "2027-01-08"
   },
   "sessions": [
-    {
-      "date": "2026-12-11",
-      "start": "12:00",
-      "end": "13:30",
-      "stick": "shared",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
     {
       "date": "2026-12-12",
       "start": "08:00",
@@ -198,6 +190,14 @@
     },
     {
       "date": "2027-01-06",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-08",
       "start": "12:00",
       "end": "13:30",
       "stick": "shared",

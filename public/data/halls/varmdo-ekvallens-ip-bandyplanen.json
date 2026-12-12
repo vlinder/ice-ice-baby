@@ -8,27 +8,11 @@
   "error": null,
   "source_updated": "2026-12-07T00:00",
   "covers": {
-    "from": "2026-12-11",
-    "to": "2027-01-07"
+    "from": "2026-12-12",
+    "to": "2027-01-08"
   },
   "sessions": [
     {
-      "date": "2026-12-11",
-      "start": "09:00",
-      "end": "11:30",
-      "stick": "shared",
-      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
-      "note": "isvård 11:30–12:00"
-    },
-    {
-      "date": "2026-12-11",
-      "start": "12:00",
-      "end": "15:30",
-      "stick": "shared",
-      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
-      "note": null
-    },
-    {
       "date": "2026-12-12",
       "start": "08:30",
       "end": "09:30",
@@ -486,6 +470,22 @@
     },
     {
       "date": "2027-01-07",
+      "start": "12:00",
+      "end": "15:30",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-08",
+      "start": "09:00",
+      "end": "11:30",
+      "stick": "shared",
+      "source_url": "https://www.varmdo.se/upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html",
+      "note": "isvård 11:30–12:00"
+    },
+    {
+      "date": "2027-01-08",
       "start": "12:00",
       "end": "15:30",
       "stick": "shared",
