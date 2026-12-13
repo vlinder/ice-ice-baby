@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": "2026-12-07T00:00",
   "covers": {
-    "from": "2026-12-12",
-    "to": "2027-01-08"
+    "from": "2026-12-13",
+    "to": "2027-01-09"
   },
   "sessions": [
-    {
-      "date": "2026-12-12",
-      "start": "13:00",
-      "end": "14:45",
-      "stick": "no_stick",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": null
-    },
     {
       "date": "2026-12-14",
       "start": "11:00",
@@ -327,6 +319,14 @@
     {
       "date": "2027-01-08",
       "start": "12:00",
+      "end": "14:45",
+      "stick": "no_stick",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-09",
+      "start": "13:00",
       "end": "14:45",
       "stick": "no_stick",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
