@@ -4,8 +4,8 @@
   "adapter": "sigtuna-web",
   "source_name": "Pinbackshallen",
   "source_rink": "A-hallen",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.sigtuna.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": null,
   "covers": {
     "from": "2026-12-13",

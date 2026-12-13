@@ -5,7 +5,7 @@
   "source_name": "Vilundaparkens ishall",
   "source_rink": "Ishall B",
   "status": "stale",
-  "error": "ParseError: Unrecognised period in caption 'Allmänhetens åkning (Ishall B), vecka 44–51'",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.upplandsvasby.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": "2026-12-03T00:00",
   "covers": {
     "from": "2026-12-07",

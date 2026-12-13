@@ -4,8 +4,8 @@
   "adapter": "nynashamn-web",
   "source_name": "HLL Arena",
   "source_rink": null,
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='nynashamn.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": "2026-11-27T09:03",
   "covers": {
     "from": "2026-12-13",

@@ -4,8 +4,8 @@
   "adapter": "solna-web",
   "source_name": "Bergshamra IP",
   "source_rink": null,
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.solna.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": "2026-11-26T00:00",
   "covers": {
     "from": "2026-12-13",
