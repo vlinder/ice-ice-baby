@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": "2026-12-07T00:00",
   "covers": {
-    "from": "2026-12-13",
-    "to": "2027-01-09"
+    "from": "2026-12-14",
+    "to": "2027-01-10"
   },
   "sessions": [
-    {
-      "date": "2026-12-13",
-      "start": "09:00",
-      "end": "12:00",
-      "stick": "unknown",
-      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
-      "note": "Grillen tänds klockan 11.00"
-    },
     {
       "date": "2026-12-14",
       "start": "09:00",
@@ -231,6 +223,14 @@
     {
       "date": "2027-01-09",
       "start": "10:00",
+      "end": "12:00",
+      "stick": "unknown",
+      "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
+      "note": "Grillen tänds klockan 11.00"
+    },
+    {
+      "date": "2027-01-10",
+      "start": "09:00",
       "end": "12:00",
       "stick": "unknown",
       "source_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",

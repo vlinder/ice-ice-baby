@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-13",
-    "to": "2027-01-23"
+    "from": "2026-12-14",
+    "to": "2027-01-24"
   },
   "sessions": [
-    {
-      "date": "2026-12-13",
-      "start": "11:00",
-      "end": "13:00",
-      "stick": "with_stick",
-      "source_url": "https://jarfalla.fri-go.se/bokning/bokningvisaajax.aspx?boknr=226237&objekt=42&aktdat=20261213&page=schema.aspx",
-      "note": null
-    },
     {
       "date": "2026-12-14",
       "start": "14:00",
@@ -242,6 +234,14 @@
       "end": "13:00",
       "stick": "no_stick",
       "source_url": "https://jarfalla.fri-go.se/bokning/bokningvisaajax.aspx?boknr=226235&objekt=42&aktdat=20270123&page=schema.aspx",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
+      "start": "11:00",
+      "end": "13:00",
+      "stick": "with_stick",
+      "source_url": "https://jarfalla.fri-go.se/bokning/bokningvisaajax.aspx?boknr=226237&objekt=42&aktdat=20270124&page=schema.aspx",
       "note": null
     }
   ],

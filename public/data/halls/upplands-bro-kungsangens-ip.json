@@ -4,12 +4,12 @@
   "adapter": "upplands-bro-web",
   "source_name": "Kungsängens IP",
   "source_rink": null,
-  "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='www.upplands-bro.se', port=443): Read timed out. (read timeout=30)",
+  "status": "ok",
+  "error": null,
   "source_updated": "2026-12-07T00:00",
   "covers": {
-    "from": "2026-12-13",
-    "to": "2027-01-09"
+    "from": "2026-12-14",
+    "to": "2027-01-10"
   },
   "sessions": [],
   "problems": []

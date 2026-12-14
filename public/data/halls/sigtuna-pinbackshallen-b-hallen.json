@@ -4,30 +4,14 @@
   "adapter": "sigtuna-web",
   "source_name": "Pinbackshallen",
   "source_rink": "B-hallen",
-  "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='www.sigtuna.se', port=443): Read timed out. (read timeout=30)",
+  "status": "ok",
+  "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-13",
-    "to": "2027-01-09"
+    "from": "2026-12-14",
+    "to": "2027-01-10"
   },
   "sessions": [
-    {
-      "date": "2026-12-13",
-      "start": "08:00",
-      "end": "09:45",
-      "stick": "with_stick",
-      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
-      "note": null
-    },
-    {
-      "date": "2026-12-13",
-      "start": "14:15",
-      "end": "18:45",
-      "stick": "no_stick",
-      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
-      "note": null
-    },
     {
       "date": "2026-12-14",
       "start": "13:15",
@@ -265,6 +249,22 @@
       "start": "17:15",
       "end": "18:45",
       "stick": "with_stick",
+      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-10",
+      "start": "08:00",
+      "end": "09:45",
+      "stick": "with_stick",
+      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-10",
+      "start": "14:15",
+      "end": "18:45",
+      "stick": "no_stick",
       "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
       "note": null
     }

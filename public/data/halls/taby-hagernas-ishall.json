@@ -4,22 +4,14 @@
   "adapter": "taby-web",
   "source_name": "Hägernäs ishall",
   "source_rink": null,
-  "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='www.taby.se', port=443): Read timed out. (read timeout=30)",
+  "status": "ok",
+  "error": null,
   "source_updated": "2026-12-10T00:00",
   "covers": {
-    "from": "2026-12-13",
+    "from": "2026-12-14",
     "to": "2026-12-20"
   },
   "sessions": [
-    {
-      "date": "2026-12-13",
-      "start": "13:30",
-      "end": "15:15",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
     {
       "date": "2026-12-14",
       "start": "12:30",
