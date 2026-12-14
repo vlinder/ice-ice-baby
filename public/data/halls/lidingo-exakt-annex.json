@@ -176,23 +176,23 @@
   "problems": [
     {
       "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Måndag 7/12', 'Ej mellan 10.00-13.00', 'Skolbokning']",
-      "source_text": "Måndag 7/12"
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Måndag 14/12', 'Ej mellan 10.00-13.00', 'Skolbokning']",
+      "source_text": "Måndag 14/12"
     },
     {
       "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Tisdag 8/12', 'Ej mellan 10.00-13.30', 'Skolbokning']",
-      "source_text": "Tisdag 8/12"
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Tisdag 15/12', 'Ej mellan 10.00-13.30', 'Skolbokning']",
+      "source_text": "Tisdag 15/12"
     },
     {
       "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Torsdag 10/12', 'Ej mellan 10.00-15.00', 'Skolbokning']",
-      "source_text": "Torsdag 10/12"
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Torsdag 17/12', 'Ej mellan 08.15-15.00', 'Skolbokning']",
+      "source_text": "Torsdag 17/12"
     },
     {
       "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Fredag 11/12', 'Ej mellan 9.45-15.00', 'Skolbokning']",
-      "source_text": "Fredag 11/12"
+      "message": "lidingo-exakt-annex: unknown weekday in row ['Fredag 18/12', 'Ej mellan 8.15-14.15', 'Skolbokning']",
+      "source_text": "Fredag 18/12"
     },
     {
       "hall_id": "lidingo-exakt-annex",
