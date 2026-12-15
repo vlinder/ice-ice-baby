@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-14",
-    "to": "2027-01-12"
+    "from": "2026-12-15",
+    "to": "2027-01-13"
   },
   "sessions": [
     {
@@ -379,6 +379,14 @@
       "stick": "with_stick",
       "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
       "note": null
+    },
+    {
+      "date": "2027-01-13",
+      "start": "13:30",
+      "end": "15:30",
+      "stick": "with_stick",
+      "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
+      "note": "Halva hallen-A"
     }
   ],
   "problems": []
