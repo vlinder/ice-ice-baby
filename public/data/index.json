@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-16T17:24:24+01:00",
+  "generated_at": "2026-12-16T17:24:27+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -1008,9 +1008,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/solna-bergshamra-ip.json",
-      "version": "7983018fff7a",
-      "changed_at": "2026-12-16T06:23:28+01:00",
-      "held_since": "2026-12-16T12:23:08+01:00"
+      "version": "258c1654a077",
+      "changed_at": "2026-12-16T17:24:27+01:00"
     },
     {
       "id": "solna-huvudstafaltet-frimarket",
@@ -1485,9 +1484,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/taby-tibble-ishall.json",
-      "version": "12bcabd0a0ed",
-      "changed_at": "2026-12-14T06:30:46+01:00",
-      "held_since": "2026-12-14T12:27:42+01:00"
+      "version": "6433d2730abb",
+      "changed_at": "2026-12-16T17:24:27+01:00"
     },
     {
       "id": "upplands-vasby-vilundaparkens-ishall-b",
