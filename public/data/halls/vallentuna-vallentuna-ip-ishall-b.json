@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-16",
-    "to": "2027-01-12"
+    "from": "2026-12-17",
+    "to": "2027-01-15"
   },
   "sessions": [
     {
@@ -254,6 +254,14 @@
     },
     {
       "date": "2027-01-12",
+      "start": "13:00",
+      "end": "15:00",
+      "stick": "with_stick",
+      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
+      "note": null
+    },
+    {
+      "date": "2027-01-15",
       "start": "13:00",
       "end": "15:00",
       "stick": "with_stick",

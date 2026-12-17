@@ -4,8 +4,8 @@
   "adapter": "sundbyberg-web",
   "source_name": "Tulehallen",
   "source_rink": null,
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ConnectionError: HTTPSConnectionPool(host='www.sundbyberg.se', port=443): Max retries exceeded with url: /uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor (Caused by NewConnectionError(\"HTTPSConnection(host='www.sundbyberg.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "source_updated": "2026-12-04T00:00",
   "covers": {
     "from": "2026-12-16",
