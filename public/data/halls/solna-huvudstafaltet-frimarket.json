@@ -4,12 +4,12 @@
   "adapter": "solna-web",
   "source_name": "Huvudstafältet",
   "source_rink": "Frimärket",
-  "status": "stale",
-  "error": "ConnectionError: HTTPSConnectionPool(host='www.solna.se', port=443): Max retries exceeded with url: /uppleva--gora/natur-och-friluftsliv/aka-skridskor (Caused by NewConnectionError(\"HTTPSConnection(host='www.solna.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+  "status": "ok",
+  "error": null,
   "source_updated": "2026-12-16T00:00",
   "covers": {
-    "from": "2026-12-16",
-    "to": "2027-01-12"
+    "from": "2026-12-17",
+    "to": "2027-01-13"
   },
   "sessions": [],
   "problems": []
