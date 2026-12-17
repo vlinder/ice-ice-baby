@@ -5,7 +5,7 @@
   "source_name": "Ekvallens IP",
   "source_rink": "Ekrinken",
   "status": "stale",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.varmdo.se', port=443): Max retries exceeded with url: /upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.varmdo.se', port=443) at 0x7f2ac991f3e0>, 'Connection to www.varmdo.se timed out. (connect timeout=30)'))",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.varmdo.se', port=443): Max retries exceeded with url: /upplevaochgora/naturochfriluftsliv/alltomnaturochfriluftsliv/skridskoakningivarmdo/allmanhetensakning.4.3359b17e170bff933b54128d.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.varmdo.se', port=443) at 0x7ab0083dcd10>, 'Connection to www.varmdo.se timed out. (connect timeout=30)'))",
   "source_updated": "2026-12-15T00:00",
   "covers": {
     "from": "2026-12-16",
