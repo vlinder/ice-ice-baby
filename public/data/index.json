@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-18T17:23:07+01:00",
+  "generated_at": "2026-12-18T17:23:09+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -999,12 +999,11 @@
       "info_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
       "outdoor": true,
       "adapter": "solna-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/solna-bergshamra-ip.json",
-      "version": "189c928060a9",
-      "changed_at": "2026-12-17T06:28:08+01:00",
-      "held_since": "2026-12-17T17:24:08+01:00"
+      "version": "1a3b3942e162",
+      "changed_at": "2026-12-18T17:23:09+01:00"
     },
     {
       "id": "solna-huvudstafaltet-frimarket",
@@ -1476,12 +1475,11 @@
       "info_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "outdoor": false,
       "adapter": "taby-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/taby-tibble-ishall.json",
-      "version": "78d79fa4b2e0",
-      "changed_at": "2026-12-17T06:28:08+01:00",
-      "held_since": "2026-12-17T17:24:08+01:00"
+      "version": "41cac2703cad",
+      "changed_at": "2026-12-18T17:23:09+01:00"
     },
     {
       "id": "upplands-vasby-vilundaparkens-ishall-b",
