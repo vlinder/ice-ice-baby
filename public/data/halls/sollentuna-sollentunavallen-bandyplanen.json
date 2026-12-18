@@ -5,7 +5,7 @@
   "source_name": "Sollentunavallen",
   "source_rink": "Bandyplanen",
   "status": "stale",
-  "error": "ParseError: Unrecognised day heading 'Vecka. 51' in the weekly schedule",
+  "error": "ParseError: Unrecognised day heading 'Vecka 51' in the weekly schedule",
   "source_updated": "2026-12-14T00:00",
   "covers": {
     "from": "2026-12-17",
