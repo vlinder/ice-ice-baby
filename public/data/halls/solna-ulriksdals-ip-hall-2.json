@@ -4,22 +4,14 @@
   "adapter": "solna-web",
   "source_name": "Ulriksdals IP",
   "source_rink": "Hall 2",
-  "status": "stale",
-  "error": "ConnectionError: HTTPSConnectionPool(host='www.solna.se', port=443): Max retries exceeded with url: /uppleva--gora/natur-och-friluftsliv/aka-skridskor (Caused by NewConnectionError(\"HTTPSConnection(host='www.solna.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+  "status": "ok",
+  "error": null,
   "source_updated": "2026-12-16T00:00",
   "covers": {
-    "from": "2026-12-18",
-    "to": "2027-01-14"
+    "from": "2026-12-19",
+    "to": "2027-01-15"
   },
   "sessions": [
-    {
-      "date": "2026-12-18",
-      "start": "12:00",
-      "end": "13:30",
-      "stick": "shared",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
     {
       "date": "2026-12-19",
       "start": "08:00",
@@ -198,6 +190,14 @@
     },
     {
       "date": "2027-01-13",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-15",
       "start": "12:00",
       "end": "13:30",
       "stick": "shared",

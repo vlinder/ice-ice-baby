@@ -4,22 +4,14 @@
   "adapter": "sigtuna-web",
   "source_name": "Pinbackshallen",
   "source_rink": "B-hallen",
-  "status": "stale",
-  "error": "ConnectionError: HTTPSConnectionPool(host='www.sigtuna.se', port=443): Max retries exceeded with url: /uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html (Caused by NewConnectionError(\"HTTPSConnection(host='www.sigtuna.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+  "status": "ok",
+  "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-18",
-    "to": "2027-01-14"
+    "from": "2026-12-19",
+    "to": "2027-01-15"
   },
   "sessions": [
-    {
-      "date": "2026-12-18",
-      "start": "13:15",
-      "end": "15:15",
-      "stick": "with_stick",
-      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
-      "note": null
-    },
     {
       "date": "2026-12-19",
       "start": "17:15",
@@ -262,6 +254,14 @@
     },
     {
       "date": "2027-01-14",
+      "start": "13:15",
+      "end": "15:15",
+      "stick": "with_stick",
+      "source_url": "https://www.sigtuna.se/uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-15",
       "start": "13:15",
       "end": "15:15",
       "stick": "with_stick",
