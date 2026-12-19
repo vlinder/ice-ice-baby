@@ -4,8 +4,8 @@
   "adapter": "sigtuna-web",
   "source_name": "Pinbackshallen",
   "source_rink": "A-hallen",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ConnectionError: HTTPSConnectionPool(host='www.sigtuna.se', port=443): Max retries exceeded with url: /uppleva-och-gora/trana-och-idrotta/skridskoakning-och-ishall/ishall.html (Caused by NewConnectionError(\"HTTPSConnection(host='www.sigtuna.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "source_updated": null,
   "covers": {
     "from": "2026-12-18",
