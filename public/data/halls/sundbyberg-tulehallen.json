@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": "2026-12-18T00:00",
   "covers": {
-    "from": "2026-12-19",
+    "from": "2026-12-20",
     "to": "2027-01-24"
   },
   "sessions": [
-    {
-      "date": "2026-12-19",
-      "start": "12:00",
-      "end": "14:00",
-      "stick": "shared",
-      "source_url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/ishall-och-isbanor",
-      "note": null
-    },
     {
       "date": "2026-12-20",
       "start": "08:00",
