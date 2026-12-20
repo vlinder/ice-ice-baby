@@ -204,3 +204,39 @@ def test_unlabelled_line_with_a_time_range_still_warns():
     assert len(r.warnings) == 1 and "unexpected line" in r.warnings[0]
     r = a.parse(_week("<li>Grillen tänds klockan 11.00</li>"), TODAY)  # nothing to attach it to
     assert len(r.warnings) == 1 and "no session" in r.warnings[0]
+
+
+# The page on 2026-12-20: weeks as <h3> ("Vecka 51", "Julveckan, vecka 52"), days as <h4>
+# with their date ("Fredag 18 december", "Lördag, 26 december").
+def _jullov(today=date(2026, 12, 20)):
+    return a.parse({"page": (FIXTURES / "sollentuna_web_jullov.html").read_text(encoding="utf-8")}, today)
+
+
+def _day(r, hid, d):
+    return [(s.start, s.end, s.stick) for s in r.halls[hid].sessions if s.date == d]
+
+
+def test_weeks_as_h3_with_named_weeks_and_dated_days():
+    r = _jullov()
+    assert (r.covers_from, r.covers_to) == ("2026-12-14", "2027-01-10")
+    assert _day(r, A, "2026-12-21") == [("13:00", "16:15", "with_stick")]   # Julveckan, vecka 52
+    assert _day(r, A, "2026-12-26") == [("12:00", "14:15", "no_stick")]     # "Lördag, 26 december"
+    assert _day(r, B, "2027-01-04") == [("08:00", "11:45", "with_stick")]   # Vecka 1
+    assert _day(r, B, "2026-12-24") == [] and _day(r, A, "2026-12-24") == []
+    assert _day(r, "sollentuna-sollentunavallen-bandyplanen", "2026-12-24") == [("09:00", "20:00", "unknown")]
+
+
+def test_stray_label_and_missing_time_warn():
+    r = _jullov()
+    assert r.warnings == [
+        "sollentuna-sollentunavallen-a-hallen 2026-12-29: could not read 'A-hallen: Mer info kommer!'",
+        "2027-01-05: label outside a time line 'BUSSTER Skridskodisco'",
+    ]
+
+
+def test_day_heading_whose_date_does_not_match_the_week_is_skipped():
+    page = (FIXTURES / "sollentuna_web_jullov.html").read_text(encoding="utf-8")
+    page = page.replace("Måndag 21\u00a0december", "Måndag 22 december")  # the page has a no-break space
+    r = a.parse({"page": page}, date(2026, 12, 20))
+    assert "week of 2026-12-21: date does not match the week in 'Måndag 22 december'" in r.warnings
+    assert _day(r, A, "2026-12-21") == []

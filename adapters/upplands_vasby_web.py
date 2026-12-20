@@ -14,7 +14,7 @@ template as a table:
 
 The caption names the rink ("Ishall B" = the unheated tent hall; Ishall A has no
 public skating listed) and when the template starts ("från vecka 44"; an optional
-"till/t.o.m. vecka N" is honoured too). Each table with such a caption is expanded
+"till/t.o.m. vecka N" is honoured too; from Dec 2026 a range, "vecka 44–51"). Each table with such a caption is expanded
 with `expand_weekly` over `recurring_window(today, season start, season end)`.
 The day cell may carry a suffix ("förmiddag", "kväll"); only the weekday is used.
 Stick comes from the Klubba column per row; there is no page-wide default.
@@ -54,6 +54,8 @@ FACILITY = "Vilundaparkens ishall"
 CAPTION_RE = re.compile(r"allmänhetens\s+åkning", re.I)
 RINK_RE = re.compile(r"\(\s*Ishall\s+([A-Z])\s*\)", re.I)
 FROM_WEEK_RE = re.compile(r"från\s+(?:och\s+med\s+)?(?:v\.?|vecka)\s*(\d{1,2})", re.I)
+# "vecka 44–51", "v. 44 - v. 51": the template's first and last week.
+WEEK_RANGE_RE = re.compile(r"(?:v\.?|vecka)\s*(\d{1,2})\s*[–—-]\s*(?:(?:v\.?|vecka)\s*)?(\d{1,2})\b", re.I)
 TO_WEEK_RE = re.compile(r"(?:till|t\.\s*o\.\s*m\.?|tom)\s+(?:och\s+med\s+)?(?:v\.?|vecka)\s*(\d{1,2})", re.I)
 CLOSED_RE = re.compile(r"^(stängt|stängd|inställt|inställd|ingen\s+åkning|-|–)(\s+för\s+allmänheten)?$", re.I)
 # "under jullovet vecka 52", "vecka 1 2027": a table for that one week only.
@@ -82,6 +84,15 @@ def _season(caption: str, today: date) -> tuple[date | None, date | None]:
     """Season start/end from the caption. Unrecognised period wording -> ParseError."""
     rest = RINK_RE.sub("", caption)
     lo = hi = None
+    m = WEEK_RANGE_RE.search(rest)
+    if m:
+        w1, w2 = int(m.group(1)), int(m.group(2))
+        lo = iso_week_monday(week_year(w1, today), w1)
+        y = lo.isocalendar()[0] + (1 if w2 < w1 else 0)
+        hi = iso_week_sunday(y, w2)
+        if re.search(r"\d", rest.replace(m.group(0), "")):
+            raise ParseError(f"Unrecognised period in caption {caption!r}")
+        return lo, hi
     m = FROM_WEEK_RE.search(rest)
     if m:
         w = int(m.group(1))
@@ -103,7 +114,7 @@ def _season(caption: str, today: date) -> tuple[date | None, date | None]:
 def _one_week(caption: str, today: date) -> tuple[date, date] | None:
     """(Monday, Sunday) when the caption names a single week and no från/till period."""
     rest = RINK_RE.sub("", caption)
-    if FROM_WEEK_RE.search(rest) or TO_WEEK_RE.search(rest):
+    if FROM_WEEK_RE.search(rest) or TO_WEEK_RE.search(rest) or WEEK_RANGE_RE.search(rest):
         return None
     m = ONE_WEEK_RE.search(rest)
     if not m:

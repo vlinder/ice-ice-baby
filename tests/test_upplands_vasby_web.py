@@ -130,3 +130,29 @@ def test_one_week_table_after_a_gap_waits_and_past_week_is_ignored():
 def test_one_week_caption_with_stray_numbers_fails():
     with pytest.raises(ParseError):
         a.parse(_two_tables("Allmänhetens åkning (Ishall B), vecka 52 och 53", WEEKLY), TODAY)
+
+
+# The page on 2026-12-20: the weekly table's caption is a week range ("vecka 44–51"),
+# followed by one-week tables for the Christmas holiday.
+def _range(today):
+    return a.parse({"page": (FIXTURES / "upplands_vasby_web_week_range.html").read_text(encoding="utf-8")}, today)
+
+
+def test_week_range_caption_is_a_weekly_template_for_those_weeks():
+    r = _range(date(2026, 12, 14))
+    assert r.warnings == []
+    assert (r.covers_from, r.covers_to) == ("2026-12-14", "2027-01-10")
+    s = [(x.date, x.start, x.end, x.stick) for x in r.halls[HID].sessions]
+    assert ("2026-12-14", "14:00", "15:45", "with_stick") in s        # week 51: weekly template
+    assert ("2026-12-21", "12:00", "15:45", "with_stick") in s        # week 52: jullov table
+    assert not any(d in ("2026-12-24", "2026-12-25", "2027-01-01", "2027-01-08") for d, *_ in s)
+
+
+@pytest.mark.parametrize("caption,expected", [
+    ("Allmänhetens åkning (Ishall B), vecka 44–51", (date(2026, 10, 26), date(2026, 12, 20))),
+    ("Allmänhetens åkning (Ishall B), vecka 2 - vecka 10", (date(2027, 1, 11), date(2027, 3, 14))),
+    ("Allmänhetens åkning (Ishall B), v. 50-2", (date(2026, 12, 7), date(2027, 1, 17))),
+])
+def test_week_range_captions(caption, expected):
+    assert a._season(caption, date(2026, 12, 1)) == expected
+    assert a._one_week(caption, date(2026, 12, 1)) is None

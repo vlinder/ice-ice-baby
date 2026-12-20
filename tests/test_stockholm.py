@@ -94,3 +94,12 @@ def test_times_not_joined_by_samt_keep_their_own_label():
     r = a.parse(_page("<li>Måndag: 08.30–16.00. Kvällstid 19.00–23.00, utan klubba</li>"), date(2026, 11, 1))
     s = r.halls["stockholm-testhallen-ishallen"].sessions
     assert [x.stick for x in s] == ["unknown", "no_stick"]
+
+
+def test_end_before_start_skips_that_time_with_a_warning():
+    # "Onsdag: 11.00–10.30" at Husby ishallen (20 Dec 2026): a typo in one line, not a layout change
+    r = a.parse(_page("<li>Måndag: 08.00–10.30, delad is</li><li>Onsdag: 11.00–10.30, delad is</li>"),
+                date(2026, 11, 1))
+    assert r.warnings == ["stockholm-testhallen-ishallen: end before start in 'Onsdag: 11.00–10.30, delad is'"]
+    s = r.halls["stockholm-testhallen-ishallen"].sessions
+    assert [(x.date, x.start, x.end) for x in s] == [("2026-11-02", "08:00", "10:30")]
