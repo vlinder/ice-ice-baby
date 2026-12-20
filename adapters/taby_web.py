@@ -35,6 +35,11 @@ Rules:
   cancellation empties the day). It has no stick wording, so the moved session keeps the
   weekly schedule's rule for that weekday when there is exactly one; it is marked changed.
   A date beyond what the page covers is read when it comes within range.
+- Inside a "Vecka NN" block a day line may carry its date ("Måndag 21/12 15,00-15,45 utan
+  klubba", Tibble's jullov from Dec 2026); the date must match the weekday in that week, and
+  decimal commas are read as dots. A holiday name may stand in for the weekday ("Juldagen
+  12,00-15,45 med klubba", "Nyårsafton STÄNGT"): only fixed-date holidays are known, and the
+  date must fall in the block's week, otherwise the line is skipped with a warning.
 """
 from __future__ import annotations
 
@@ -70,6 +75,14 @@ PHONE_RE = re.compile(r"\b0\d{1,3}\s*-\s*\d{2,3}(?:\s?\d{2,3}){1,3}\b")
 ONE_DATE_RE = re.compile(r"^([a-zåäö]+)\s+(?:den\s+)?(\d{1,2})(?::?(?:de|e|a))?\s+([a-zåäö]+)\b\s*(.*)$", re.I)
 # Decimal commas inside such a line ("10,00-11,45"); a comma followed by a space separates times.
 DECIMAL_COMMA_RE = re.compile(r"\b(\d{1,2}),(\d{2})\b")
+# Fixed-date holidays that can stand in for a weekday in a "Vecka NN" block.
+HOLIDAY_RE = re.compile(
+    r"^(julafton|juldag(?:en)?|annandag(?:en|\s+jul)?|nyårsafton|nyårsdag(?:en)?|"
+    r"trettondagsafton|trettondag(?:en|\s+jul)?)\b\s*(.*)$", re.I)
+HOLIDAYS = {"julafton": (12, 24), "juldag": (12, 25), "annandag": (12, 26), "nyårsafton": (12, 31),
+            "nyårsdag": (1, 1), "trettondagsafton": (1, 5), "trettondag": (1, 6)}
+# "21/12" after the weekday in a day line.
+DAY_DATE_RE = re.compile(r"^(\d{1,2})/(\d{1,2})(?!\d)\s*(.*)$")
 UPDATED_RE = re.compile(r"senast uppdaterad:?\s*(\d{1,2})\s+([a-zåäö]+)\s+(\d{4})", re.I)
 
 
@@ -104,30 +117,53 @@ def _lines(body: Tag) -> list[str]:
     return out
 
 
-def _day_line(line: str, where: str, warnings: list[str]) -> tuple[int, list[tuple[str, str, str, str | None]]] | None:
-    """'Måndag 14.00–15.45 med klubba' -> (weekday, [(start, end, stick, note)]).
-    None if the line does not start with a weekday."""
+def _day_word(line: str) -> tuple[int | None, tuple[int, int] | None, str] | None:
+    """'Måndag 21/12 15,00-15,45 …' -> (0, (21, 12), '15,00-15,45 …');
+    'Juldagen 12,00-15,45 …' -> (None, (25, 12), '12,00-15,45 …'). None if the line
+    starts with neither a weekday nor a known holiday."""
     first, _, rest = line.partition(" ")
     wd = weekday_number(first)
-    if wd is None:
-        return None
-    rest = rest.strip()
+    if wd is not None:
+        dm = DAY_DATE_RE.match(rest.strip())
+        if dm:
+            return wd, (int(dm.group(1)), int(dm.group(2))), dm.group(3)
+        return wd, None, rest
+    hm = HOLIDAY_RE.match(line)
+    if hm:
+        key = next(k for k in HOLIDAYS if hm.group(1).lower().startswith(k))
+        mon, day = HOLIDAYS[key]
+        return None, (day, mon), hm.group(2)
+    return None
+
+
+def _day_times(line: str, rest: str, where: str, warnings: list[str]) -> list[tuple[str, str, str, str | None]]:
+    """'14.00–15.45 med klubba' (the part after the day) -> [(start, end, stick, note)]."""
+    rest = DECIMAL_COMMA_RE.sub(r"\1.\2", rest.strip())
     if CLOSED_RE.match(rest) and not re.search(r"\d", rest):
-        return wd, []
+        return []
     try:
         ranges = time_ranges(rest)
     except BadTimeRange as exc:
         warnings.append(f"{where}: could not read {line!r} ({exc})")
-        return wd, []
+        return []
     if not ranges:
         warnings.append(f"{where}: could not read {line!r}")
-        return wd, []
+        return []
     wording = norm_space(TIME_RANGE_RE.sub(" ", rest)).strip(" ,.-–")
     stick = stick_from_text(wording)
     note = None
     if stick is None:
         stick, note = STICK_UNKNOWN, (wording or None)
-    return wd, [(s, e, stick, note) for s, e in ranges]
+    return [(s, e, stick, note) for s, e in ranges]
+
+
+def _in_week(monday: date, day: int, month: int) -> date | None:
+    """The date day/month in the week starting on monday, or None if it is not in that week."""
+    for i in range(7):
+        d = monday + timedelta(days=i)
+        if (d.day, d.month) == (day, month):
+            return d
+    return None
 
 
 def _one_date(line: str, today: date) -> tuple[date, str] | None:
@@ -209,21 +245,29 @@ def _parse_hall(name: str, lines: list[str], today: date, warnings: list[str]) -
                     # season starts beyond the horizon: no public times until then
                     not_yet = recurring_window(today)
             continue
-        first = line.partition(" ")[0]
-        if weekday_number(first) is not None:
-            if kind is None or kind == "unknown":
-                if TIME_RANGE_RE.search(line):
+        dw = _day_word(line)
+        if dw is not None:
+            wd, dm, rest = dw
+            if kind is None or kind == "unknown" or (wd is None and kind == "weekly"):
+                if TIME_RANGE_RE.search(DECIMAL_COMMA_RE.sub(r"\1.\2", line)):
                     warnings.append(f"{hid}: day line outside a known block: {line!r}")
                 continue
-            wd = weekday_number(first)
+            if kind in ("week", "past") and dm is not None:
+                d = _in_week(monday, *dm)
+                if d is None or (wd is not None and d.weekday() != wd):
+                    if kind == "week":
+                        warnings.append(f"{hid}: date does not match the week in {line!r}")
+                    continue
+                wd = d.weekday()
+            elif dm is not None:
+                warnings.append(f"{hid}: dated day line in a weekly template: {line!r}")
+                continue
             if kind in ("week", "past"):
                 listed.append(wd)
             if kind == "past":
                 continue
             where = f"{hid} {monday + timedelta(days=wd)}" if kind == "week" else f"{hid} (weekly)"
-            parsed = _day_line(line, where, warnings)
-            assert parsed is not None
-            _, times = parsed
+            times = _day_times(line, rest, where, warnings)
             if kind == "week":
                 day = monday + timedelta(days=wd)
                 dated.setdefault(day, []).extend(times)

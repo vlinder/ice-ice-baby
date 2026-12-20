@@ -136,3 +136,72 @@ def test_unreadable_dated_row_shows_nothing_that_day():
     r = a.parse({"page": page.replace("Stängt", "Öppet hus?")}, date(2026, 11, 3))
     assert r.warnings and all(w.startswith("lidingo-exakt-arena:") for w in r.warnings)
     assert "2026-11-03" not in {s.date for s in r.halls["lidingo-exakt-arena"].sessions}
+
+
+# The page on 2026-12-20: deviation items list several days under one month
+# ("* 24, 29, 30 och 31 december", "*13-14 februari"), and dated rows "Måndag 14/12 |
+# Ej mellan 10.00-13.00 | Skolbokning" cut a span out of that day's weekly times.
+def _dec(today):
+    return a.parse({"page": (FIXTURES / "lidingo_web_dec.html").read_text(encoding="utf-8")}, today)
+
+
+def _dates(r, hid):
+    return {s.date for s in r.halls[hid].sessions}
+
+
+def test_deviation_lists_and_ranges_share_one_month():
+    r = _dec(date(2026, 12, 20))
+    assert r.warnings == []
+    arena = _dates(r, ARENA)
+    assert {"2026-12-24", "2026-12-29", "2026-12-30", "2026-12-31"}.isdisjoint(arena)
+    assert {"2026-12-22", "2026-12-23"} <= arena
+    vallen = _dates(r, VALLEN)
+    assert {"2026-12-25", "2026-12-26", "2027-01-01"}.isdisjoint(vallen)
+    assert "2026-12-24" in vallen
+    annex = _dates(r, ANNEX)
+    assert {"2026-12-24", "2026-12-25"}.isdisjoint(annex)
+    assert "2026-12-23" in annex
+
+
+def test_deviation_parts_are_read_back_to_front():
+    sec = a._Section("Exakt arena")
+    sec.deviation_years = (2026, 2027)
+    sec.deviation_lines = ["*13-14 februari", "*1 och 4 april", "* 22 november, 7 april", "* 3, 5"]
+    warnings = []
+    closed = a._closed_dates(sec, (date(2026, 11, 1), date(2027, 5, 1)), date(2026, 11, 1), warnings)
+    assert closed == {date(2027, 2, 13), date(2027, 2, 14), date(2027, 4, 1), date(2027, 4, 4),
+                      date(2026, 11, 22), date(2027, 4, 7)}
+    assert warnings == ["lidingo-exakt-arena: could not read deviation '5' in '3, 5'",
+                        "lidingo-exakt-arena: could not read deviation '3' in '3, 5'"]
+
+
+def test_ej_mellan_rows_cut_the_weekly_times():
+    r = _dec(date(2026, 12, 14))
+    annex = {(s.date, s.start, s.end, s.note, s.changed) for s in r.halls[ANNEX].sessions
+             if s.date <= "2026-12-18"}
+    assert annex == {
+        ("2026-12-14", "13:00", "15:00", "Stängt 10.00–13.00 (Skolbokning)", True),
+        ("2026-12-15", "13:30", "15:00", "Stängt 10.00–13.30 (Skolbokning)", True),
+        ("2026-12-16", "10:00", "15:00", None, False),
+        # 17/12: "Ej mellan 08.15-15.00" covers the whole session
+        ("2026-12-18", "14:15", "15:00", "Stängt 08.15–14.15 (Skolbokning)", True),
+    }
+    vallen = [(s.start, s.end, s.changed) for s in r.halls[VALLEN].sessions if s.date == "2026-12-16"]
+    assert vallen == [("10:00", "15:00", True), ("16:00", "18:45", False)]
+    # "Ej mellan 08.30-10-00" (17/12) cannot be read: nothing is shown that day
+    assert "2026-12-17" not in _dates(r, VALLEN)
+    assert r.warnings == ["lidingo-lidingovallens-rink: could not read dated row "
+                          "'Torsdag 17/12 | Ej mellan 08.30-10-00 | Skolbokning'; no times shown that day"]
+
+
+def test_dated_rows_in_the_past_are_not_read():
+    r = _dec(date(2026, 12, 18))
+    assert r.warnings == []
+    assert [(s.start, s.end) for s in r.halls[ANNEX].sessions if s.date == "2026-12-18"] == [("14:15", "15:00")]
+
+
+def test_weekday_that_does_not_match_its_date_warns():
+    page = (FIXTURES / "lidingo_web_dec.html").read_text(encoding="utf-8").replace("Måndag 14/12", "Tisdag 14/12")
+    r = a.parse({"page": page}, date(2026, 12, 14))
+    assert any("weekday does not match date in 'Tisdag 14/12'" in w for w in r.warnings)
+    assert [(s.start, s.end) for s in r.halls[ANNEX].sessions if s.date == "2026-12-14"] == [("10:00", "15:00")]

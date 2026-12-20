@@ -27,7 +27,14 @@ The weekly template is expanded over `recurring_window` cut at the hall's stated
 (whole ISO weeks; "höstlovet" = week 44). Outside the stated season the hall is closed,
 so `covers` is the full `recurring_window(today)` even when a season ends inside it.
 "Allmänhetens åkning utgår" dates are skipped, and "Röda dagar har vi stängt" skips Swedish
-public holidays (computed here; ordinary Sundays are not treated as red days).
+public holidays (computed here; ordinary Sundays are not treated as red days). A date item
+may list several days and ranges under one month ("* 24, 29, 30 och 31 december",
+"* 13-14 februari").
+
+A table row can be labelled with a date instead of a weekday ("3 november", or from Dec 2026
+"Måndag 14/12", whose weekday must match). Its times replace the weekly ones on that date,
+"Stängt" closes the day, and "Ej mellan 10.00-13.00" (comment "Skolbokning") cuts that span
+out of the day's weekly times. Rows for dates before today are skipped unread.
 
 Stick: "Med klubba och puck" -> with_stick, "Utan klubba och puck" -> no_stick.
 "Med/utan klubba och puck" (part of the ice with stick, part without) -> shared.
@@ -46,7 +53,7 @@ from .common import (
     STICK_SHARED, STICK_UNKNOWN, STICK_WITH,
     AdapterResult, BadTimeRange, HallResult, ParseError, Session, Slot,
     expand_weekly, http_get, infer_year, iso_week_monday, iso_week_sunday, month_number,
-    norm_space, recurring_window, slugify, stick_from_text, time_ranges,
+    norm_space, recurring_window, slugify, split_around, stick_from_text, time_ranges,
     week_year, weekday_number,
 )
 
@@ -65,6 +72,11 @@ SEASON_RE = re.compile(
 )
 DEVIATION_RE = re.compile(r"avvikande\s+tider(?:.*?(\d{4})\s*/\s*\D*?(\d{4}))?", re.I)
 DATE_RE = re.compile(r"(\d{1,2})\s+([a-zåäö]+)", re.I)
+# One part of a deviation item: "24", "13-14", "31 december", "25-26 december".
+DEVIATION_PART_RE = re.compile(r"(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?(?:\s+([a-zåäö]+))?", re.I)
+# A table row labelled "Måndag 14/12".
+WEEKDAY_DM_RE = re.compile(r"([a-zåäö]+)\s+(\d{1,2})/(\d{1,2})", re.I)
+EXCEPT_RE = re.compile(r"^ej\s+mellan\s+(.+)$", re.I)
 MIXED_RE = re.compile(r"\bmed\s*/\s*utan\b", re.I)
 
 
@@ -218,19 +230,28 @@ def _closed_dates(sec: _Section, window: tuple[date, date], today: date,
                 closed |= swedish_public_holidays(y)
             continue
         parts = [p.strip() for p in re.split(r",|\boch\b", item) if p.strip()]
-        for part in parts:
-            m = DATE_RE.fullmatch(part)
+        # A day without a month takes the month of the next part that has one
+        # ("24, 29, 30 och 31 december"), so read the parts from the end.
+        month: str | None = None
+        for part in reversed(parts):
+            m = DEVIATION_PART_RE.fullmatch(part)
             try:
                 if not m:
                     raise ParseError(part)
-                mon = month_number(m.group(2))
-                if sec.deviation_years:
-                    y = sec.deviation_years[0] if mon >= 7 else sec.deviation_years[1]
-                else:
-                    y = infer_year(mon, int(m.group(1)), today)
-                closed.add(date(y, mon, int(m.group(1))))
+                first, last, mon_word = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(3)
+                month = mon_word or month
+                if month is None or last < first:
+                    raise ParseError(part)
+                mon = month_number(month)
+                for day in range(first, last + 1):
+                    if sec.deviation_years:
+                        y = sec.deviation_years[0] if mon >= 7 else sec.deviation_years[1]
+                    else:
+                        y = infer_year(mon, day, today)
+                    closed.add(date(y, mon, day))
             except (ParseError, ValueError):
                 warnings.append(f"{hall_id(sec.hall)}: could not read deviation {part!r} in {item!r}")
+                month = None  # don't carry a month past a part we could not read
     return closed
 
 
@@ -238,7 +259,22 @@ CLOSED_RE = re.compile(r"^\(?\s*(stängt|stängd|inställt|inställd|utgår)\b",
 
 
 def _row_date(sec: _Section, text: str, today: date) -> date | None:
-    """A table row labelled with a date ("3 november") instead of a weekday."""
+    """A table row labelled with a date ("3 november", "Måndag 14/12") instead of a weekday.
+    Raises ParseError when the weekday does not match the date."""
+    wm = WEEKDAY_DM_RE.fullmatch(text.strip())
+    if wm and weekday_number(wm.group(1)) is not None:
+        mon, day = int(wm.group(3)), int(wm.group(2))
+        if sec.deviation_years:
+            y = sec.deviation_years[0] if mon >= 7 else sec.deviation_years[1]
+        else:
+            y = infer_year(mon, day, today)
+        try:
+            d = date(y, mon, day)
+        except ValueError:
+            raise ParseError(f"invalid date in {text!r}") from None
+        if d.weekday() != weekday_number(wm.group(1)):
+            raise ParseError(f"weekday does not match date in {text!r}")
+        return d
     m = DATE_RE.fullmatch(text.strip())
     if not m:
         return None
@@ -257,8 +293,10 @@ def _row_date(sec: _Section, text: str, today: date) -> date | None:
 
 
 def _slots(sec: _Section, warnings: list[str], today: date
-           ) -> tuple[list[Slot], dict[date, list[tuple[str, str, str, str | None]]]]:
-    """Weekly slots, plus dated rows: date -> its times (empty list = closed that day).
+           ) -> tuple[list[Slot], dict[date, list[tuple[str, str, str, str | None]]],
+                      dict[date, list[tuple[str, str, str]]]]:
+    """Weekly slots, dated rows: date -> its times (empty list = closed that day), and
+    exceptions: date -> spans cut out of that day's weekly times ((start, end, label)).
 
     A dated row replaces the weekly times on its date. If a dated row cannot be read,
     the date still gets an empty list: showing nothing beats showing a cancelled time.
@@ -270,12 +308,37 @@ def _slots(sec: _Section, warnings: list[str], today: date
             warnings.append(f"{hid}: fullscreen copy of the table differs from the page table")
     slots: list[Slot] = []
     dated: dict[date, list[tuple[str, str, str, str | None]]] = {}
+    excepted: dict[date, list[tuple[str, str, str]]] = {}
     wd: int | None = None
     for cells in rows:
         if len(cells) != 3:
             raise ParseError(f"{hid}: unexpected table row {cells!r}")
         day, times, comment = cells
-        d = _row_date(sec, day, today) if day else None
+        try:
+            d = _row_date(sec, day, today) if day else None
+        except ParseError as exc:
+            warnings.append(f"{hid}: {exc} in row {cells!r}")
+            wd = None
+            continue
+        if d is not None and d < today:
+            wd = None  # over already; not read
+            continue
+        em = EXCEPT_RE.match(times) if d is not None else None
+        if em:
+            # "Måndag 14/12 | Ej mellan 10.00-13.00 | Skolbokning": cut that span out
+            try:
+                ranges = time_ranges(em.group(1))
+            except BadTimeRange:
+                ranges = []
+            if not ranges:
+                warnings.append(f"{hid}: could not read dated row {' | '.join(cells)!r}; no times shown that day")
+                dated[d] = []
+            else:
+                label = "Stängt " + ", ".join(f"{s}–{e}".replace(":", ".") for s, e in ranges)
+                label += f" ({comment.rstrip('.')})" if comment else ""
+                excepted.setdefault(d, []).extend((s, e, label) for s, e in ranges)
+            wd = None
+            continue
         if d is not None:
             # "3 november | Stängt |", or a dated time that replaces the weekly ones
             entries = dated.setdefault(d, [])
@@ -311,7 +374,7 @@ def _slots(sec: _Section, warnings: list[str], today: date
         stick, note = _stick(comment)
         for s, e in ranges:
             slots.append(Slot(weekday=wd, start=s, end=e, stick=stick, note=note))
-    return slots, dated
+    return slots, dated, excepted
 
 
 def parse(raw: dict[str, str], today: date) -> AdapterResult:
@@ -339,12 +402,13 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                 continue
             halls[hid] = hr  # out of season: closed
             continue
-        slots, dated = _slots(sec, warnings, today)
+        slots, dated, excepted = _slots(sec, warnings, today)
         if window is not None:
             if not slots:
                 raise ParseError(f"{name}: schedule table has no times")
             skip = _closed_dates(sec, window, today, warnings) | set(dated)
             sessions = expand_weekly(slots, window[0], window[1], SOURCE_URL, skip=skip)
+            sessions = _cut(sessions, excepted)
             sessions += [Session(date=d.isoformat(), start=s, end=e, stick=st, source_url=SOURCE_URL, note=n)
                          for d, entries in dated.items() if window[0] <= d <= window[1]
                          for s, e, st, n in entries]
@@ -360,6 +424,21 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
         covers_from=horizon[0].isoformat(), covers_to=horizon[1].isoformat(),
         source_updated=None, halls=halls, warnings=warnings, empty_reason=empty_reason,
     )
+
+
+def _cut(sessions: list[Session], excepted: dict[date, list[tuple[str, str, str]]]) -> list[Session]:
+    """Cut each date's excepted spans out of its sessions."""
+    out = []
+    for sess in sessions:
+        gaps = excepted.get(date.fromisoformat(sess.date))
+        if not gaps:
+            out.append(sess)
+            continue
+        for part in split_around(Slot(0, sess.start, sess.end, sess.stick, sess.note), gaps):
+            cut = (part.start, part.end) != (sess.start, sess.end)
+            out.append(Session(date=sess.date, start=part.start, end=part.end, stick=part.stick,
+                               source_url=sess.source_url, note=part.note, changed=cut))
+    return out
 
 
 def _dedupe(sessions: list[Session]) -> list[Session]:
