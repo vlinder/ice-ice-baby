@@ -4,70 +4,14 @@
   "adapter": "taby-web",
   "source_name": "Tibble ishall",
   "source_rink": null,
-  "status": "stale",
-  "error": "ConnectionError: HTTPSConnectionPool(host='www.taby.se', port=443): Max retries exceeded with url: /uppleva-och-gora/idrott-och-motion/skridskor-och-ishall (Caused by NewConnectionError(\"HTTPSConnection(host='www.taby.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
-  "source_updated": "2026-12-10T00:00",
+  "status": "ok",
+  "error": null,
+  "source_updated": "2026-12-15T00:00",
   "covers": {
-    "from": "2026-12-14",
-    "to": "2027-01-10"
+    "from": "2026-12-21",
+    "to": "2027-01-17"
   },
   "sessions": [
-    {
-      "date": "2026-12-14",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-15",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-16",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-17",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-18",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-19",
-      "start": "12:00",
-      "end": "13:45",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-20",
-      "start": "12:00",
-      "end": "13:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
     {
       "date": "2026-12-21",
       "start": "15:00",
@@ -86,33 +30,25 @@
     },
     {
       "date": "2026-12-23",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-24",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2026-12-25",
-      "start": "15:00",
+      "start": "12:00",
       "end": "15:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2026-12-26",
-      "start": "12:00",
-      "end": "13:45",
-      "stick": "with_stick",
+      "start": "13:00",
+      "end": "15:45",
+      "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
@@ -120,46 +56,30 @@
       "date": "2026-12-27",
       "start": "12:00",
       "end": "13:45",
-      "stick": "no_stick",
+      "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2026-12-28",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2026-12-29",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2026-12-30",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2026-12-31",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "with_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2027-01-01",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
@@ -182,40 +102,32 @@
     },
     {
       "date": "2027-01-04",
-      "start": "15:00",
-      "end": "15:45",
-      "stick": "no_stick",
-      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
-      "note": null
-    },
-    {
-      "date": "2027-01-05",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
-      "date": "2027-01-06",
-      "start": "15:00",
-      "end": "15:45",
+      "date": "2027-01-05",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2027-01-07",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     },
     {
       "date": "2027-01-08",
-      "start": "15:00",
-      "end": "15:45",
+      "start": "12:00",
+      "end": "13:45",
       "stick": "no_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
@@ -230,6 +142,62 @@
     },
     {
       "date": "2027-01-10",
+      "start": "10:00",
+      "end": "11:45",
+      "stick": "no_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-11",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "no_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-12",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "with_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-13",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "no_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-14",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "with_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-15",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "no_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-16",
+      "start": "12:00",
+      "end": "13:45",
+      "stick": "with_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-17",
       "start": "12:00",
       "end": "13:45",
       "stick": "no_stick",
@@ -237,91 +205,5 @@
       "note": null
     }
   ],
-  "problems": [
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 21/12 15,00-15,45 utan klubba'",
-      "source_text": "Måndag 21/12 15,00-15,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 22/12 15,00-15,45 med klubba'",
-      "source_text": "Tisdag 22/12 15,00-15,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Onsdag 23/12 12,00-13,45 utan klubba'",
-      "source_text": "Onsdag 23/12 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: unexpected line with a time: 'Juldagen 12,00-15,45 med klubba'",
-      "source_text": "Juldagen 12,00-15,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: unexpected line with a time: 'Annandagen 13,00-15,45 utan klubba'",
-      "source_text": "Annandagen 13,00-15,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 27/12 12,00-13,45 med klubba'",
-      "source_text": "Söndag 27/12 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 28/12 12,00-13,45 utan klubba'",
-      "source_text": "Måndag 28/12 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 29/12 12,00-13,45 med klubba'",
-      "source_text": "Tisdag 29/12 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Onsdag 30/12 12,00-13,45 utan klubba'",
-      "source_text": "Onsdag 30/12 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Lördag 2/1 12,00-13,45 med klubba'",
-      "source_text": "Lördag 2/1 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 3/1 12,00-13,45 utan klubba'",
-      "source_text": "Söndag 3/1 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Måndag 4/1 12,00-13,45 med klubba'",
-      "source_text": "Måndag 4/1 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Tisdag 5/1 12,00-13,45 utan klubba'",
-      "source_text": "Tisdag 5/1 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Torsdag 7/1 12,00-13,45 med klubba'",
-      "source_text": "Torsdag 7/1 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Fredag 8/1 12,00-13,45 utan klubba'",
-      "source_text": "Fredag 8/1 12,00-13,45 utan klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Lördag 9/1 12,00-13,45 med klubba'",
-      "source_text": "Lördag 9/1 12,00-13,45 med klubba"
-    },
-    {
-      "hall_id": "taby-tibble-ishall",
-      "message": "taby-tibble-ishall: day line outside a known block: 'Söndag 10/1 10,00-11,45 utan klubba'",
-      "source_text": "Söndag 10/1 10,00-11,45 utan klubba"
-    }
-  ]
+  "problems": []
 }
