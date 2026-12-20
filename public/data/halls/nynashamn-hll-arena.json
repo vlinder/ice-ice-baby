@@ -4,206 +4,29 @@
   "adapter": "nynashamn-web",
   "source_name": "HLL Arena",
   "source_rink": null,
-  "status": "stale",
-  "error": "ConnectionError: HTTPSConnectionPool(host='nynashamn.se', port=443): Max retries exceeded with url: /service/kultur--fritid/fritid/ishallen-hll-arena (Caused by NewConnectionError(\"HTTPSConnection(host='nynashamn.se', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
-  "source_updated": "2026-12-18T15:45",
+  "status": "ok",
+  "error": null,
+  "source_updated": "2026-12-18T18:36",
   "covers": {
-    "from": "2026-12-18",
-    "to": "2027-01-14"
+    "from": "2026-12-20",
+    "to": "2027-01-16"
   },
-  "sessions": [
+  "sessions": [],
+  "problems": [
     {
-      "date": "2026-12-18",
-      "start": "15:00",
-      "end": "16:00",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
+      "hall_id": "nynashamn-hll-arena",
+      "message": "nynashamn-hll-arena: unexpected line 'Fredagar klockan 15.00-16.45 (15.00-16.00 utan puck och klubba, 16.00-16.45 med puck och klubba).'",
+      "source_text": "Fredagar klockan 15.00-16.45 (15.00-16.00 utan puck och klubba, 16.00-16.45 med puck och klubba)."
     },
     {
-      "date": "2026-12-18",
-      "start": "16:00",
-      "end": "16:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
+      "hall_id": "nynashamn-hll-arena",
+      "message": "nynashamn-hll-arena: unexpected line 'Lördagar klockan 18.00-19.30 (18.00-18.45 utan puck och klubba, 18.45-19.30 med puck och klubba)'",
+      "source_text": "Lördagar klockan 18.00-19.30 (18.00-18.45 utan puck och klubba, 18.45-19.30 med puck och klubba)"
     },
     {
-      "date": "2026-12-19",
-      "start": "18:00",
-      "end": "18:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-19",
-      "start": "18:45",
-      "end": "19:30",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-20",
-      "start": "10:00",
-      "end": "10:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-20",
-      "start": "10:45",
-      "end": "11:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-25",
-      "start": "15:00",
-      "end": "16:00",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-25",
-      "start": "16:00",
-      "end": "16:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-26",
-      "start": "18:00",
-      "end": "18:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-26",
-      "start": "18:45",
-      "end": "19:30",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-27",
-      "start": "10:00",
-      "end": "10:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-27",
-      "start": "10:45",
-      "end": "11:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-01",
-      "start": "15:00",
-      "end": "16:00",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-01",
-      "start": "16:00",
-      "end": "16:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-02",
-      "start": "18:00",
-      "end": "18:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-02",
-      "start": "18:45",
-      "end": "19:30",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-03",
-      "start": "10:00",
-      "end": "10:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-03",
-      "start": "10:45",
-      "end": "11:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-08",
-      "start": "15:00",
-      "end": "16:00",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-08",
-      "start": "16:00",
-      "end": "16:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-09",
-      "start": "18:00",
-      "end": "18:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-09",
-      "start": "18:45",
-      "end": "19:30",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-10",
-      "start": "10:00",
-      "end": "10:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2027-01-10",
-      "start": "10:45",
-      "end": "11:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
+      "hall_id": "nynashamn-hll-arena",
+      "message": "nynashamn-hll-arena: unexpected line 'Söndagar klockan 10.00-11.45 (10.00 – 10.45 utan puck och klubba. 10.45-11.45 med puck och klubba)'",
+      "source_text": "Söndagar klockan 10.00-11.45 (10.00 – 10.45 utan puck och klubba. 10.45-11.45 med puck och klubba)"
     }
-  ],
-  "problems": []
+  ]
 }
