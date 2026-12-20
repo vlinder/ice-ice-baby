@@ -7,6 +7,13 @@
       "read_as": "11.00–12.50",
       "note": "Visättrahallen, ordinary Monday time. Every other time on the page writes hour.minute; '11-00' is 11.00.",
       "added": "2026-11-02"
+    },
+    {
+      "adapter": "nynashamn-web",
+      "text": "nyårsfton",
+      "read_as": "nyårsafton",
+      "note": "'Ishallen är stängd på julafton, juldagen, nyårsfton och nyårsdagen': a list of the Christmas and New Year holidays in date order, between juldagen and nyårsdagen; 'nyårsfton' is nyårsafton.",
+      "added": "2026-12-20"
     }
   ]
 }

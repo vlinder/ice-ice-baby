@@ -115,11 +115,17 @@ def test_conflicting_start_or_end_uses_the_shorter_span(text, expected):
     assert a.split_sessions(text) == expected
 
 
+def test_gap_between_parts_is_kept():
+    # the ice is resurfaced between the parts
+    assert a.split_sessions("8.30-12.30 (8.30-10.00 utan klubba, 10.30-12.30 med klubba)") == [
+        ("08:30", "10:00", "no_stick", None), ("10:30", "12:30", "with_stick", None)]
+
+
 @pytest.mark.parametrize("text", [
-    "8.30-12.30 (8.30-10.00 utan klubba, 10.30-12.30 med klubba)",   # gap between the parts
-    "13.00-14.00 (8.30-10.30 utan klubba, 10.30-12.30 med klubba)",  # no overlap at all
+    "8.30-12.30 (8.30-10.45 utan klubba, 10.30-12.30 med klubba)",   # parts overlap
+    "13.00-14.00 (8.30-10.30 utan klubba, 10.30-12.30 med klubba)",  # no overlap with the overall range
 ])
-def test_parts_with_gaps_or_no_overlap_are_rejected(text):
+def test_overlapping_parts_or_no_overlap_are_rejected(text):
     with pytest.raises(ValueError):
         a.split_sessions(text)
 
@@ -140,3 +146,71 @@ def test_layout_change_fails_loudly():
         a.parse(raw, TODAY)
     with pytest.raises(ParseError):
         a.parse({"page": "<html><body><p>Ny design!</p></body></html>"}, TODAY)
+
+
+# The page on 2026-12-20: a jullov block with its own times (parts on the next line, with
+# a gap for resurfacing), "Fredagar klockan …" weekly lines, holiday closures in a
+# paragraph and cancelled dates under an h3.
+JULLOV_TODAY = date(2026, 12, 20)
+
+
+def _jullov_raw():
+    return {"page": (FIXTURES / "nynashamn_web_jullov.html").read_text(encoding="utf-8")}
+
+
+@pytest.fixture(scope="module")
+def jullov():
+    from pipeline.problems import apply_corrections
+    raw, used, _ = apply_corrections("nynashamn-web", _jullov_raw(), [
+        {"adapter": "nynashamn-web", "text": "nyårsfton", "read_as": "nyårsafton"}])
+    assert used
+    return a.parse(raw, JULLOV_TODAY)
+
+
+def test_jullov_reads_cleanly(jullov):
+    assert jullov.warnings == []
+    assert (jullov.covers_from, jullov.covers_to) == ("2026-12-20", "2027-01-16")
+    assert jullov.source_updated == "2026-12-18T18:36"
+
+
+def test_jullov_times_with_a_gap_replace_the_weekly_ones(jullov):
+    assert _day(jullov, "2026-12-21") == [("10:00", "13:00", "no_stick"), ("13:15", "15:00", "with_stick")]
+    assert _day(jullov, "2027-01-07") == [("10:00", "13:00", "no_stick"), ("13:15", "15:00", "with_stick")]
+    assert _day(jullov, "2027-01-08") == [("10:00", "13:00", "no_stick"), ("13:15", "16:45", "with_stick")]
+    assert _day(jullov, "2027-01-10") == [("10:00", "10:45", "no_stick"), ("10:45", "11:45", "with_stick")]
+
+
+def test_holidays_named_in_a_paragraph_are_closed(jullov):
+    for d in ("2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"):
+        assert _day(jullov, d) == [], d
+    assert _day(jullov, "2026-12-26") == [("18:00", "18:45", "no_stick"), ("18:45", "19:30", "with_stick")]
+
+
+def test_weekly_klockan_lines_after_jullov(jullov):
+    assert _day(jullov, "2027-01-11") == []  # no Monday times in the season's schedule
+    assert _day(jullov, "2027-01-15") == [("15:00", "16:00", "no_stick"), ("16:00", "16:45", "with_stick")]
+
+
+def test_cancelled_dates_under_a_heading():
+    r = a.parse(_jullov_raw(), date(2027, 1, 15))
+    assert _day(r, "2027-01-16") and _day(r, "2027-01-17") == []
+    assert _day(r, "2027-02-05")
+    assert _day(r, "2027-02-06") == [] and _day(r, "2027-02-07") == []
+
+
+def test_unknown_holiday_in_closure_list_warns():
+    r = a.parse(_jullov_raw(), JULLOV_TODAY)
+    assert r.warnings == ["nynashamn-hll-arena: unknown day 'nyårsfton' in "
+                          "'Ishallen är stängd på julafton, juldagen, nyårsfton och nyårsdagen.'"]
+    assert _day(r, "2026-12-24") == [] and _day(r, "2027-01-01") == []
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("17 januari och 6-7 februari", {date(2027, 1, 17), date(2027, 2, 6), date(2027, 2, 7)}),
+    ("24, 29 och 31 december är det stängt", {date(2026, 12, 24), date(2026, 12, 29), date(2026, 12, 31)}),
+    ("stängd på julafton och trettondagen", {date(2026, 12, 24), date(2027, 1, 6)}),
+])
+def test_closed_dates(text, expected):
+    warnings = []
+    assert a._closed_dates(text, (2026, 2027), warnings) == expected
+    assert warnings == []
