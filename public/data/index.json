@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-21T00:12:21+01:00",
+  "generated_at": "2026-12-21T00:12:23+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -837,12 +837,11 @@
       "info_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
       "outdoor": false,
       "adapter": "nynashamn-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/nynashamn-hll-arena.json",
-      "version": "2fe6ead67bb2",
-      "changed_at": "2026-12-19T06:27:44+01:00",
-      "held_since": "2026-12-19T17:23:22+01:00"
+      "version": "2e0f0ec73766",
+      "changed_at": "2026-12-21T00:12:23+01:00"
     },
     {
       "id": "salem-salems-ishall",
@@ -957,12 +956,11 @@
       "info_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
       "outdoor": true,
       "adapter": "solna-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/solna-bergshamra-ip.json",
-      "version": "189c928060a9",
-      "changed_at": "2026-12-17T06:28:08+01:00",
-      "held_since": "2026-12-19T17:23:22+01:00"
+      "version": "5b55e0ff331b",
+      "changed_at": "2026-12-21T00:12:23+01:00"
     },
     {
       "id": "solna-huvudstafaltet-frimarket",
@@ -1434,12 +1432,11 @@
       "info_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "outdoor": false,
       "adapter": "taby-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/taby-tibble-ishall.json",
-      "version": "78d79fa4b2e0",
-      "changed_at": "2026-12-17T06:28:08+01:00",
-      "held_since": "2026-12-19T17:23:22+01:00"
+      "version": "7331da53dda9",
+      "changed_at": "2026-12-21T00:12:23+01:00"
     },
     {
       "id": "upplands-vasby-vilundaparkens-ishall-b",
