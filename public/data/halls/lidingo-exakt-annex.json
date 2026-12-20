@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-20",
-    "to": "2027-01-16"
+    "from": "2026-12-21",
+    "to": "2027-01-17"
   },
   "sessions": [
     {
@@ -30,22 +30,6 @@
     },
     {
       "date": "2026-12-23",
-      "start": "10:00",
-      "end": "15:00",
-      "stick": "shared",
-      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "note": null
-    },
-    {
-      "date": "2026-12-24",
-      "start": "10:00",
-      "end": "15:00",
-      "stick": "shared",
-      "source_url": "https://lidingo.se/kultur-fritid/idrott-och-friluftsliv/skridsko-och-ishallar/",
-      "note": null
-    },
-    {
-      "date": "2026-12-25",
       "start": "10:00",
       "end": "15:00",
       "stick": "shared",
@@ -173,31 +157,5 @@
       "note": null
     }
   ],
-  "problems": [
-    {
-      "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Måndag 14/12', 'Ej mellan 10.00-13.00', 'Skolbokning']",
-      "source_text": "Måndag 14/12"
-    },
-    {
-      "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Tisdag 15/12', 'Ej mellan 10.00-13.30', 'Skolbokning']",
-      "source_text": "Tisdag 15/12"
-    },
-    {
-      "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Torsdag 17/12', 'Ej mellan 08.15-15.00', 'Skolbokning']",
-      "source_text": "Torsdag 17/12"
-    },
-    {
-      "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: unknown weekday in row ['Fredag 18/12', 'Ej mellan 8.15-14.15', 'Skolbokning']",
-      "source_text": "Fredag 18/12"
-    },
-    {
-      "hall_id": "lidingo-exakt-annex",
-      "message": "lidingo-exakt-annex: could not read deviation '24-25 december' in '24-25 december'",
-      "source_text": "24-25 december"
-    }
-  ]
+  "problems": []
 }
