@@ -150,3 +150,48 @@ def test_one_date_lines_cancel_carry_own_stick_and_check_the_weekday():
     r = a.parse(_page(hag, TIB_WEEKLY + "<p>Söndagen den 7 november flyttad till 9,00-10,30</p>"), TODAY)
     assert any("weekday does not match" in w for w in r.warnings)  # 7 Nov is a Saturday
     assert _s(r, TIB, "2026-11-07") == [("12:00", "13:45", "with_stick")]
+
+
+# Jullov 2026 (page as of 20 Dec 2026): Tibble's day lines carry their date and decimal
+# commas ("Måndag 21/12 15,00-15,45"), and both halls name holidays instead of weekdays.
+JULLOV_TODAY = date(2026, 12, 20)
+
+
+@pytest.fixture(scope="module")
+def jullov():
+    page = (FIXTURES / "taby_web_jullov.html").read_text(encoding="utf-8")
+    return a.parse({"page": page}, JULLOV_TODAY)
+
+
+def test_jullov_reads_cleanly(jullov):
+    assert jullov.warnings == []
+
+
+def test_jullov_holiday_names_stand_in_for_weekdays(jullov):
+    assert _s(jullov, HAG, "2026-12-24") == []  # "Julafton STÄNGT"
+    assert _s(jullov, HAG, "2026-12-25") == [("08:00", "12:00", "no_stick")]  # Juldagen
+    assert _s(jullov, HAG, "2026-12-26") == [("09:00", "14:00", "with_stick")]  # Annandagen
+    assert _s(jullov, HAG, "2026-12-31") == [] and _s(jullov, HAG, "2027-01-01") == []
+    assert _s(jullov, TIB, "2026-12-25") == [("12:00", "15:45", "with_stick")]
+    assert _s(jullov, TIB, "2026-12-26") == [("13:00", "15:45", "no_stick")]
+
+
+def test_jullov_dated_day_lines_with_decimal_commas(jullov):
+    assert _s(jullov, TIB, "2026-12-21") == [("15:00", "15:45", "no_stick")]
+    assert _s(jullov, TIB, "2027-01-02") == [("12:00", "13:45", "with_stick")]
+    assert _s(jullov, TIB, "2027-01-06") == []  # "Onsdag 6/1 Ingen Allmis på grund av Cup."
+    assert _s(jullov, TIB, "2027-01-10") == [("10:00", "11:45", "no_stick")]
+    # the weekly template takes over from week 2
+    assert _s(jullov, TIB, "2027-01-11") == [("15:00", "15:45", "no_stick")]
+    assert (jullov.halls[TIB].covers_from, jullov.halls[TIB].covers_to) == ("2026-12-21", "2027-01-16")
+
+
+def test_day_line_date_or_holiday_outside_its_week_warns():
+    r = a.parse(_page("<p>Vecka 52</p><p>Måndag 22/12 14.00–15.45 med klubba</p>"
+                      "<p>Nyårsdagen 10.00–12.00 med klubba</p><p>Tisdag 14.00–15.45 utan klubba</p>"),
+                JULLOV_TODAY)
+    assert r.warnings == [
+        "taby-hagernas-ishall: date does not match the week in 'Måndag 22/12 14.00–15.45 med klubba'",
+        "taby-hagernas-ishall: date does not match the week in 'Nyårsdagen 10.00–12.00 med klubba'",
+    ]
+    assert [(x.date, x.start) for x in r.halls[HAG].sessions] == [("2026-12-22", "14:00")]
