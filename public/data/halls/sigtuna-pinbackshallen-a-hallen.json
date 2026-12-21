@@ -5,7 +5,7 @@
   "source_name": "Pinbackshallen",
   "source_rink": "A-hallen",
   "status": "stale",
-  "error": "ParseError: Schedule table without a known A-/B-hallen heading",
+  "error": "ParseError: No 'Allmänhetens åkning' heading – has the page layout changed?",
   "source_updated": null,
   "covers": {
     "from": "2026-12-21",
