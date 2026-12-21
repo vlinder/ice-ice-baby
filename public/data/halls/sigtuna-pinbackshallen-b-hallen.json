@@ -4,8 +4,8 @@
   "adapter": "sigtuna-web",
   "source_name": "Pinbackshallen",
   "source_rink": "B-hallen",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ParseError: Schedule table without a known A-/B-hallen heading",
   "source_updated": null,
   "covers": {
     "from": "2026-12-21",
