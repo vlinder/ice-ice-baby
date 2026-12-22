@@ -13,22 +13,6 @@
   },
   "sessions": [
     {
-      "date": "2026-12-22",
-      "start": "09:00",
-      "end": "11:55",
-      "stick": "with_stick",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
-      "note": null
-    },
-    {
-      "date": "2026-12-22",
-      "start": "12:05",
-      "end": "15:30",
-      "stick": "with_stick",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
-      "note": null
-    },
-    {
       "date": "2026-12-25",
       "start": "09:00",
       "end": "11:55",
