@@ -6,11 +6,58 @@
   "source_rink": null,
   "status": "ok",
   "error": null,
-  "source_updated": "2026-12-07T00:00",
+  "source_updated": "2026-12-22T00:00",
   "covers": {
     "from": "2026-12-22",
-    "to": "2027-01-18"
+    "to": "2026-12-27"
   },
-  "sessions": [],
-  "problems": []
+  "sessions": [
+    {
+      "date": "2026-12-22",
+      "start": "13:00",
+      "end": "20:00",
+      "stick": "unknown",
+      "source_url": "https://www.upplands-bro.se/is",
+      "note": null
+    },
+    {
+      "date": "2026-12-23",
+      "start": "12:00",
+      "end": "20:00",
+      "stick": "unknown",
+      "source_url": "https://www.upplands-bro.se/is",
+      "note": null
+    },
+    {
+      "date": "2026-12-25",
+      "start": "10:00",
+      "end": "17:00",
+      "stick": "unknown",
+      "source_url": "https://www.upplands-bro.se/is",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
+      "start": "10:00",
+      "end": "20:00",
+      "stick": "unknown",
+      "source_url": "https://www.upplands-bro.se/is",
+      "note": null
+    },
+    {
+      "date": "2026-12-27",
+      "start": "10:00",
+      "end": "20:00",
+      "stick": "unknown",
+      "source_url": "https://www.upplands-bro.se/is",
+      "note": null
+    }
+  ],
+  "problems": [
+    {
+      "hall_id": "upplands-bro-kungsangens-ip",
+      "message": "upplands-bro-kungsangens-ip: table 'Öppettider för isbanan vecka 1': 'Måndag 28/12', 'Tisdag 29/12', 'Onsdag 30/12', 'Torsdag 31/1', 'Fredag 1/1', 'Lördag 2/1', 'Söndag 3/1' does not fit week 1 of 2026 – times not used",
+      "source_text": "Öppettider för isbanan vecka 1"
+    }
+  ]
 }
