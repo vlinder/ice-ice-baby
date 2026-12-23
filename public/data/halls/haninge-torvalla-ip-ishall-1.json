@@ -13,28 +13,6 @@
   },
   "sessions": [
     {
-      "date": "2026-12-23",
-      "start": "09:00",
-      "end": "11:55",
-      "stick": "no_stick",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=9042795d-4b52-44f5-be64-e80657db8ef8",
-      "note": null,
-      "tags": [
-        "disco"
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "start": "12:05",
-      "end": "15:00",
-      "stick": "no_stick",
-      "source_url": "https://haninge.rbok.se/informationstavla?id=9042795d-4b52-44f5-be64-e80657db8ef8",
-      "note": null,
-      "tags": [
-        "disco"
-      ]
-    },
-    {
       "date": "2026-12-24",
       "start": "09:00",
       "end": "12:00",

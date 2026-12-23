@@ -13,14 +13,6 @@
   },
   "sessions": [
     {
-      "date": "2026-12-23",
-      "start": "12:00",
-      "end": "14:00",
-      "stick": "with_stick",
-      "source_url": "https://ekero.interbook.se/DisplayBookingList?c=eyJ2IjoxLCJ0IjoiQWxsbcOkbmhldGVucyDDpWtuaW5nIiwic3QiOnRydWUsImQiOjYwLCJtIjo1MCwicCI6ZmFsc2UsInMiOjAsImZtdCI6MCwicmYiOjIsImYiOlsxLDIsNCw1LDYsMTBdLCJvIjpbMjAzLDI0MV0sImJ0IjpbXSwiZXUiOltdLCJhdCI6WzIyMiwyMjMsMzZdfQ2",
-      "note": null
-    },
-    {
       "date": "2026-12-27",
       "start": "16:00",
       "end": "17:20",
