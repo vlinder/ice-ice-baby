@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-23",
-    "to": "2027-01-05"
+    "from": "2026-12-24",
+    "to": "2027-01-06"
   },
   "sessions": [
-    {
-      "date": "2026-12-23",
-      "start": "15:00",
-      "end": "16:45",
-      "stick": "with_stick",
-      "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
-      "note": null
-    },
     {
       "date": "2026-12-26",
       "start": "11:00",
@@ -112,6 +104,30 @@
       "date": "2027-01-05",
       "start": "12:00",
       "end": "14:30",
+      "stick": "with_stick",
+      "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
+      "note": null
+    },
+    {
+      "date": "2027-01-06",
+      "start": "09:00",
+      "end": "11:30",
+      "stick": "with_stick",
+      "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
+      "note": null
+    },
+    {
+      "date": "2027-01-06",
+      "start": "12:00",
+      "end": "14:30",
+      "stick": "no_stick",
+      "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
+      "note": null
+    },
+    {
+      "date": "2027-01-06",
+      "start": "15:05",
+      "end": "16:45",
       "stick": "with_stick",
       "source_url": "https://tyreso.rbok.se/informationstavla?id=fbe27841-479e-4387-8e40-9b6a158436c4",
       "note": null
