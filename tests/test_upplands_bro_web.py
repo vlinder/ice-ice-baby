@@ -142,3 +142,41 @@ def test_status_tables_elsewhere_are_ignored():
 def test_missing_heading_is_layout_change():
     with pytest.raises(ParseError):
         a.parse({"page": "<html><body><p>Tack för den här säsongen!</p></body></html>"}, TODAY)
+
+
+# The page on 2026-12-26: the weeks after 52 are labelled "vecka 1" (28/12–3/1, ISO week 53)
+# and "vecka 2" (4/1–10/1, ISO week 1), and one row says "Torsdag 31/1" for 31/12.
+def _jullov(corrected=True):
+    from pipeline.problems import apply_corrections
+    raw = {"page": (FIXTURES / "upplands_bro_web_jullov.html").read_text(encoding="utf-8")}
+    if corrected:
+        raw, used, _ = apply_corrections("upplands-bro-web", raw, [
+            {"adapter": "upplands-bro-web", "text": "Torsdag 31/1", "read_as": "Torsdag 31/12"}])
+        assert used
+    return a.parse(raw, date(2026, 12, 26))
+
+
+def test_week_label_off_by_one_goes_by_the_dates():
+    r = _jullov()
+    assert r.warnings == []
+    assert (r.covers_from, r.covers_to) == ("2026-12-26", "2027-01-10")
+    s = {x.date: (x.start, x.end) for x in r.halls[HID].sessions}
+    assert s["2026-12-28"] == ("10:00", "20:00")   # "vecka 1", really week 53
+    assert s["2026-12-31"] == ("10:00", "17:00")   # "Torsdag 31/1" corrected
+    assert "2027-01-01" not in s                   # Stängt
+    assert s["2027-01-10"] == ("10:00", "20:00")   # "vecka 2", really week 1
+
+
+def test_typo_date_still_skips_its_table():
+    r = _jullov(corrected=False)
+    assert len(r.warnings) == 1 and "'Torsdag 31/1'" in r.warnings[0]
+    dates = {x.date for x in r.halls[HID].sessions}
+    assert "2026-12-28" not in dates and "2027-01-04" in dates
+
+
+def test_week_label_far_from_the_dates_is_still_skipped():
+    rows = "".join(f"<tr><td>{wd} {d}/1</td><td>10.00 - 20.00</td></tr>"
+                   for wd, d in [("Måndag", 4), ("Tisdag", 5)])
+    r = a.parse(_page("Planerad öppning av is-banan är lucia.", "Öppettider vecka 5", rows), date(2026, 12, 1))
+    assert r.halls[HID].sessions == []
+    assert len(r.warnings) == 1 and "never week 5" in r.warnings[0]

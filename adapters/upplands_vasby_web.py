@@ -16,6 +16,9 @@ The caption names the rink ("Ishall B" = the unheated tent hall; Ishall A has no
 public skating listed) and when the template starts ("från vecka 44"; an optional
 "till/t.o.m. vecka N" is honoured too; from Dec 2026 a range, "vecka 44–51"). Each table with such a caption is expanded
 with `expand_weekly` over `recurring_window(today, season start, season end)`.
+From Dec 2026 the captions leave the rink out ("Allmänhetens åkning vecka 44–51"); the
+page then says "Allmänhetens åkning sker i ishall B (tälthallen)", which names it for every
+table without one. Neither -> ParseError.
 The day cell may carry a suffix ("förmiddag", "kväll"); only the weekday is used.
 Stick comes from the Klubba column per row; there is no page-wide default.
 
@@ -52,6 +55,8 @@ SOURCE_URL = "https://www.upplandsvasby.se/uppleva-och-gora/idrott-motion-och-fr
 FACILITY = "Vilundaparkens ishall"
 
 CAPTION_RE = re.compile(r"allmänhetens\s+åkning", re.I)
+# "Allmänhetens åkning sker i ishall B (tälthallen)."
+PAGE_RINK_RE = re.compile(r"allmänhetens\s+åkning\s+sker\s+i\s+ishall\s+([A-Z])\b", re.I)
 RINK_RE = re.compile(r"\(\s*Ishall\s+([A-Z])\s*\)", re.I)
 FROM_WEEK_RE = re.compile(r"från\s+(?:och\s+med\s+)?(?:v\.?|vecka)\s*(\d{1,2})", re.I)
 # "vecka 44–51", "v. 44 - v. 51": the template's first and last week.
@@ -140,11 +145,12 @@ def _merge_from_start(spans: list[tuple[date, date]]) -> tuple[date, date]:
     return lo, hi
 
 
-def _parse_table(table: Tag, caption: str, warnings: list[str]) -> tuple[str, str, list[Slot]]:
+def _parse_table(table: Tag, caption: str, warnings: list[str],
+                 page_rink: str | None = None) -> tuple[str, str, list[Slot]]:
     m = RINK_RE.search(caption)
-    if not m:
+    if not m and not page_rink:
         raise ParseError(f"No 'Ishall X' in caption {caption!r}")
-    letter = m.group(1).upper()
+    letter = (m.group(1) if m else page_rink).upper()
     hid = hall_id(letter)
     headers = [norm_space(th.get_text()).lower() for th in table.select("thead th")]
     if headers != EXPECTED_HEADERS:
@@ -198,6 +204,8 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
     windows: list[tuple[date, date]] = []
     weeks: list[tuple[str, date, date, list[Slot]]] = []  # one-week tables: hall, Monday, Sunday, slots
     found = False
+    pm = PAGE_RINK_RE.search(norm_space(main.get_text(" ")))
+    page_rink = pm.group(1) if pm else None
     for table in main.find_all("table"):
         cap_el = table.find("caption")
         caption = norm_space(cap_el.get_text()) if cap_el else ""
@@ -206,7 +214,7 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
             continue
         found = True
         week = _one_week(caption, today)
-        hid, rink, slots = _parse_table(table, caption, warnings)
+        hid, rink, slots = _parse_table(table, caption, warnings, page_rink)
         hall = halls.setdefault(hid, HallResult(hall_id=hid, name=FACILITY, rink=rink))
         if week is not None:
             if week[1] >= today:
@@ -215,6 +223,8 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
         season_from, season_to = _season(caption, today)
         window = recurring_window(today, season_from, season_to)
         if window is None:
+            if season_to is not None and season_to < today:
+                continue  # a template whose weeks are over ("vecka 44–51" after week 51)
             warnings.append(f"{hid}: template {caption!r} is not valid within the next weeks")
             continue
         windows.append(window)

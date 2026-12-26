@@ -14,6 +14,13 @@
       "read_as": "nyårsafton",
       "note": "'Ishallen är stängd på julafton, juldagen, nyårsfton och nyårsdagen': a list of the Christmas and New Year holidays in date order, between juldagen and nyårsdagen; 'nyårsfton' is nyårsafton.",
       "added": "2026-12-20"
+    },
+    {
+      "adapter": "upplands-bro-web",
+      "text": "Torsdag 31/1",
+      "read_as": "Torsdag 31/12",
+      "note": "Kungsängens IP, table 28/12–3/1: the row between 'Onsdag 30/12' and 'Fredag 1/1'. 31 January is a Sunday; Thursday 31/12 is meant.",
+      "added": "2026-12-26"
     }
   ]
 }
