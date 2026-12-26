@@ -156,3 +156,16 @@ def test_week_range_caption_is_a_weekly_template_for_those_weeks():
 def test_week_range_captions(caption, expected):
     assert a._season(caption, date(2026, 12, 1)) == expected
     assert a._one_week(caption, date(2026, 12, 1)) is None
+
+
+def test_rink_named_in_the_text_when_captions_leave_it_out():
+    # 2026-12-26: "Allmänhetens åkning vecka 44–51" + "Allmänhetens åkning sker i ishall B (tälthallen)."
+    page = (FIXTURES / "upplands_vasby_web_no_rink_caption.html").read_text(encoding="utf-8")
+    r = a.parse({"page": page}, date(2026, 12, 26))
+    assert list(r.halls) == [HID]
+    assert r.warnings == []  # the week 44–51 template is over, which is not a problem
+    s = [(x.date, x.start, x.end, x.stick) for x in r.halls[HID].sessions]
+    assert ("2026-12-28", "12:00", "15:45", "with_stick") in s
+    assert not any(d in ("2026-12-31", "2027-01-01", "2027-01-08") for d, *_ in s)
+    with pytest.raises(ParseError):
+        a.parse({"page": page.replace("sker i ishall B", "sker i tälthallen")}, date(2026, 12, 26))

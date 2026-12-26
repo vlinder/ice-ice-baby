@@ -21,8 +21,11 @@ The section is in one of three states:
 A table whose caption names a week ("vecka 9") is dated by that week, not by its weekday
 names: in Nov 2026 the left-over table says "vecka 9" over "Måndag 22/2 – Söndag 28/2",
 i.e. last season's sportlov (2026, week 9 bar Sunday 22/2) with the dates edited but the
-weekday names kept. A table entirely in the past is ignored; a current or future one whose
-dates, weekdays and week disagree is skipped with a warning. A first cell that is not "Weekday D/M" raises ParseError, as
+weekday names kept. A table entirely in the past is ignored. A current or future one whose
+week does not fit, but whose weekday names and dates agree on one Monday–Sunday week near
+today, is dated by those dates: in Dec 2026 the page numbers the weeks after 52 as "vecka 1"
+(28/12–3/1) and "vecka 2" (4/1–10/1), skipping ISO week 53. Any other disagreement between
+dates, weekdays and week skips the table with a warning. A first cell that is not "Weekday D/M" raises ParseError, as
 does a pre-season notice whose planned opening has passed with no times listed, and an
 in-season page with no times.
 
@@ -120,6 +123,35 @@ def _week_year(week: int, cells: list[tuple[str, int, int]], today: date) -> int
     return best
 
 
+# How far from today a table may lie to be dated by its own weekday names and dates.
+NEAR_DAYS = 60
+
+
+def _by_own_dates(cells: list[tuple[str, int, int]], week: int, today: date) -> list[date] | None:
+    """The rows' dates when every weekday name fits its day/month, the days run in order
+    within one ISO week, that week is near today, and the caption's week number is off by at
+    most one ("vecka 1" over 28/12–3/1, which is week 53). None otherwise."""
+    xs = [_row_date(wd, d, m, today) for wd, d, m in cells]
+    if any(x is None for x in xs):
+        return None
+    if any(b <= a for a, b in zip(xs, xs[1:])):
+        return None
+    if len({tuple(x.isocalendar())[:2] for x in xs}) != 1:
+        return None
+    if any(abs((x - today).days) > NEAR_DAYS for x in xs):
+        return None
+    monday = xs[0] - timedelta(days=xs[0].weekday())
+    labelled = []
+    for y in (monday.year - 1, monday.year, monday.year + 1):
+        try:
+            labelled.append(date.fromisocalendar(y, week, 1))
+        except ValueError:
+            pass
+    if not any(abs((m - monday).days) <= 7 for m in labelled):
+        return None
+    return xs
+
+
 def _rows(els: list[Tag], today: date, warnings: list[str]) -> list[tuple[date, str]]:
     """(date, time cell) for every usable row of the section's tables.
 
@@ -150,6 +182,12 @@ def _rows(els: list[Tag], today: date, warnings: list[str]) -> list[tuple[date, 
         if wk:
             week = int(wk.group(1))
             y = _week_year(week, [(wd, d, mo) for _, wd, d, mo, _ in cells], today)
+            own = _by_own_dates([(wd, d, mo) for _, wd, d, mo, _ in cells], week, today)
+            if own is not None and (y is None or [_date(y, mo, d) for _, _, d, mo, _ in cells] != own):
+                # the weekday names and dates agree on a week near today; the caption's week
+                # number is off by one (or also fits a year further away): go by the dates
+                out.extend(zip(own, (t for *_, t in cells)))
+                continue
             if y is None:
                 warnings.append(f"{HALL_ID}: table {caption!r} lists {cells[0][0]!r}–{cells[-1][0]!r}, "
                                 f"which is never week {week} – times not used")
