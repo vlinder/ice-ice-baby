@@ -10,6 +10,9 @@ Page layout (as of Nov 2026): an accordion with one item per week, titled
 Times changed after first publication are wrapped in <strong>.
 Facilities without any public times that week are usually left out entirely,
 so a known hall missing from a covered week means "no public skating".
+
+A time that ends before it starts ("Onsdag: 11.00–10.30") is a typo in one line, not a
+layout change: that time is skipped with a warning and the rest is read.
 """
 from __future__ import annotations
 
@@ -151,7 +154,8 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                     h1, m1, h2, m2, _ = m.groups()
                     s, e = hhmm(h1, m1), hhmm(h2, m2)
                     if e <= s:
-                        raise ParseError(f"{hid}: end before start in {line!r}")
+                        warnings.append(f"{hid}: end before start in {line!r}")
+                        continue
                     hall.sessions.append(Session(
                         date=day.isoformat(), start=s, end=e,
                         stick=STICK_MAP.get((kind or "").lower(), STICK_UNKNOWN),

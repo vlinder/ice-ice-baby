@@ -23,7 +23,9 @@ Judgment calls:
 - A time followed by a linked or ALL-CAPS label instead of stick wording
   (e.g. "A-hallen: klockan 11.00-14.45 - <a>BUSSTER</a>", the municipality's
   holiday activity programme) is a separate, non-public activity: it is skipped
-  with a warning (never silently dropped). Other unknown wording gives
+  with a warning (never silently dropped). Such a label standing on its own under the
+  day's list ("BUSSTER Skridskodisco", Jan 2027) gives a warning, since it is not clear
+  which time it marks. Other unknown wording gives
   stick "unknown" with the wording in `note`.
 - Both A-hallen and B-hallen are always emitted (the page's schedule covers
   both halls of Sollentunavallen), plus any other "X-hallen" the page names.
@@ -33,6 +35,10 @@ Judgment calls:
 - Empty headings (only a non-breaking space) are ignored.
 - If the page lists only past weeks, the halls are emitted with no sessions and
   `covers` set to the last listed week (i.e. in the past: unknown from today).
+- From Dec 2026 the weeks are <h3> headings with <h4> days, a week may be named
+  ("Julveckan, vecka 52"), and a day heading carries its date ("Fredag 18 december",
+  "Lördag, 26 december"). The date must match the weekday in that week; otherwise the
+  day is skipped with a warning.
 - A weekday list without a "Vecka NN" heading (as the page looks from 2 Nov
   2026) is the standing weekly schedule for the season, expanded over
   `recurring_window(today)` like every other weekly schedule. A dated
@@ -60,8 +66,11 @@ FACILITY = "Sollentunavallen"
 KNOWN_RINKS = ["A-hallen", "B-hallen"]
 
 SECTION_RE = re.compile(r"^allmänhetens åkning på sollentunavallen", re.I)
-WEEK_RE = re.compile(r"^vecka\s+(\d{1,2})(?!\s*[–\-]\s*\d)\b", re.I)
-WEEK_START_RE = re.compile(r"^vecka\b", re.I)
+# "Vecka 45:", "Vecka 44 HÖSTLOV", "Julveckan, vecka 52"
+WEEK_RE = re.compile(r"^(?:[a-zåäö]+\s*,\s*)?vecka\s+(\d{1,2})(?!\s*[–\-]\s*\d)\b", re.I)
+WEEK_START_RE = re.compile(r"^(?:[a-zåäö]+\s*,\s*)?vecka\b", re.I)
+DAY_DATE_RE = re.compile(r"\b(\d{1,2})\s+(januari|februari|mars|april|maj|juni|juli|augusti|september|"
+                         r"oktober|november|december)\b", re.I)
 LINE_RE = re.compile(r"^(?:([A-ZÅÄÖ])-hallen|(bandyplan(?:en)?))\s*:\s*(.*)$", re.I)
 NONE_RE = re.compile(r"ingen\s+allmänhetens\s+åkning|inställ|stängt|stängd", re.I)
 CLOSED_SEASON_RE = re.compile(r"ingen allmänhetens åkning|säsongen är (slut|avslutad)|stängt för säsongen", re.I)
@@ -217,6 +226,16 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
         text = norm_space(el.get_text(" "))
         if el.name in ("h3", "h4") and not text:
             continue  # an empty heading (only a non-breaking space), as on the page from 27 Nov 2026
+        if el.name in ("h2", "h3") and WEEK_START_RE.match(text):
+            m = WEEK_RE.match(text)
+            if not m:
+                raise ParseError(f"Unrecognised week heading {text!r}")
+            close_week()
+            w = int(m.group(1))
+            monday = iso_week_monday(week_year(w, today), w)
+            past = monday + timedelta(days=6) < today
+            day, listed = None, []
+            continue
         if monday is None and el.name in ("h3", "h4", "ul", "ol"):
             # Before any "Vecka NN" heading: the standing weekly schedule.
             if el.name in ("h3", "h4"):
@@ -230,17 +249,7 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                 section_text.append(text)
             continue
         if el.name in ("h1", "h2"):
-            m = WEEK_RE.match(text)
-            if not m:
-                if WEEK_START_RE.match(text):
-                    raise ParseError(f"Unrecognised week heading {text!r}")
-                break  # end of the skating section
-            close_week()
-            w = int(m.group(1))
-            monday = iso_week_monday(week_year(w, today), w)
-            past = monday + timedelta(days=6) < today
-            day, listed = None, []
-            continue
+            break  # end of the skating section
         if not text:
             continue
         section_text.append(text)
@@ -252,6 +261,15 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
                 raise ParseError(f"Unrecognised day heading {text!r} in week of {monday}")
             day = monday + timedelta(days=wd)
             listed.append(wd)
+            dm = DAY_DATE_RE.search(text)
+            if dm and not past:
+                try:
+                    named = sv_date(dm.group(1), dm.group(2), day)
+                except ParseError:
+                    named = None
+                if named != day:
+                    out.warnings.append(f"week of {monday}: date does not match the week in {text!r}")
+                    day = None
             continue
         if past:
             continue
@@ -263,6 +281,10 @@ def parse(raw: dict[str, str], today: date) -> AdapterResult:
             _parse_day(el.find_all("li", recursive=False) or el.find_all("li"), day, out)
         elif TIME_RANGE_RE.search(text) or LINE_RE.match(text):
             out.warnings.append(f"{day}: unexpected line {text!r}")
+        elif re.search(r"\b[A-ZÅÄÖ]{4,}\b", text):
+            # "BUSSTER Skridskodisco" under the day's list: a label that may mark one of
+            # the times above as a separate activity. We cannot tell which, so say so.
+            out.warnings.append(f"{day}: label outside a time line {text!r}")
     close_week()
 
     empty_reason = None
