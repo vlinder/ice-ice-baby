@@ -1,0 +1,81 @@
+{
+  "spec_version": 2,
+  "hall_id": "solna-ulriksdals-ip-hall-1",
+  "adapter": "solna-web",
+  "source_name": "Ulriksdals IP",
+  "source_rink": "Hall 1",
+  "status": "ok",
+  "error": null,
+  "source_updated": "2026-12-21T00:00",
+  "covers": {
+    "from": "2026-12-26",
+    "to": "2027-01-22"
+  },
+  "sessions": [
+    {
+      "date": "2026-12-27",
+      "start": "08:10",
+      "end": "11:30",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2026-12-28",
+      "start": "08:10",
+      "end": "09:00",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2026-12-29",
+      "start": "08:10",
+      "end": "09:00",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2026-12-30",
+      "start": "08:10",
+      "end": "09:00",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-03",
+      "start": "08:10",
+      "end": "10:30",
+      "stick": "shared",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-04",
+      "start": "08:00",
+      "end": "09:00",
+      "stick": "no_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-05",
+      "start": "08:00",
+      "end": "09:00",
+      "stick": "no_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-08",
+      "start": "08:10",
+      "end": "09:30",
+      "stick": "no_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    }
+  ],
+  "problems": []
+}

@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "generated_at": "2026-12-26T12:23:03+01:00",
+  "generated_at": "2026-12-26T12:23:05+01:00",
   "sources": [
     {
       "adapter": "stockholm-motionera",
@@ -911,12 +911,11 @@
       "info_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "outdoor": false,
       "adapter": "sollentuna-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/sollentuna-sollentunavallen-a-hallen.json",
-      "version": "293671088c48",
-      "changed_at": "2026-12-18T12:23:18+01:00",
-      "held_since": "2026-12-26T12:23:03+01:00"
+      "version": "781049fb42db",
+      "changed_at": "2026-12-26T12:23:05+01:00"
     },
     {
       "id": "sollentuna-sollentunavallen-b-hallen",
@@ -929,12 +928,11 @@
       "info_url": "https://www.sollentuna.se/uppleva--gora/idrott-och-motion/sport---och-idrottsaktiviteter/skridskoakning/",
       "outdoor": false,
       "adapter": "sollentuna-web",
-      "status": "stale",
+      "status": "ok",
       "curated": true,
       "schedule": "halls/sollentuna-sollentunavallen-b-hallen.json",
-      "version": "514537ee6bf7",
-      "changed_at": "2026-12-18T12:23:18+01:00",
-      "held_since": "2026-12-26T12:23:03+01:00"
+      "version": "498f61eb06e9",
+      "changed_at": "2026-12-26T12:23:05+01:00"
     },
     {
       "id": "sollentuna-sollentunavallen-bandyplanen",
@@ -988,6 +986,23 @@
       "changed_at": "2026-12-26T06:23:31+01:00"
     },
     {
+      "id": "solna-ulriksdals-ip-hall-1",
+      "name": "Ulriksdals IP",
+      "short_name": "Ulriksdals IP",
+      "rink": "Hall 1",
+      "municipality": "Solna",
+      "lat": null,
+      "lon": null,
+      "info_url": null,
+      "outdoor": false,
+      "adapter": "solna-web",
+      "status": "ok",
+      "curated": false,
+      "schedule": "halls/solna-ulriksdals-ip-hall-1.json",
+      "version": "341ccb0b8df8",
+      "changed_at": "2026-12-26T12:23:05+01:00"
+    },
+    {
       "id": "solna-ulriksdals-ip-hall-2",
       "name": "Ulriksdals IP",
       "short_name": "Ulriksdal 2",
@@ -1001,9 +1016,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/solna-ulriksdals-ip-hall-2.json",
-      "version": "a5b0fa17c27a",
-      "changed_at": "2026-12-21T00:12:21+01:00",
-      "held_since": "2026-12-21T17:23:26+01:00"
+      "version": "99d1845e12de",
+      "changed_at": "2026-12-26T12:23:05+01:00"
     },
     {
       "id": "stockholm-farsta-idrottsplats-ishallen",
@@ -1495,9 +1509,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/vallentuna-vallentuna-ip-ishall-a.json",
-      "version": "f72bdf78c69b",
-      "changed_at": "2026-12-21T12:23:31+01:00",
-      "held_since": "2026-12-21T17:23:26+01:00"
+      "version": "77e597510e47",
+      "changed_at": "2026-12-26T12:23:05+01:00"
     },
     {
       "id": "vallentuna-vallentuna-ip-ishall-b",
@@ -1513,9 +1526,8 @@
       "status": "ok",
       "curated": true,
       "schedule": "halls/vallentuna-vallentuna-ip-ishall-b.json",
-      "version": "1c2d9ed4549a",
-      "changed_at": "2026-12-21T00:12:21+01:00",
-      "held_since": "2026-12-21T12:23:31+01:00"
+      "version": "65a4a562c821",
+      "changed_at": "2026-12-26T12:23:05+01:00"
     },
     {
       "id": "vaxholm-saneco-hallen",

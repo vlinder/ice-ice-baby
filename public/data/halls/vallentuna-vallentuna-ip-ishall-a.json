@@ -8,47 +8,15 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-21",
-    "to": "2027-01-19"
+    "from": "2026-12-26",
+    "to": "2027-01-24"
   },
   "sessions": [
-    {
-      "date": "2026-12-21",
-      "start": "10:00",
-      "end": "12:00",
-      "stick": "unknown",
-      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
-      "note": null
-    },
-    {
-      "date": "2026-12-22",
-      "start": "10:00",
-      "end": "12:00",
-      "stick": "unknown",
-      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
-      "note": null
-    },
-    {
-      "date": "2026-12-23",
-      "start": "10:00",
-      "end": "12:00",
-      "stick": "unknown",
-      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
-      "note": null
-    },
-    {
-      "date": "2026-12-25",
-      "start": "13:00",
-      "end": "15:00",
-      "stick": "unknown",
-      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
-      "note": null
-    },
     {
       "date": "2026-12-26",
       "start": "12:30",
       "end": "14:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -56,7 +24,7 @@
       "date": "2026-12-27",
       "start": "12:30",
       "end": "14:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -64,7 +32,7 @@
       "date": "2026-12-28",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -72,7 +40,7 @@
       "date": "2026-12-28",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -80,7 +48,7 @@
       "date": "2026-12-29",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -88,7 +56,7 @@
       "date": "2026-12-29",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -96,7 +64,7 @@
       "date": "2026-12-30",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -104,7 +72,7 @@
       "date": "2026-12-30",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -112,7 +80,7 @@
       "date": "2026-12-31",
       "start": "13:00",
       "end": "15:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -120,7 +88,7 @@
       "date": "2027-01-01",
       "start": "13:00",
       "end": "15:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -128,7 +96,7 @@
       "date": "2027-01-04",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -136,7 +104,7 @@
       "date": "2027-01-04",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -144,7 +112,7 @@
       "date": "2027-01-05",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -152,7 +120,7 @@
       "date": "2027-01-05",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -160,7 +128,7 @@
       "date": "2027-01-07",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -168,7 +136,7 @@
       "date": "2027-01-07",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -176,7 +144,7 @@
       "date": "2027-01-08",
       "start": "10:00",
       "end": "12:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -184,7 +152,7 @@
       "date": "2027-01-08",
       "start": "12:30",
       "end": "14:30",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -192,7 +160,7 @@
       "date": "2027-01-09",
       "start": "12:30",
       "end": "14:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -224,7 +192,7 @@
       "date": "2027-01-16",
       "start": "12:30",
       "end": "14:00",
-      "stick": "unknown",
+      "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
     },
@@ -240,6 +208,30 @@
       "date": "2027-01-19",
       "start": "13:00",
       "end": "15:00",
+      "stick": "no_stick",
+      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
+      "note": null
+    },
+    {
+      "date": "2027-01-22",
+      "start": "13:00",
+      "end": "15:00",
+      "stick": "no_stick",
+      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
+      "note": null
+    },
+    {
+      "date": "2027-01-23",
+      "start": "12:30",
+      "end": "14:00",
+      "stick": "no_stick",
+      "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
+      "start": "12:30",
+      "end": "14:00",
       "stick": "no_stick",
       "source_url": "https://vallentuna.rbok.se/informationstavla?id=7c6bd9c2-3623-4eae-9005-09813289c00d",
       "note": null
