@@ -4,16 +4,16 @@
   "adapter": "stockholm-motionera",
   "source_name": "Östermalms idrottsplats",
   "source_rink": "Ishallen",
-  "status": "stale",
-  "error": "ParseError: stockholm-husby-ishallen: end before start in 'Onsdag: 11.00–10.30, delad is'",
-  "source_updated": "2026-12-16T14:47",
+  "status": "ok",
+  "error": null,
+  "source_updated": "2026-12-23T13:33",
   "covers": {
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-21",
+    "to": "2027-01-10"
   },
   "sessions": [
     {
-      "date": "2026-12-14",
+      "date": "2026-12-21",
       "start": "11:00",
       "end": "14:00",
       "stick": "shared",
@@ -21,7 +21,63 @@
       "note": null
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-22",
+      "start": "08:00",
+      "end": "12:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-23",
+      "start": "08:00",
+      "end": "12:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-25",
+      "start": "08:00",
+      "end": "18:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-26",
+      "start": "08:00",
+      "end": "20:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-27",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-28",
+      "start": "12:00",
+      "end": "15:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-29",
+      "start": "11:00",
+      "end": "14:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2026-12-30",
       "start": "12:00",
       "end": "15:00",
       "stick": "shared",
@@ -29,31 +85,23 @@
       "note": null
     },
     {
-      "date": "2026-12-16",
-      "start": "12:00",
-      "end": "15:00",
+      "date": "2026-12-31",
+      "start": "08:00",
+      "end": "18:00",
       "stick": "shared",
       "source_url": "https://motionera.stockholm/skridskoakning/",
       "note": null
     },
     {
-      "date": "2026-12-17",
-      "start": "12:00",
-      "end": "14:50",
+      "date": "2027-01-01",
+      "start": "08:00",
+      "end": "18:00",
       "stick": "shared",
       "source_url": "https://motionera.stockholm/skridskoakning/",
       "note": null
     },
     {
-      "date": "2026-12-18",
-      "start": "12:00",
-      "end": "15:00",
-      "stick": "shared",
-      "source_url": "https://motionera.stockholm/skridskoakning/",
-      "note": null
-    },
-    {
-      "date": "2026-12-19",
+      "date": "2027-01-02",
       "start": "10:00",
       "end": "11:30",
       "stick": "shared",
@@ -61,7 +109,63 @@
       "note": null
     },
     {
-      "date": "2026-12-20",
+      "date": "2027-01-03",
+      "start": "12:00",
+      "end": "13:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "14:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-05",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-06",
+      "start": "08:00",
+      "end": "11:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-07",
+      "start": "12:00",
+      "end": "14:50",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-08",
+      "start": "12:00",
+      "end": "15:00",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-09",
+      "start": "10:00",
+      "end": "11:30",
+      "stick": "shared",
+      "source_url": "https://motionera.stockholm/skridskoakning/",
+      "note": null
+    },
+    {
+      "date": "2027-01-10",
       "start": "12:00",
       "end": "13:30",
       "stick": "shared",
