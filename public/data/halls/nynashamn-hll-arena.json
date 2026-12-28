@@ -4,31 +4,15 @@
   "adapter": "nynashamn-web",
   "source_name": "HLL Arena",
   "source_rink": null,
-  "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='nynashamn.se', port=443): Read timed out. (read timeout=30)",
+  "status": "ok",
+  "error": null,
   "source_updated": "2026-12-18T18:36",
   "covers": {
-    "from": "2026-12-27",
-    "to": "2027-01-23"
+    "from": "2026-12-28",
+    "to": "2027-01-24"
   },
   "sessions": [
     {
-      "date": "2026-12-27",
-      "start": "10:00",
-      "end": "10:45",
-      "stick": "no_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
-      "date": "2026-12-27",
-      "start": "10:45",
-      "end": "11:45",
-      "stick": "with_stick",
-      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
-      "note": null
-    },
-    {
       "date": "2026-12-28",
       "start": "10:00",
       "end": "13:00",
@@ -280,6 +264,22 @@
       "date": "2027-01-23",
       "start": "18:45",
       "end": "19:30",
+      "stick": "with_stick",
+      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
+      "start": "10:00",
+      "end": "10:45",
+      "stick": "no_stick",
+      "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
+      "start": "10:45",
+      "end": "11:45",
       "stick": "with_stick",
       "source_url": "https://nynashamn.se/service/kultur--fritid/fritid/ishallen-hll-arena",
       "note": null

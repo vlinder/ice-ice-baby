@@ -4,31 +4,15 @@
   "adapter": "solna-web",
   "source_name": "Bergshamra IP",
   "source_rink": null,
-  "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='www.solna.se', port=443): Read timed out. (read timeout=30)",
-  "source_updated": "2026-12-21T00:00",
+  "status": "ok",
+  "error": null,
+  "source_updated": "2026-12-28T00:00",
   "covers": {
-    "from": "2026-12-27",
-    "to": "2027-01-23"
+    "from": "2026-12-28",
+    "to": "2027-01-24"
   },
   "sessions": [
     {
-      "date": "2026-12-27",
-      "start": "10:00",
-      "end": "19:00",
-      "stick": "no_stick",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
-    {
-      "date": "2026-12-27",
-      "start": "19:00",
-      "end": "22:00",
-      "stick": "with_stick",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
-    {
       "date": "2026-12-28",
       "start": "10:00",
       "end": "19:00",
@@ -454,6 +438,22 @@
     },
     {
       "date": "2027-01-23",
+      "start": "19:00",
+      "end": "22:00",
+      "stick": "with_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
+      "start": "10:00",
+      "end": "19:00",
+      "stick": "no_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-24",
       "start": "19:00",
       "end": "22:00",
       "stick": "with_stick",
@@ -461,5 +461,16 @@
       "note": null
     }
   ],
-  "problems": []
+  "problems": [
+    {
+      "hall_id": null,
+      "message": "Ulriksdals IP - Jullovet 2026-12-31: line without hall: 'Hall 1 09.00 – 17.30 (utan klubba/puck)'",
+      "source_text": "Hall 1 09.00 – 17.30 (utan klubba/puck)"
+    },
+    {
+      "hall_id": null,
+      "message": "Ulriksdals IP - Jullovet 2026-12-31: line without hall: 'Hall 2 09.00 – 15.00 (med klubba/puck)'",
+      "source_text": "Hall 2 09.00 – 15.00 (med klubba/puck)"
+    }
+  ]
 }

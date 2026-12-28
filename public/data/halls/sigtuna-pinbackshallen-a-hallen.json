@@ -5,7 +5,7 @@
   "source_name": "Pinbackshallen",
   "source_rink": "A-hallen",
   "status": "stale",
-  "error": "ReadTimeout: HTTPSConnectionPool(host='www.sigtuna.se', port=443): Read timed out. (read timeout=30)",
+  "error": "ParseError: No 'Allmänhetens åkning' heading – has the page layout changed?",
   "source_updated": null,
   "covers": {
     "from": "2026-12-21",
