@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-28",
-    "to": "2027-01-10"
+    "from": "2026-12-29",
+    "to": "2027-01-16"
   },
   "sessions": [
     {
@@ -142,6 +142,30 @@
     },
     {
       "date": "2027-01-09",
+      "start": "13:00",
+      "end": "15:00",
+      "stick": "no_stick",
+      "source_url": "https://nacka.rbok.se/informationstavla?id=a4d7b5df-2c80-409f-ac9d-da8d6366284b",
+      "note": null
+    },
+    {
+      "date": "2027-01-10",
+      "start": "12:00",
+      "end": "14:00",
+      "stick": "with_stick",
+      "source_url": "https://nacka.rbok.se/informationstavla?id=a4d7b5df-2c80-409f-ac9d-da8d6366284b",
+      "note": null
+    },
+    {
+      "date": "2027-01-12",
+      "start": "18:00",
+      "end": "19:00",
+      "stick": "no_stick",
+      "source_url": "https://nacka.rbok.se/informationstavla?id=a4d7b5df-2c80-409f-ac9d-da8d6366284b",
+      "note": null
+    },
+    {
+      "date": "2027-01-16",
       "start": "13:00",
       "end": "15:00",
       "stick": "no_stick",

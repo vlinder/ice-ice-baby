@@ -8,26 +8,10 @@
   "error": null,
   "source_updated": "2026-12-15T00:00",
   "covers": {
-    "from": "2026-12-28",
-    "to": "2027-01-24"
+    "from": "2026-12-29",
+    "to": "2027-01-25"
   },
   "sessions": [
-    {
-      "date": "2026-12-28",
-      "start": "09:00",
-      "end": "13:30",
-      "stick": "no_stick",
-      "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
-      "note": null
-    },
-    {
-      "date": "2026-12-28",
-      "start": "14:00",
-      "end": "15:20",
-      "stick": "no_stick",
-      "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
-      "note": null
-    },
     {
       "date": "2026-12-29",
       "start": "09:00",
@@ -240,6 +224,14 @@
       "date": "2027-01-24",
       "start": "13:30",
       "end": "14:50",
+      "stick": "no_stick",
+      "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
+      "note": null
+    },
+    {
+      "date": "2027-01-25",
+      "start": "14:00",
+      "end": "15:20",
       "stick": "no_stick",
       "source_url": "https://www.osteraker.se/upplevagora/idrottmotionochfriluftsliv/hallarochidrottsanlaggningar/ishallar.4.5f4ce35f18ecbde71808d58.html",
       "note": null
