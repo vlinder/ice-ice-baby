@@ -8,15 +8,9 @@
   "error": null,
   "source_updated": "2026-12-22T00:00",
   "covers": {
-    "from": "2026-12-30",
-    "to": "2027-01-26"
+    "from": "2026-12-31",
+    "to": "2027-01-27"
   },
   "sessions": [],
-  "problems": [
-    {
-      "hall_id": "upplands-bro-kungsangens-ip",
-      "message": "upplands-bro-kungsangens-ip: table 'Öppettider för isbanan vecka 1': 'Måndag 28/12', 'Tisdag 29/12', 'Onsdag 30/12', 'Torsdag 31/1', 'Fredag 1/1', 'Lördag 2/1', 'Söndag 3/1' does not fit week 1 of 2026 – times not used",
-      "source_text": "Öppettider för isbanan vecka 1"
-    }
-  ]
+  "problems": []
 }
