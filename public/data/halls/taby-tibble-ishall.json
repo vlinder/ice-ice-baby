@@ -9,7 +9,7 @@
   "source_updated": "2026-12-29T00:00",
   "covers": {
     "from": "2026-12-28",
-    "to": "2027-01-27"
+    "to": "2027-01-28"
   },
   "sessions": [
     {
@@ -233,6 +233,14 @@
       "start": "15:00",
       "end": "15:45",
       "stick": "no_stick",
+      "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
+      "note": null
+    },
+    {
+      "date": "2027-01-28",
+      "start": "15:00",
+      "end": "15:45",
+      "stick": "with_stick",
       "source_url": "https://www.taby.se/uppleva-och-gora/idrott-och-motion/skridskor-och-ishall",
       "note": null
     }

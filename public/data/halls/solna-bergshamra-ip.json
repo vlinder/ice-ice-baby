@@ -8,27 +8,11 @@
   "error": null,
   "source_updated": "2026-12-28T00:00",
   "covers": {
-    "from": "2026-12-31",
-    "to": "2027-01-27"
+    "from": "2027-01-01",
+    "to": "2027-01-28"
   },
   "sessions": [
     {
-      "date": "2026-12-31",
-      "start": "10:00",
-      "end": "19:00",
-      "stick": "no_stick",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
-    {
-      "date": "2026-12-31",
-      "start": "19:00",
-      "end": "22:00",
-      "stick": "with_stick",
-      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
-      "note": null
-    },
-    {
       "date": "2027-01-01",
       "start": "10:00",
       "end": "19:00",
@@ -454,6 +438,22 @@
     },
     {
       "date": "2027-01-27",
+      "start": "19:00",
+      "end": "22:00",
+      "stick": "with_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-28",
+      "start": "10:00",
+      "end": "19:00",
+      "stick": "no_stick",
+      "source_url": "https://www.solna.se/uppleva--gora/natur-och-friluftsliv/aka-skridskor",
+      "note": null
+    },
+    {
+      "date": "2027-01-28",
       "start": "19:00",
       "end": "22:00",
       "stick": "with_stick",
@@ -461,16 +461,5 @@
       "note": null
     }
   ],
-  "problems": [
-    {
-      "hall_id": null,
-      "message": "Ulriksdals IP - Jullovet 2026-12-31: line without hall: 'Hall 1 09.00 – 17.30 (utan klubba/puck)'",
-      "source_text": "Hall 1 09.00 – 17.30 (utan klubba/puck)"
-    },
-    {
-      "hall_id": null,
-      "message": "Ulriksdals IP - Jullovet 2026-12-31: line without hall: 'Hall 2 09.00 – 15.00 (med klubba/puck)'",
-      "source_text": "Hall 2 09.00 – 15.00 (med klubba/puck)"
-    }
-  ]
+  "problems": []
 }

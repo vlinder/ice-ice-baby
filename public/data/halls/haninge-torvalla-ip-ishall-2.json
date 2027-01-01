@@ -8,8 +8,8 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2026-12-31",
-    "to": "2027-01-29"
+    "from": "2027-01-01",
+    "to": "2027-01-30"
   },
   "sessions": [
     {
@@ -352,6 +352,22 @@
       "date": "2027-01-29",
       "start": "13:30",
       "end": "15:30",
+      "stick": "with_stick",
+      "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
+      "note": null
+    },
+    {
+      "date": "2027-01-30",
+      "start": "15:00",
+      "end": "16:55",
+      "stick": "no_stick",
+      "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
+      "note": null
+    },
+    {
+      "date": "2027-01-30",
+      "start": "17:05",
+      "end": "19:00",
       "stick": "with_stick",
       "source_url": "https://haninge.rbok.se/informationstavla?id=71c94175-66c8-41fd-8b4b-d8a41729e78b",
       "note": null
