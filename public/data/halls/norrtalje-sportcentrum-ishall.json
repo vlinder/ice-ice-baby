@@ -8,18 +8,10 @@
   "error": null,
   "source_updated": null,
   "covers": {
-    "from": "2027-01-01",
-    "to": "2027-02-20"
+    "from": "2027-01-02",
+    "to": "2027-02-21"
   },
   "sessions": [
-    {
-      "date": "2027-01-02",
-      "start": "10:00",
-      "end": "11:50",
-      "stick": "no_stick",
-      "source_url": "https://norrtalje.rbok.se/informationstavla?id=593f6fb0-60ac-48b9-afb0-4dd8f5ea44db",
-      "note": null
-    },
     {
       "date": "2027-01-04",
       "start": "10:00",

@@ -4,8 +4,8 @@
   "adapter": "tyreso-rbok",
   "source_name": "Tyresö Ishall",
   "source_rink": "Tyresövallen",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='tyreso.rbok.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": null,
   "covers": {
     "from": "2027-01-01",

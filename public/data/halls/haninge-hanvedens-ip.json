@@ -4,8 +4,8 @@
   "adapter": "haninge-rbok",
   "source_name": "Hanvedens IP",
   "source_rink": "Ishall",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "HTTPError: 500 Server Error: Internal Server Error for url: https://haninge.rbok.se/Informationstavla/_Item?id=e8330e15-76fd-4bcf-9dd2-93c54dae9559&index=0",
   "source_updated": null,
   "covers": {
     "from": "2027-01-01",

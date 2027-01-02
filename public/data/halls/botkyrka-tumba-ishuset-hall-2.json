@@ -4,8 +4,8 @@
   "adapter": "botkyrka-rbok",
   "source_name": "Tumba idrottsområde",
   "source_rink": "Ishuset, hall 2",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='botkyrka.rbok.se', port=443): Read timed out. (read timeout=30)",
   "source_updated": null,
   "covers": {
     "from": "2027-01-01",
